@@ -1,0 +1,100 @@
+import { useState } from "react";
+import { cn } from "../utils/cn";
+import { ButtonDemo } from "./demos/ButtonDemo";
+import { DataTableDemo, DateDemo, MenuDemo } from "./demos/DataDemos";
+import {
+    AccessDeniedDemo,
+    BadgeDemo,
+    GridDecorationDemo,
+    ListItemDemo,
+    SkeletonDemo,
+    StatCardDemo,
+    TabsDemo,
+} from "./demos/DisplayDemos";
+import {
+    CheckboxDemo,
+    InputDemo,
+    SegmentedControlDemo,
+    SelectDemo,
+    StarRatingDemo,
+    SwitchDemo,
+    TextareaDemo,
+} from "./demos/FieldDemos";
+import { BottomSheetDemo, ModalDemo, TooltipDemo } from "./demos/OverlayDemos";
+import { DetailModalDemo } from "./demos/DetailModalDemo";
+import { AccordionDemo, BreadcrumbsDemo, IconDemo, PaginationDemo, ProgressDemo, SpinnerDemo } from "./demos/MoreDemos";
+import { ToastDemo } from "./demos/ToastDemo";
+import { TypographyDemo } from "./demos/TypographyDemo";
+import { sectionTitleClass } from "./styles";
+
+const menu = [
+    { title: "Button", Demo: ButtonDemo },
+    { title: "Input", Demo: InputDemo },
+    { title: "Textarea", Demo: TextareaDemo },
+    { title: "Select", Demo: SelectDemo },
+    { title: "Checkbox", Demo: CheckboxDemo },
+    { title: "Switch", Demo: SwitchDemo },
+    { title: "Segmented Control", Demo: SegmentedControlDemo },
+    { title: "Star Rating", Demo: StarRatingDemo },
+    { title: "Date", Demo: DateDemo },
+    { title: "Data Table", Demo: DataTableDemo },
+    { title: "Menu", Demo: MenuDemo },
+    { title: "Modal", Demo: ModalDemo },
+    { title: "Detail Modal", Demo: DetailModalDemo },
+    { title: "Bottom Sheet", Demo: BottomSheetDemo },
+    { title: "Accordion", Demo: AccordionDemo },
+    { title: "Pagination", Demo: PaginationDemo },
+    { title: "Breadcrumbs", Demo: BreadcrumbsDemo },
+    { title: "Progress", Demo: ProgressDemo },
+    { title: "Spinner", Demo: SpinnerDemo },
+    { title: "Icon", Demo: IconDemo },
+    { title: "Tabs", Demo: TabsDemo },
+    { title: "Tooltip", Demo: TooltipDemo },
+    { title: "Toast", Demo: ToastDemo },
+    { title: "Typography", Demo: TypographyDemo },
+    { title: "Badge", Demo: BadgeDemo },
+    { title: "Stat Card", Demo: StatCardDemo },
+    { title: "List Item", Demo: ListItemDemo },
+    { title: "Skeleton", Demo: SkeletonDemo },
+    { title: "Grid Decoration", Demo: GridDecorationDemo },
+    { title: "Access Denied", Demo: AccessDeniedDemo },
+];
+
+export function ComponentsPage() {
+    const [activeTitle, setActiveTitle] = useState(menu[0].title);
+
+    return (
+        <div className="flex h-screen flex-col overflow-hidden bg-white md:flex-row">
+            <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-[#c3cfda] p-2 md:w-[220px] md:flex-col md:gap-0 md:overflow-x-hidden md:overflow-y-auto md:border-r md:border-b-0 md:px-0">
+                {menu.map(({ title }) => (
+                    <button
+                        key={title}
+                        type="button"
+                        onClick={() => setActiveTitle(title)}
+                        className={cn(
+                            "shrink-0 cursor-pointer rounded px-3 py-1.5 text-left text-[13px] whitespace-nowrap transition-colors md:rounded-none md:border-l-4 md:px-4",
+                            activeTitle === title
+                                ? "border-[#155fb5] bg-[#e8f1fb] font-semibold text-[#155fb5]"
+                                : "border-transparent text-[#5c6f82] hover:bg-[#f6f9fb] hover:text-[#1f2d3d]"
+                        )}
+                    >
+                        {title}
+                    </button>
+                ))}
+            </nav>
+
+            {/* The others stay hidden, not removed, so typed and selected values are kept */}
+            {menu.map(({ title, Demo }) => (
+                <main
+                    key={title}
+                    className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto p-4", activeTitle !== title && "hidden")}
+                >
+                    <h2 className={sectionTitleClass}>{title}</h2>
+                    <Demo />
+                </main>
+            ))}
+        </div>
+    );
+}
+
+export default ComponentsPage;

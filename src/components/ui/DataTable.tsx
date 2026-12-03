@@ -1,0 +1,712 @@
+import React, { useState, useMemo, useRef, useEffect } from "react";
+import { useMountTransition } from "@/hooks/useMountTransition";
+import {
+  Search,
+  ChevronUp,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  MoreVertical,
+  type LucideIcon,
+} from "lucide-react";
+import { Select } from "./Select";
+import { Input } from "./Input";
+import { cn } from "@/utils/cn";
+
+export interface Column<T> {
+  header: string;
+  accessor: keyof T | ((item: T, index: number) => React.ReactNode);
+  searchKey?: keyof T;
+  sortKey?: keyof T;
+  className?: string;
+  numeric?: boolean;
+  centered?: boolean;
+  sortable?: boolean;
+  primary?: boolean;
+  width?: string;
+  wrap?: boolean;
+}
+
+export interface RowAction<T> {
+  label: string;
+  icon: LucideIcon;
+  onClick: (item: T) => void;
+  showInMoreMenu?: boolean;
+  className?: string;
+  title?: string;
+  disabled?: (item: T) => boolean;
+}
+
+interface DataTableProps<T> {
+  data: T[];
+  columns: Column<T>[];
+  rowActions?: RowAction<T>[];
+  onView?: (item: T) => void;
+  onRowClick?: (item: T) => void;
+  searchPlaceholder?: string;
+  filterOptions?: string[];
+  filterKey?: keyof T;
+  onFilterChange?: (filter: string) => void;
+  showFilter?: boolean;
+  hideSearch?: boolean;
+  hideActions?: boolean;
+  rightActions?: React.ReactNode;
+  middleContent?: React.ReactNode;
+  hidePagination?: boolean;
+  noBorder?: boolean;
+  isLoading?: boolean;
+  pageSize?: number;
+  className?: string;
+  defaultSortKey?: keyof T;
+  defaultSortDirection?: "asc" | "desc";
+  filterIcon?: LucideIcon;
+  actionsClassName?: string;
+  minimalSearch?: boolean;
+  striped?: boolean;
+  bordered?: boolean; // Lines between columns
+  compact?: boolean;
+  onSortedDataChange?: (data: T[]) => void;
+  getRowClassName?: (item: T) => string;
+  serverSide?: boolean;
+  totalCount?: number;
+  currentPage?: number;
+  onPageChange?: (page: number) => void;
+  onSortChange?: (sortKey: string | null, direction: "asc" | "desc") => void;
+  onSearchChange?: (query: string) => void;
+}
+
+type SortConfig<T> = {
+  key: keyof T | null;
+  direction: "asc" | "desc";
+};
+
+export function DataTable<T extends { id: string | number }>({
+  data,
+  columns,
+  rowActions,
+  onView,
+  onRowClick,
+  searchPlaceholder = "Search here...",
+  filterOptions = ["All Items"],
+  filterKey,
+  onFilterChange,
+  showFilter = false,
+  hideSearch = false,
+  hideActions = false,
+  rightActions,
+  middleContent,
+  hidePagination = false,
+  noBorder = false,
+
+  isLoading = false,
+  pageSize = 50,
+  className = "",
+  defaultSortKey,
+  defaultSortDirection = "asc",
+  filterIcon,
+  actionsClassName,
+  minimalSearch = false,
+  striped = false,
+  bordered = false,
+  compact = false,
+  onSortedDataChange,
+  getRowClassName,
+  serverSide = false,
+  totalCount,
+  currentPage: currentPageProp,
+  onPageChange,
+  onSortChange,
+  onSearchChange,
+}: DataTableProps<T>) {
+  const [selectedFilter, setSelectedFilter] = useState(filterOptions[0]);
+  const [sortConfig, setSortConfig] = useState<SortConfig<T>>({
+    key: defaultSortKey || null,
+    direction: defaultSortDirection,
+  });
+  const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [openDropdownId, setOpenDropdownId] = useState<string | number | null>(null);
+  const tableContainerRef = useRef<HTMLDivElement>(null);
+
+  const { mounted: dropdownMounted, active: dropdownActive } = useMountTransition(openDropdownId !== null);
+  // Row of the last opened "more" menu — keeps the menu rendered while its close transition runs
+  const lastDropdownIdRef = useRef<string | number | null>(null);
+  if (openDropdownId !== null) lastDropdownIdRef.current = openDropdownId;
+
+  useEffect(() => {
+    if (!serverSide) {
+      setCurrentPage(1);
+    }
+  }, [searchQuery, selectedFilter, serverSide]);
+
+  useEffect(() => {
+    if (tableContainerRef.current) {
+      tableContainerRef.current.scrollTop = 0;
+    }
+  }, [currentPage]);
+
+  // Debounce search query changes for server-side search
+  useEffect(() => {
+    if (!serverSide) return;
+    const timer = setTimeout(() => {
+      onSearchChange?.(searchQuery);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchQuery, serverSide]);
+
+  // Sync controlled currentPage prop
+  useEffect(() => {
+    if (serverSide && currentPageProp !== undefined) {
+      setCurrentPage(currentPageProp);
+    }
+  }, [currentPageProp, serverSide]);
+
+  const resolvedActions = rowActions || [];
+  const hasActions = !hideActions && resolvedActions.length > 0;
+
+  const handleSort = (column: Column<T>) => {
+    if (column.sortable === false) return;
+
+    let key: keyof T | null = null;
+    if (column.sortKey) {
+      key = column.sortKey;
+    } else if (typeof column.accessor === "string") {
+      key = column.accessor as keyof T;
+    }
+
+    if (!key) return;
+
+    let direction: "asc" | "desc" = "asc";
+    if (sortConfig.key === key && sortConfig.direction === "asc") {
+      direction = "desc";
+    }
+    setSortConfig({ key, direction });
+    if (serverSide) {
+      onSortChange?.(String(key), direction);
+    }
+  };
+
+  const handleFilterChange = (val: string) => {
+    setSelectedFilter(val);
+    onFilterChange?.(val);
+  };
+
+  const filteredData = useMemo(() => {
+    if (!Array.isArray(data)) return [];
+    if (serverSide) return data;
+    let result = data;
+
+    if (
+      showFilter &&
+      filterKey &&
+      selectedFilter &&
+      selectedFilter !== filterOptions[0]
+    ) {
+      result = result.filter(
+        (item) => String(item[filterKey]) === selectedFilter,
+      );
+    }
+
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      result = result.filter((item) => {
+        let match = columns.some((col) => {
+          let cellValue = "";
+          if (col.searchKey) {
+            cellValue = String(item[col.searchKey] ?? "");
+          } else if (typeof col.accessor === "string") {
+            cellValue = String(item[col.accessor] ?? "");
+          } else if (typeof col.accessor === "function") {
+            const val = col.accessor(item, 0);
+            if (typeof val === "string" || typeof val === "number") {
+              cellValue = String(val);
+            } else if (col.sortKey) {
+              cellValue = String(item[col.sortKey] ?? "");
+            }
+          } else if (col.sortKey) {
+            cellValue = String(item[col.sortKey] ?? "");
+          }
+
+          return cellValue.toLowerCase().includes(query);
+        });
+
+        // If no match in columns, search all object keys for true global search
+        if (!match) {
+          match = Object.values(item as any).some((val) =>
+            String(val ?? "").toLowerCase().includes(query)
+          );
+        }
+
+        return match;
+      });
+    }
+
+    return result;
+  }, [
+    data,
+    searchQuery,
+    selectedFilter,
+    columns,
+    filterKey,
+    showFilter,
+    filterOptions,
+    serverSide,
+  ]);
+
+  const sortedData = useMemo(() => {
+    if (serverSide) return filteredData;
+    if (!sortConfig.key) return filteredData;
+    return [...filteredData].sort((a, b) => {
+      const aVal = a[sortConfig.key!];
+      const bVal = b[sortConfig.key!];
+      if (aVal === bVal) return 0;
+      const comparison = aVal < bVal ? -1 : 1;
+      return sortConfig.direction === "asc" ? comparison : -comparison;
+    });
+  }, [filteredData, sortConfig, serverSide]);
+
+  useEffect(() => {
+    onSortedDataChange?.(sortedData);
+  }, [sortedData, onSortedDataChange]);
+
+  const totalPages = Math.ceil((serverSide ? (totalCount ?? data.length) : sortedData.length) / pageSize);
+
+  useEffect(() => {
+    if (currentPage > totalPages && totalPages > 0) {
+      setCurrentPage(totalPages);
+    }
+  }, [totalPages, currentPage]);
+
+  const startIndex = (currentPage - 1) * pageSize;
+  const paginatedData = useMemo(() => {
+    if (serverSide) return data;
+    return hidePagination ? sortedData : sortedData.slice(startIndex, startIndex + pageSize);
+  }, [data, sortedData, startIndex, pageSize, hidePagination, serverSide]);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    onPageChange?.(page);
+  };
+
+  const getPageNumbers = () => {
+    const pages: (number | string)[] = [];
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      if (currentPage <= 4) {
+        for (let i = 1; i <= 5; i++) pages.push(i);
+        pages.push("...");
+        pages.push(totalPages);
+      } else if (currentPage >= totalPages - 3) {
+        pages.push(1);
+        pages.push("...");
+        for (let i = totalPages - 4; i <= totalPages; i++) pages.push(i);
+      } else {
+        pages.push(1);
+        pages.push("...");
+        pages.push(currentPage - 1);
+        pages.push(currentPage);
+        pages.push(currentPage + 1);
+        pages.push("...");
+        pages.push(totalPages);
+      }
+    }
+    return pages;
+  };
+
+  return (
+    <div
+      className={cn(
+        "flex flex-col flex-1 min-h-[350px] h-full",
+        !minimalSearch && "gap-4",
+        className,
+      )}
+    >
+      {!hideSearch && (
+        <div className={cn(
+            "flex flex-col lg:flex-row lg:items-center justify-between shrink-0",
+            minimalSearch ? "border-b border-[#c3cfda]" : "gap-3"
+        )}>
+          <div className="flex items-center gap-3 flex-1">
+            <div className="flex-1 min-w-[200px] max-w-[300px]">
+              <Input
+                placeholder={searchPlaceholder}
+                icon={Search}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className={cn(
+                    minimalSearch && "border-none shadow-none rounded-none focus-within:ring-0 [&_input]:border-none [&_input]:shadow-none [&_input]:rounded-none [&_input]:bg-transparent [&_input]:focus:ring-0 [&_input]:focus:border-none"
+                )}
+              />
+            </div>
+            {showFilter && (
+              <Select
+                options={filterOptions}
+                value={selectedFilter}
+                onChange={handleFilterChange}
+                className="min-w-[180px]"
+                icon={filterIcon}
+              />
+            )}
+          </div>
+          {rightActions && (
+            <div className="flex items-center gap-3 lg:justify-end flex-wrap lg:flex-nowrap">
+              {rightActions}
+            </div>
+          )}
+        </div>
+      )}
+
+      {middleContent}
+
+      <div
+        className={cn(
+          "bg-white flex flex-col flex-1 relative min-h-0",
+          !noBorder &&
+            "border border-[#c3cfda] rounded overflow-hidden",
+        )}
+      >
+        {isLoading && (
+          <div className="absolute inset-0 z-50 bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 border-2 border-[#155fb5] border-t-transparent rounded-full animate-spin"></div>
+              <span className="text-[12px] font-medium text-[#5c6f82]">
+                Loading data...
+              </span>
+            </div>
+          </div>
+        )}
+
+        <div ref={tableContainerRef} className="flex-1 overflow-auto min-h-0">
+          <table className="w-full text-left border-separate border-spacing-0 table-auto min-w-full">
+            <thead className="sticky top-0 z-20">
+              <tr>
+                {hasActions && (
+                  <th className="sticky left-0 z-30 bg-[#eef3f8] px-[5px] py-[5px] text-[13px] font-semibold text-[#3d5369] w-px text-center border-b border-r border-[#c3cfda] whitespace-nowrap"></th>
+                )}
+                {columns.map((col, idx) => {
+                  const canSort =
+                    col.sortable !== false &&
+                    (typeof col.accessor !== "function" || !!col.sortKey);
+                  let isSorted = false;
+                  const sortKey =
+                    col.sortKey ||
+                    (typeof col.accessor === "string" ? col.accessor : null);
+                  if (canSort && sortKey) {
+                    isSorted = sortConfig.key === sortKey;
+                  }
+
+                  return (
+                    <th
+                      key={idx}
+                      onClick={() => canSort && handleSort(col)}
+                      className={cn(
+                        "bg-[#eef3f8] px-[10px] py-[5px] text-[13px] font-semibold text-[#3d5369] group select-none border-b border-[#c3cfda] transition-colors",
+                        !col.wrap && "whitespace-nowrap",
+                        canSort
+                          ? "cursor-pointer hover:bg-[#e1e9f1]"
+                          : "cursor-default",
+                        col.numeric && "text-right",
+                        col.centered && "text-center",
+                        col.primary ? "w-full" : !col.width && "w-px",
+                        col.className,
+                      )}
+                      style={
+                        col.width
+                          ? { width: col.width, minWidth: col.width }
+                          : undefined
+                      }
+                    >
+                      <div
+                        className={cn(
+                          "flex items-center gap-1.5",
+                          col.numeric && "justify-end",
+                          col.centered && "justify-center",
+                        )}
+                      >
+                        {col.header}
+                        {canSort && (
+                          <div
+                            className={cn(
+                              "flex flex-col -space-y-1 transition-opacity",
+                              isSorted
+                                ? "opacity-100"
+                                : "opacity-20 group-hover:opacity-60",
+                            )}
+                          >
+                            <ChevronUp
+                              size={10}
+                              strokeWidth={3}
+                              className={
+                                isSorted && sortConfig.direction === "asc"
+                                  ? "text-[#155fb5]"
+                                  : ""
+                              }
+                            />
+                            <ChevronDown
+                              size={10}
+                              strokeWidth={3}
+                              className={
+                                isSorted && sortConfig.direction === "desc"
+                                  ? "text-[#155fb5]"
+                                  : ""
+                              }
+                            />
+                          </div>
+                        )}
+                      </div>
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            <tbody className="bg-white">
+              {paginatedData.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={columns.length + (hasActions ? 1 : 0)}
+                    className="px-[10px] py-12 text-center text-[#5c6f82] text-[13px] border-b border-[#c3cfda]"
+                  >
+                    No records found.
+                  </td>
+                </tr>
+              ) : (
+                paginatedData.map((item, index) => (
+                  <tr
+                    key={item.id}
+                    onClick={() => onRowClick?.(item)}
+                    className={cn(
+                      "hover:bg-[#f3f7fb] transition-colors group",
+                      striped && index % 2 === 1 && "bg-[#eef3f8]",
+                      onRowClick && "cursor-pointer",
+                      getRowClassName?.(item)
+                    )}
+                  >
+                    {hasActions && (
+                      <td
+                        className={cn(
+                          "sticky left-0 bg-white group-hover:bg-[#f3f7fb] transition-colors px-[4px] py-[2px] whitespace-nowrap border-b border-r border-[#d8e1e9] w-px",
+                          openDropdownId === item.id ? "z-30" : "z-10",
+                          actionsClassName,
+                        )}
+                      >
+                        <div
+                          className={cn(
+                            "flex items-center justify-center relative",
+                            actionsClassName?.includes("align-top") && "pt-1",
+                          )}
+                        >
+                          <div
+                            className={cn(
+                              "inline-flex items-center overflow-hidden bg-white divide-x divide-[#c3cfda]",
+                              "border border-[#c3cfda] rounded",
+                            )}
+                          >
+                            {resolvedActions.filter(act => !act.showInMoreMenu).map((act, actIdx) => {
+                              const isDisabled = act.disabled?.(item) ?? false;
+                              return (
+                                <button
+                                  key={actIdx}
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (!isDisabled) act.onClick(item);
+                                  }}
+                                  disabled={isDisabled}
+                                  className={cn(
+                                    "px-[6px] py-[5px] transition-colors disabled:opacity-30 disabled:hover:bg-transparent",
+                                    act.className || "text-[#516375] hover:bg-[#eef3f8]"
+                                  )}
+                                  title={act.title || act.label}
+                                >
+                                  <act.icon size={13} />
+                                </button>
+                              );
+                            })}
+                            {resolvedActions.some(act => act.showInMoreMenu) && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setOpenDropdownId(openDropdownId === item.id ? null : item.id);
+                                }}
+                                className="px-[6px] py-[5px] text-[#516375] hover:bg-[#eef3f8] transition-colors flex items-center justify-center"
+                                title="More actions"
+                              >
+                                <MoreVertical size={13} />
+                              </button>
+                            )}
+                          </div>
+
+                          {/* Custom dropdown menu with smooth open/close animation */}
+                          {dropdownMounted && lastDropdownIdRef.current === item.id &&resolvedActions.some(act => act.showInMoreMenu) && (
+                            <>
+                              <div
+                                className={cn(
+                                  "fixed inset-0 z-40 transition-opacity duration-150 ease-out",
+                                  dropdownActive ? "opacity-100" : "opacity-0 pointer-events-none"
+                                )}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setOpenDropdownId(null);
+                                }}
+                              />
+                              <div
+                                className={cn(
+                                  "absolute left-0 top-full bg-white border border-[#c3cfda] rounded shadow-sm z-50 flex flex-col w-auto overflow-hidden divide-y divide-[#d8e1e9] origin-top transition-all duration-150 ease-out transform select-none",
+                                  dropdownActive
+                                    ? "opacity-100 scale-100 translate-y-0"
+                                    : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
+                                )}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {resolvedActions.filter(act => act.showInMoreMenu).map((act, actIdx) => {
+                                  const isDisabled = act.disabled?.(item) ?? false;
+                                  return (
+                                    <button
+                                      key={actIdx}
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        if (!isDisabled) {
+                                          act.onClick(item);
+                                          setOpenDropdownId(null);
+                                        }
+                                      }}
+                                      disabled={isDisabled}
+                                      className={cn(
+                                        "flex items-center gap-2 p-2.5 text-[13px] w-full text-left font-medium transition-colors whitespace-nowrap disabled:opacity-30 disabled:hover:bg-transparent",
+                                        act.className || "text-[#516375] hover:bg-[#f6f9fb]"
+                                      )}
+                                    >
+                                      <act.icon size={14} />
+                                      <span>{act.label}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    )}
+                    {columns.map((col, idx) => (
+                      <td
+                        key={idx}
+                        onClick={(e) => {
+                          if (col.primary && onView) {
+                            e.stopPropagation();
+                            onView(item);
+                          }
+                        }}
+                        className={cn(
+                          "px-[10px] text-[13px] border-b border-[#d8e1e9]",
+                          compact ? "py-[2px]" : "py-[6px]",
+                          bordered && "border-r last:border-r-0",
+                          !col.wrap && "whitespace-nowrap",
+                          col.primary
+                            ? "text-[#155fb5] font-medium w-full hover:underline cursor-pointer"
+                            : cn("text-[#1f2d3d]", !col.width && "w-px"),
+                          col.numeric && "text-right font-numeric",
+                          col.centered && "text-center",
+                          col.className,
+                        )}
+                        style={
+                          col.width
+                            ? { width: col.width, minWidth: col.width }
+                            : undefined
+                        }
+                      >
+                        {typeof col.accessor === "function"
+                          ? col.accessor(
+                              item,
+                              (currentPage - 1) * pageSize + index,
+                            )
+                          : (item[col.accessor] as React.ReactNode)}
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {!hidePagination && (
+          <div className="px-2 py-1 sm:py-0 sm:h-[30px] flex flex-col sm:flex-row items-center justify-between gap-2 bg-[#f6f9fb] border-t border-[#c3cfda] shrink-0 z-20">
+            <span className="text-[13px] text-[#5c6f82]">
+              Showing{" "}
+              <span className="font-bold text-[#1f2d3d]">
+                {serverSide 
+                  ? (data.length === 0 ? 0 : startIndex + 1) 
+                  : (sortedData.length === 0 ? 0 : (hidePagination ? 1 : startIndex + 1))}
+              </span>{" "}
+              to{" "}
+              <span className="font-bold text-[#1f2d3d]">
+                {serverSide 
+                  ? Math.min(startIndex + data.length, totalCount ?? 0)
+                  : (hidePagination ? sortedData.length : Math.min(startIndex + pageSize, sortedData.length))}
+              </span>{" "}
+              of{" "}
+              <span className="font-bold text-[#1f2d3d]">
+                {serverSide ? totalCount : sortedData.length}
+              </span>{" "}
+              entries
+            </span>
+            <div className="flex items-center -space-x-px">
+              <button
+                type="button"
+                onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+                disabled={currentPage === 1 || isLoading}
+                className="px-2 h-6 text-[11px] font-medium text-[#5c6f82] bg-white hover:bg-[#f6f9fb] border border-[#c3cfda] rounded-l disabled:opacity-30 disabled:hover:bg-transparent flex items-center gap-1 transition-colors"
+              >
+                <ChevronLeft size={12} /> Prev
+              </button>
+
+              <div className="flex">
+                {getPageNumbers().map((page, idx) =>
+                  page === "..." ? (
+                    <span
+                      key={idx}
+                      className="w-8 h-6 flex items-center justify-center text-[11px] text-[#5c6f82] border border-[#c3cfda] bg-white"
+                    >
+                      ...
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      key={idx}
+                      onClick={() => handlePageChange(Number(page))}
+                      className={cn(
+                        "w-8 h-6 flex items-center justify-center text-[11px] font-numeric border border-[#c3cfda] transition-colors",
+                        currentPage === page
+                          ? "bg-[#155fb5] text-white border-[#155fb5] font-bold z-10"
+                          : "bg-white text-[#1f2d3d] hover:bg-[#f6f9fb] font-medium",
+                      )}
+                    >
+                      {page}
+                    </button>
+                  ),
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  handlePageChange(Math.min(totalPages, currentPage + 1))
+                }
+                disabled={
+                  currentPage === totalPages || totalPages === 0 || isLoading
+                }
+                className="px-2 h-6 text-[11px] font-medium text-[#5c6f82] bg-white hover:bg-[#f6f9fb] border border-[#c3cfda] rounded-r disabled:opacity-30 disabled:hover:bg-transparent flex items-center gap-1 transition-colors"
+              >
+                Next <ChevronRight size={12} />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+

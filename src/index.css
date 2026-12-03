@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* One animation (150ms ease-out) and one corner radius for every component */
+@theme {
+    --radius: 5px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: var(--ease-out);
+}
+
+/* CSS Custom Properties for Theme Colors & Client Branding */
+:root {
+    --brand-primary: #155fb5;
+    --brand-secondary: #ffffff;
+
+    --bs-blue: #4b7bec;
+    --bs-indigo: #6610f2;
+    --bs-purple: #6f42c1;
+    --bs-pink: #e83e8c;
+    --bs-red: #e63946;
+    --bs-orange: #fd7e14;
+    --bs-yellow: #f59e0b;
+    --bs-green: #1a9956;
+    --bs-teal: #20c997;
+    --bs-cyan: #009eb3;
+    --bs-bhrgv: #654321;
+    --bs-primary: #155fb5;
+    --bs-secondary: #69809a;
+    --bs-success: #1a9956;
+    --bs-info: #4b7bec;
+    --bs-warning: #e68a00;
+    --bs-danger: #e63946;
+    --bs-light: #a3afbd;
+    --bs-dark: #394c62;
+    --bs-gray: rgba(38, 60, 85, 0.5);
+}
+
+/* Custom styles */
+body {
+    font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Helvetica,
+        Arial,
+        sans-serif;
+    background-color: #f3f7fb;
+    color: #1f2d3d;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.font-numeric {
+    font-family: "Roboto", sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.font-google {
+    font-family: "Google Sans", sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   App Portal Custom Arbitrary Pixel Font Classes Overrides (+5%)
+   Scoped strictly to .app-portal container
+   ───────────────────────────────────────────────────────────── */
+/* .app-portal .text-\[5px\] { font-size: 5.25px !important; }
+.app-portal .text-\[5\.5px\] { font-size: 5.775px !important; }
+.app-portal .text-\[6px\] { font-size: 6.3px !important; }
+.app-portal .text-\[6\.5px\] { font-size: 6.825px !important; }
+.app-portal .text-\[7px\] { font-size: 7.35px !important; }
+.app-portal .text-\[7\.5px\] { font-size: 7.875px !important; }
+.app-portal .text-\[8px\] { font-size: 8.4px !important; }
+.app-portal .text-\[8\.5px\] { font-size: 8.925px !important; }
+.app-portal .text-\[9px\] { font-size: 9.45px !important; }
+.app-portal .text-\[9\.5px\] { font-size: 9.975px !important; }
+.app-portal .text-\[10px\] { font-size: 10.5px !important; }
+.app-portal .text-\[10\.5px\] { font-size: 11.025px !important; }
+.app-portal .text-\[11px\] { font-size: 11.55px !important; }
+.app-portal .text-\[11\.5px\] { font-size: 12.075px !important; }
+.app-portal .text-\[12px\] { font-size: 12.6px !important; }
+.app-portal .text-\[12\.5px\] { font-size: 13.125px !important; }
+.app-portal .text-\[13px\] { font-size: 13.65px !important; }
+.app-portal .text-\[13\.5px\] { font-size: 14.175px !important; }
+.app-portal .text-\[14px\] { font-size: 14.7px !important; }
+.app-portal .text-\[14\.5px\] { font-size: 15.225px !important; }
+.app-portal .text-\[15px\] { font-size: 15.75px !important; }
+.app-portal .text-\[15\.5px\] { font-size: 16.275px !important; }
+.app-portal .text-\[16px\] { font-size: 16.8px !important; }
+.app-portal .text-\[16\.5px\] { font-size: 17.325px !important; }
+.app-portal .text-\[17px\] { font-size: 17.85px !important; }
+.app-portal .text-\[17\.5px\] { font-size: 18.375px !important; }
+.app-portal .text-\[18px\] { font-size: 18.9px !important; }
+.app-portal .text-\[18\.5px\] { font-size: 19.425px !important; }
+.app-portal .text-\[19px\] { font-size: 19.95px !important; }
+.app-portal .text-\[19\.5px\] { font-size: 20.475px !important; }
+.app-portal .text-\[20px\] { font-size: 21px !important; }
+.app-portal .text-\[20\.5px\] { font-size: 21.525px !important; }
+.app-portal .text-\[21px\] { font-size: 22.05px !important; }
+.app-portal .text-\[21\.5px\] { font-size: 22.575px !important; }
+.app-portal .text-\[22px\] { font-size: 23.1px !important; }
+.app-portal .text-\[22\.5px\] { font-size: 23.625px !important; }
+.app-portal .text-\[23px\] { font-size: 24.15px !important; }
+.app-portal .text-\[23\.5px\] { font-size: 24.675px !important; }
+.app-portal .text-\[24px\] { font-size: 25.2px !important; }
+.app-portal .text-\[24\.5px\] { font-size: 25.725px !important; }
+.app-portal .text-\[25px\] { font-size: 26.25px !important; }
+.app-portal .text-\[25\.5px\] { font-size: 26.775px !important; }
+.app-portal .text-\[26px\] { font-size: 27.3px !important; }
+.app-portal .text-\[26\.5px\] { font-size: 27.825px !important; }
+.app-portal .text-\[27px\] { font-size: 28.35px !important; }
+.app-portal .text-\[27\.5px\] { font-size: 28.875px !important; }
+.app-portal .text-\[28px\] { font-size: 29.4px !important; }
+.app-portal .text-\[28\.5px\] { font-size: 29.925px !important; }
+.app-portal .text-\[29px\] { font-size: 30.45px !important; }
+.app-portal .text-\[29\.5px\] { font-size: 30.975px !important; }
+.app-portal .text-\[30px\] { font-size: 31.5px !important; }
+.app-portal .text-\[32px\] { font-size: 33.6px !important; } */
+
+/* Global Consistent Scrollbar Styling */
+html ::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html ::-webkit-scrollbar-thumb {
+    background-color: #e2e8f0 !important;
+    border-radius: 20px !important;
+    border: 3px solid #f3f7fb !important;
+}
+
+html ::-webkit-scrollbar-thumb:hover {
+    background-color: #cbd5e1 !important;
+}
+
+/* Hide scrollbar arrows (buttons) */
+::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* For Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #e6ebf1 transparent;
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
+
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-image: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 30px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-inner-spin-button,
+input[type="time"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-clear-button,
+input[type="time"]::-webkit-clear-button {
+    display: none !important;
+    -webkit-appearance: none !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    pointer-events: none !important;
+}
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-float {
+    animation: float 20s infinite ease-in-out;
+}
+
+.animate-float-delayed {
+    animation: float 25s infinite ease-in-out reverse;
+    animation-delay: -5s;
+}
+
+/* Prevent auto-zoom on iOS/iPhone when focusing input/select/textarea elements */
+/* @media screen and (max-width: 768px) {
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+} */
+
+html, body {
+    touch-action: manipulation;
+    overscroll-behavior: none;
+}
+
+@keyframes app-slide-from-right {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes app-slide-from-left {
+    from { transform: translateX(-30%); }
+    to   { transform: translateX(0); }
+}
+
+.app-page-enter-forward {
+    animation: app-slide-from-right 150ms ease-out both;
+}
+
+.app-page-enter-back {
+    animation: app-slide-from-left 150ms ease-out both;
+}
+
+@keyframes app-slide-to-right {
+    from { transform: translateX(0); }
+    to   { transform: translateX(100%); }
+}
+
+.app-page-exit-back {
+    animation: app-slide-to-right 150ms ease-out forwards;
+    pointer-events: none;
+}
+
+/* Progress and Spinner moving parts */
+@keyframes progress-stripes {
+    from { background-position: 16px 0; }
+    to { background-position: 0 0; }
+}
+
+@keyframes progress-slide {
+    from { left: -40%; }
+    to { left: 100%; }
+}
+
+@keyframes spinner-bar {
+    0%, 100% { transform: scaleY(0.4); }
+    50% { transform: scaleY(1); }
+}
