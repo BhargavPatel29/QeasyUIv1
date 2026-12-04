@@ -160,7 +160,7 @@ const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
                 <div 
                     id="autocomplete-portal"
                     ref={suggestionsRef}
-                    className={`fixed bg-white border border-line rounded shadow-sm z-[99999] overflow-hidden origin-top flex flex-col transition-all duration-150 ease-out transform ${
+                    className={`fixed bg-white border border-line rounded-dropdown shadow-sm z-[99999] overflow-hidden origin-top flex flex-col transition-all duration-150 ease-out transform ${
                         active
                             ? "opacity-100 scale-100 translate-y-0"
                             : "opacity-0 scale-95 -translate-y-1 pointer-events-none"

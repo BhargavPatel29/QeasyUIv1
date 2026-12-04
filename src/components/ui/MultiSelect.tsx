@@ -323,7 +323,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
             </div>
 
             {mounted && !disabled && (
-                <div className={`absolute top-full left-0 mt-1 w-full bg-white border border-line rounded shadow-sm z-[1001] overflow-hidden origin-top transition-all duration-150 ease-out transform ${
+                <div className={`absolute top-full left-0 mt-1 w-full bg-white border border-line rounded-dropdown shadow-sm z-[1001] overflow-hidden origin-top transition-all duration-150 ease-out transform ${
                     active
                         ? "opacity-100 scale-100 translate-y-0"
                         : "opacity-0 scale-95 -translate-y-1 pointer-events-none"

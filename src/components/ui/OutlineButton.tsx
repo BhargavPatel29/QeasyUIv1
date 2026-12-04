@@ -23,11 +23,12 @@ const OutlineButton: React.FC<OutlineButtonProps> = ({ children, icon: Icon, ico
         <button
             className={`
                 ${fullWidth ? "w-full" : ""} 
-                ${sizes[size]} flex items-center justify-center gap-2 font-semibold cursor-pointer border
-                disabled:opacity-50 disabled:cursor-not-allowed
-                ${variant ? `${outlineColors[variant]} hover:bg-surface-subtle` : "text-primary border-primary/20 hover:bg-primary/5"}
+                ${sizes[size]} flex items-center justify-center gap-2 font-semibold cursor-pointer select-none border
+                enabled:active:scale-[0.98]
+                disabled:opacity-45 disabled:saturate-50 disabled:cursor-not-allowed
+                ${variant ? `${outlineColors[variant]} enabled:hover:bg-surface-subtle enabled:active:bg-surface-muted` : "text-primary border-primary/20 enabled:hover:bg-primary/5 enabled:active:bg-primary/10"}
                 ${dashed ? "border-dashed" : ""} ${pill ? "rounded-full" : "rounded"}
-                transition-all 
+                transition-all duration-150 ease-out
                 ${className}
             `}
             {...props}

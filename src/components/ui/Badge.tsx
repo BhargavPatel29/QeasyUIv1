@@ -239,7 +239,7 @@ const Badge: React.FC<BadgeProps> = ({
             {mounted && dropdownPos && createPortal(
                 <div
                     ref={dropdownRef}
-                    className={`fixed z-[9999] bg-white border border-line rounded shadow-sm py-1 ${dropdownWidth} flex flex-col overflow-hidden divide-y divide-line-subtle normal-case transition-all duration-150 ease-out transform ${
+                    className={`fixed z-[9999] bg-white border border-line rounded-dropdown shadow-sm py-1 ${dropdownWidth} flex flex-col overflow-hidden divide-y divide-line-subtle normal-case transition-all duration-150 ease-out transform ${
                         dropdownPos.showAbove ? "origin-bottom" : "origin-top"
                     } ${
                         active

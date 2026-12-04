@@ -553,7 +553,7 @@ export function DataTable<T extends { id: string | number }>({
                               />
                               <div
                                 className={cn(
-                                  "absolute left-0 top-full bg-white border border-line rounded shadow-sm z-50 flex flex-col w-auto overflow-hidden divide-y divide-line-subtle origin-top transition-all duration-150 ease-out transform select-none",
+                                  "absolute left-0 top-full bg-white border border-line rounded-dropdown shadow-sm z-50 flex flex-col w-auto overflow-hidden divide-y divide-line-subtle origin-top transition-all duration-150 ease-out transform select-none",
                                   dropdownActive
                                     ? "opacity-100 scale-100 translate-y-0"
                                     : "opacity-0 scale-95 -translate-y-1 pointer-events-none"

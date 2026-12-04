@@ -17,16 +17,16 @@ const FloatingButton: React.FC<FloatingButtonProps> = ({
     ...props
 }) => {
     const baseStyles =
-        "absolute bottom-6 right-6 z-20 shadow-lg hover:shadow-xl flex items-center justify-center transition-all duration-150 ease-out cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed";
+        "absolute bottom-6 right-6 z-20 shadow-lg enabled:hover:shadow-xl enabled:active:scale-95 enabled:active:shadow-md flex items-center justify-center transition-all duration-150 ease-out cursor-pointer select-none disabled:opacity-45 disabled:saturate-50 disabled:shadow-none disabled:cursor-not-allowed";
 
     const variants = {
-        primary: "bg-primary hover:bg-primary-hover text-white border border-transparent",
-        success: "bg-success-text hover:bg-success-text/90 text-white border border-transparent",
-        secondary: "bg-white text-ink-strong border border-line-input hover:bg-surface-subtle hover:text-ink",
-        warning: "bg-warning hover:bg-warning-hover text-warning-on-solid border border-transparent",
-        info: "bg-info hover:bg-info-hover text-white border border-transparent",
-        dark: "bg-surface-dark hover:bg-surface-dark-hover text-white border border-transparent",
-        danger: "bg-danger text-white hover:bg-danger-hover border border-transparent",
+        primary: "bg-primary enabled:hover:bg-primary-hover enabled:active:bg-primary-active text-white border border-transparent",
+        success: "bg-success-text enabled:hover:bg-success-text/90 enabled:active:brightness-90 text-white border border-transparent",
+        secondary: "bg-white text-ink-strong border border-line-input enabled:hover:bg-surface-subtle enabled:hover:text-ink enabled:active:bg-surface-muted",
+        warning: "bg-warning enabled:hover:bg-warning-hover enabled:active:brightness-95 text-warning-on-solid border border-transparent",
+        info: "bg-info enabled:hover:bg-info-hover enabled:active:brightness-90 text-white border border-transparent",
+        dark: "bg-surface-dark enabled:hover:bg-surface-dark-hover enabled:active:brightness-90 text-white border border-transparent",
+        danger: "bg-danger text-white enabled:hover:bg-danger-hover enabled:active:brightness-90 border border-transparent",
     };
 
     // If text is provided and not empty, render as a pill (extended FAB), otherwise render as a perfect circle.

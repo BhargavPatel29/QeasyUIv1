@@ -6,7 +6,8 @@
    ============================================================================ */
 @theme {
     /* 1. Corner Radius (Khuna) */
-    --radius: 5px;
+    --radius: 6px;
+    --radius-dropdown: calc(var(--radius) + 1px);
     --radius-xs: 2px;
     --radius-sm: 4px;
 

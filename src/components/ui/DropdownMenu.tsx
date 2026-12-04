@@ -54,7 +54,7 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ trigger, items, align = "ri
                         }}
                     />
                     <div
-                        className={`absolute ${align === 'right' ? 'right-0 origin-top-right' : 'left-0 origin-top-left'} mt-1 w-fit min-w-36 max-w-48 bg-white border border-line rounded shadow-sm z-50 py-1 overflow-hidden transition-all duration-150 ease-out transform select-none ${
+                        className={`absolute ${align === 'right' ? 'right-0 origin-top-right' : 'left-0 origin-top-left'} mt-1 w-fit min-w-36 max-w-48 bg-white border border-line rounded-dropdown shadow-sm z-50 py-1 overflow-hidden transition-all duration-150 ease-out transform select-none ${
                             active
                                 ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
                                 : 'opacity-0 scale-95 -translate-y-1 pointer-events-none'

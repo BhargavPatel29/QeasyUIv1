@@ -6,40 +6,40 @@ import api from "@/service";
 import { fmtDate8 } from "@/utils/dateUtils";
 
 interface SelectOption {
-  label: string;
-  value: any;
-  icon?: LucideIcon;
-  description?: string;
+    label: string;
+    value: any;
+    icon?: LucideIcon;
+    description?: string;
 }
 
 interface SelectProps {
-  options?: (string | SelectOption)[];
-  value: any;
-  onChange: (val: any, opt?: any) => void;
-  label?: string;
-  className?: string;
-  placeholder?: string;
-  searchable?: boolean;
-  isMulti?: boolean;
-  multiLine?: boolean;
-  icon?: LucideIcon;
-  required?: boolean;
-  disabled?: boolean;
-  error?: string;
-  showOptionIcon?: boolean;
-  size?: "sm" | "md" | "lg";
-  clearable?: boolean;
-  minSearchLength?: number;
-  limit?: number;
-  asyncUrl?: string;
-  valueKey?: string;
-  labelKey?: string;
-  descriptionKey?: string | ((opt: any) => string | undefined);
+    options?: (string | SelectOption)[];
+    value: any;
+    onChange: (val: any, opt?: any) => void;
+    label?: string;
+    className?: string;
+    placeholder?: string;
+    searchable?: boolean;
+    isMulti?: boolean;
+    multiLine?: boolean;
+    icon?: LucideIcon;
+    required?: boolean;
+    disabled?: boolean;
+    error?: string;
+    showOptionIcon?: boolean;
+    size?: "sm" | "md" | "lg";
+    clearable?: boolean;
+    minSearchLength?: number;
+    limit?: number;
+    asyncUrl?: string;
+    valueKey?: string;
+    labelKey?: string;
+    descriptionKey?: string | ((opt: any) => string | undefined);
 }
 
-const Select = React.forwardRef<HTMLDivElement, SelectProps>(({ 
-    options, value, onChange, label, className = "", placeholder, 
-    searchable = true, isMulti = false, multiLine = false, icon: Icon, 
+const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
+    options, value, onChange, label, className = "", placeholder,
+    searchable = true, isMulti = false, multiLine = false, icon: Icon,
     required, disabled = false, error, showOptionIcon = true,
     size = "md", clearable = false, minSearchLength = 0, limit = 20,
     asyncUrl, valueKey, labelKey, descriptionKey
@@ -64,20 +64,20 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
 
     // Update position whenever dropdown opens
     const updatePosition = () => {
-      if (dropdownRef.current) {
-        const rect = dropdownRef.current.getBoundingClientRect();
-        const spaceBelow = window.innerHeight - rect.bottom;
-        const dropdownHeight = 310; // Approx max height (240px options + search + padding)
-        
-        const openUpwards = spaceBelow < dropdownHeight && rect.top > dropdownHeight;
-        
-        setDropdownPos({
-          top: openUpwards ? rect.top + 23 : rect.bottom + 0,
-          left: rect.left,
-          width: rect.width,
-          isUpwards: openUpwards
-        });
-      }
+        if (dropdownRef.current) {
+            const rect = dropdownRef.current.getBoundingClientRect();
+            const spaceBelow = window.innerHeight - rect.bottom;
+            const dropdownHeight = 310; // Approx max height (240px options + search + padding)
+
+            const openUpwards = spaceBelow < dropdownHeight && rect.top > dropdownHeight;
+
+            setDropdownPos({
+                top: openUpwards ? rect.top + 23 : rect.bottom + 0,
+                left: rect.left,
+                width: rect.width,
+                isUpwards: openUpwards
+            });
+        }
     };
 
     useEffect(() => {
@@ -85,22 +85,22 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
             if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
                 const optionsMenu = document.getElementById('select-dropdown-portal');
                 if (optionsMenu && !optionsMenu.contains(event.target as Node)) {
-                  setIsOpen(false);
+                    setIsOpen(false);
                 }
             }
         };
-        
+
         if (isOpen) {
-          updatePosition();
-          window.addEventListener("scroll", updatePosition, true);
-          window.addEventListener("resize", updatePosition);
-          document.addEventListener("mousedown", handleClickOutside);
+            updatePosition();
+            window.addEventListener("scroll", updatePosition, true);
+            window.addEventListener("resize", updatePosition);
+            document.addEventListener("mousedown", handleClickOutside);
         }
 
         return () => {
-          window.removeEventListener("scroll", updatePosition, true);
-          window.removeEventListener("resize", updatePosition);
-          document.removeEventListener("mousedown", handleClickOutside);
+            window.removeEventListener("scroll", updatePosition, true);
+            window.removeEventListener("resize", updatePosition);
+            document.removeEventListener("mousedown", handleClickOutside);
         };
     }, [isOpen]);
 
@@ -129,20 +129,20 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
         if (labelKey && option[labelKey] !== undefined) {
             return String(option[labelKey]);
         }
-        
+
         const lbl = option.label !== undefined ? option.label :
-                    (option.partyName !== undefined ? option.partyName :
-                    (option.quotCd !== undefined ? (option.quotCustName ? `${option.quotCd} — ${option.quotCustName}` : option.quotCd) :
+            (option.partyName !== undefined ? option.partyName :
+                (option.quotCd !== undefined ? (option.quotCustName ? `${option.quotCd} — ${option.quotCustName}` : option.quotCd) :
                     (option.ordCd !== undefined ? (option.ordCustName ? `${option.ordCd} — ${option.ordCustName}` : option.ordCd) :
-                    (option.step1CustName !== undefined && option.step1CustName ? option.step1CustName :
-                    (option.leadBusiness !== undefined ? option.leadBusiness :
-                    (option.lmdBusiness !== undefined ? option.lmdBusiness :
-                    (option.empName !== undefined ? option.empName :
-                    (option.prdName !== undefined ? option.prdName :
-                    (option.mmName !== undefined ? option.mmName :
-                    (option.pmName !== undefined ? option.pmName :
-                    (option.mName !== undefined ? option.mName :
-                    option.label)))))))))));
+                        (option.step1CustName !== undefined && option.step1CustName ? option.step1CustName :
+                            (option.leadBusiness !== undefined ? option.leadBusiness :
+                                (option.lmdBusiness !== undefined ? option.lmdBusiness :
+                                    (option.empName !== undefined ? option.empName :
+                                        (option.prdName !== undefined ? option.prdName :
+                                            (option.mmName !== undefined ? option.mmName :
+                                                (option.pmName !== undefined ? option.pmName :
+                                                    (option.mName !== undefined ? option.mName :
+                                                        option.label)))))))))));
         return lbl ? String(lbl) : "";
     };
 
@@ -308,16 +308,16 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
 
     const activeOptions = asyncUrl ? asyncOptions : (options || []);
 
-    const filteredOptions = asyncUrl 
-        ? activeOptions 
-        : activeOptions.filter((option) => 
+    const filteredOptions = asyncUrl
+        ? activeOptions
+        : activeOptions.filter((option) =>
             getOptionLabel(option).toLowerCase().includes(searchTerm.toLowerCase())
-          );
+        );
 
     const visibleOptions = limit && !asyncUrl ? filteredOptions.slice(0, limit) : filteredOptions;
-    
-    const hasMoreOptions = asyncUrl 
-        ? filteredOptions.length >= (limit || 0) 
+
+    const hasMoreOptions = asyncUrl
+        ? filteredOptions.length >= (limit || 0)
         : filteredOptions.length > (limit || 0);
 
     useEffect(() => {
@@ -345,9 +345,9 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
 
     const handleMouseDown = (e: React.MouseEvent) => {
         if (disabled) return;
-        e.preventDefault(); 
+        e.preventDefault();
         toggleDropdown();
-        
+
         if (!isOpen) {
             setTimeout(() => {
                 if (searchable && searchInputRef.current) {
@@ -366,12 +366,12 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
 
     const handleBlur = (e: React.FocusEvent) => {
         if (dropdownRef.current && !dropdownRef.current.contains(e.relatedTarget as Node)) {
-          const portal = document.getElementById('select-dropdown-portal');
-          if (portal && !portal.contains(e.relatedTarget as Node)) {
-            setIsOpen(false);
-          } else if (!portal) {
-            setIsOpen(false);
-          }
+            const portal = document.getElementById('select-dropdown-portal');
+            if (portal && !portal.contains(e.relatedTarget as Node)) {
+                setIsOpen(false);
+            } else if (!portal) {
+                setIsOpen(false);
+            }
         }
     };
 
@@ -388,7 +388,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
         switch (e.key) {
             case "ArrowDown":
                 e.preventDefault();
-                setHighlightedIndex(prev => 
+                setHighlightedIndex(prev =>
                     prev < visibleOptions.length - 1 ? prev + 1 : prev
                 );
                 break;
@@ -476,7 +476,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
         if (initialLabel) {
             return <div className={multiLine ? "" : "truncate"}>{initialLabel}</div>;
         }
-        
+
         return <span className="text-ink-light block truncate">{placeholder || "Select option"}</span>;
     };
 
@@ -503,12 +503,11 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                     className={`w-full border rounded flex ${multiLine ? 'items-start' : 'items-center'} justify-between transition-all focus:outline-none cursor-pointer
                         ${size === "sm" ? "min-h-[24px] py-0 text-[length:var(--font-size-sm)]" : size === "lg" ? "min-h-[42px] py-2 text-[length:var(--font-size-lg)]" : "min-h-[30px] py-0.5 text-[length:var(--font-size-base)]"}
                         ${Icon ? (size === "sm" ? "pl-[27px] pr-[4px]" : size === "lg" ? "pl-10 pr-3" : "pl-[31px] pr-[6px]") : (size === "sm" ? "pl-2 pr-[4px]" : size === "lg" ? "pl-4 pr-3" : "pl-3 pr-[6px]")}
-                        ${
-                            disabled
-                                ? "bg-surface-muted border-line-input text-ink-light cursor-not-allowed"
-                                : error
-                                  ? "bg-white border-danger text-ink focus:ring-danger/20"
-                                  : "bg-white border-line-input text-ink hover:border-line-input-hover focus:ring-2 focus:ring-primary/15 focus:border-primary"
+                        ${disabled
+                            ? "bg-surface-muted border-line-input text-ink-light cursor-not-allowed"
+                            : error
+                                ? "bg-white border-danger text-ink focus:ring-danger/20"
+                                : "bg-white border-line-input text-ink hover:border-line-input-hover focus:ring-2 focus:ring-primary/15 focus:border-primary"
                         }`}
                 >
                     <div className="flex-1 text-left overflow-hidden">
@@ -529,32 +528,30 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                 <X size={14} />
                             </span>
                         )}
-                        <ChevronDown className={`shrink-0 ${multiLine ? 'mt-[2px]' : ''} text-ink-muted transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`} size={ size === "sm" ? 14 : 16 } />
+                        <ChevronDown className={`shrink-0 ${multiLine ? 'mt-[2px]' : ''} text-ink-muted transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`} size={size === "sm" ? 14 : 16} />
                     </div>
                 </button>
             </div>
             {error && <p className="mt-1 text-[length:var(--font-size-sm)] text-danger animate-in fade-in slide-in-from-top-1 duration-150 ease-out">{error}</p>}
 
             {mounted && dropdownPos && createPortal(
-                <div 
-                  id="select-dropdown-portal"
-                  className={`fixed bg-white border border-line rounded shadow-sm z-[99999] overflow-hidden transition-all duration-150 ease-out transform ${
-                    dropdownPos.isUpwards 
-                      ? "flex flex-col-reverse origin-bottom" 
-                      : "flex flex-col origin-top"
-                  } ${
-                    active
-                      ? "opacity-100 scale-100 translate-y-0"
-                      : `opacity-0 scale-95 ${dropdownPos.isUpwards ? "-translate-y-1" : "translate-y-1"} pointer-events-none`
-                  }`}
-                  style={{
-                    top: dropdownPos.isUpwards ? 'auto' : `${dropdownPos.top}px`,
-                    bottom: dropdownPos.isUpwards ? `${window.innerHeight - dropdownPos.top}px` : 'auto',
-                    left: `${dropdownPos.left}px`,
-                    width: `${dropdownPos.width}px`
-                  }}
-                  onBlur={handleBlur}
-                  onMouseDown={(e) => e.stopPropagation()} 
+                <div
+                    id="select-dropdown-portal"
+                    className={`fixed bg-white border border-line rounded-dropdown shadow-sm z-[99999] overflow-hidden transition-all duration-150 ease-out transform ${dropdownPos.isUpwards
+                        ? "flex flex-col-reverse origin-bottom"
+                        : "flex flex-col origin-top"
+                        } ${active
+                            ? "opacity-100 scale-100 translate-y-0"
+                            : `opacity-0 scale-95 ${dropdownPos.isUpwards ? "-translate-y-1" : "translate-y-1"} pointer-events-none`
+                        }`}
+                    style={{
+                        top: dropdownPos.isUpwards ? 'auto' : `${dropdownPos.top}px`,
+                        bottom: dropdownPos.isUpwards ? `${window.innerHeight - dropdownPos.top}px` : 'auto',
+                        left: `${dropdownPos.left}px`,
+                        width: `${dropdownPos.width}px`
+                    }}
+                    onBlur={handleBlur}
+                    onMouseDown={(e) => e.stopPropagation()}
                 >
                     {searchable && (
                         <div className={`p-2.5 bg-surface-subtle ${dropdownPos.isUpwards ? "border-t" : "border-b"} border-line`}>
@@ -597,7 +594,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                             key={index}
                                             type="button"
                                             tabIndex={-1}
-                                            className={`w-full text-left p-2.5 text-[length:var(--font-size-base)] flex items-center justify-between gap-2 transition-colors border-b border-line/50 last:border-b-0
+                                            className={`w-full text-left p-2 text-[length:var(--font-size-base)] flex items-center justify-between gap-2 transition-colors border-b border-line/70 last:border-b-0
                                                 ${isHighlighted ? "bg-primary-soft text-primary" : "text-ink hover:bg-surface-subtle"}
                                                 ${isOptSelected ? "font-semibold text-primary bg-primary-soft" : ""}
                                             `}

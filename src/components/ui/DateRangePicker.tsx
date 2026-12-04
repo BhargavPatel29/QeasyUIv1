@@ -256,7 +256,7 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                             zIndex: 3000,
                         }}
                         className={cn(
-                            "bg-white border border-line rounded shadow-sm overflow-hidden flex flex-col md:flex-row transition-all duration-150 ease-out transform select-none pointer-events-auto",
+                            "bg-white border border-line rounded-dropdown shadow-sm overflow-hidden flex flex-col md:flex-row transition-all duration-150 ease-out transform select-none pointer-events-auto",
                             dropdownPos.isUpwards ? "origin-bottom" : "origin-top",
                             active
                                 ? "opacity-100 scale-100 translate-y-0"
