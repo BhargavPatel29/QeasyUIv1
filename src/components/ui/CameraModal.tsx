@@ -638,17 +638,17 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                 }}
                             >
                                 {/* Corner guidelines */}
-                                <div className="absolute -top-[2px] -left-[2px] w-4 h-4 border-t-[3px] border-l-[3px] border-[#155fb5]" />
-                                <div className="absolute -top-[2px] -right-[2px] w-4 h-4 border-t-[3px] border-r-[3px] border-[#155fb5]" />
-                                <div className="absolute -bottom-[2px] -left-[2px] w-4 h-4 border-b-[3px] border-l-[3px] border-[#155fb5]" />
-                                <div className="absolute -bottom-[2px] -right-[2px] w-4 h-4 border-b-[3px] border-r-[3px] border-[#155fb5]" />
+                                <div className="absolute -top-[2px] -left-[2px] w-4 h-4 border-t-[3px] border-l-[3px] border-primary" />
+                                <div className="absolute -top-[2px] -right-[2px] w-4 h-4 border-t-[3px] border-r-[3px] border-primary" />
+                                <div className="absolute -bottom-[2px] -left-[2px] w-4 h-4 border-b-[3px] border-l-[3px] border-primary" />
+                                <div className="absolute -bottom-[2px] -right-[2px] w-4 h-4 border-b-[3px] border-r-[3px] border-primary" />
                             </div>
                         </div>
                     )}
 
                     {/* Top Bar Overlay */}
                     <div className="relative z-10 w-full px-6 py-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent flex items-center justify-between text-white">
-                        <h2 className="text-[16px] font-semibold tracking-wide drop-shadow-md">{title}</h2>
+                        <h2 className="text-[length:var(--font-size-xl)] font-semibold tracking-wide drop-shadow-md">{title}</h2>
                         <button
                             type="button"
                             onClick={handleClose}
@@ -664,20 +664,20 @@ const CameraModal: React.FC<CameraModalProps> = ({
                         <div className="absolute inset-0 z-[6] flex flex-col items-center justify-center bg-black/60 p-6 text-center text-white">
                             {loading && (
                                 <div className="flex flex-col items-center space-y-3">
-                                    <Loader2 className="w-10 h-10 animate-spin text-[#155fb5]" />
-                                    <span className="text-[14px] font-medium tracking-wide drop-shadow-sm">
+                                    <Loader2 className="w-10 h-10 animate-spin text-primary" />
+                                    <span className="text-[length:var(--font-size-md)] font-medium tracking-wide drop-shadow-sm">
                                         Initializing camera...
                                     </span>
                                 </div>
                             )}
                             {error && (
                                 <div className="flex flex-col items-center max-w-sm space-y-4 bg-black/80 p-6 rounded border border-white/10 shadow-2xl">
-                                    <AlertTriangle className="w-10 h-10 text-[#c5202b]" />
-                                    <p className="text-[14px] font-medium leading-relaxed">{error}</p>
+                                    <AlertTriangle className="w-10 h-10 text-danger" />
+                                    <p className="text-[length:var(--font-size-md)] font-medium leading-relaxed">{error}</p>
                                     <button
                                         type="button"
                                         onClick={startCamera}
-                                        className="px-4 py-2 bg-[#155fb5] hover:bg-[#104d94] active:bg-[#0d3f7a] rounded text-[13px] font-semibold transition-colors shadow-lg"
+                                        className="px-4 py-2 bg-primary hover:bg-primary-hover active:bg-primary-active rounded text-[length:var(--font-size-base)] font-semibold transition-colors shadow-lg"
                                     >
                                         Retry Camera
                                     </button>
@@ -706,7 +706,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                     type="button"
                                     onClick={() => applyZoom(zVal)}
                                     disabled={loading || !!error}
-                                    className={`w-7 h-7 rounded text-[11px] font-bold transition-all ${
+                                    className={`w-7 h-7 rounded text-[length:var(--font-size-xs)] font-bold transition-all ${
                                         Math.abs(zoom - zVal) < 0.2
                                             ? "bg-white text-black shadow-sm"
                                             : "bg-transparent text-white/80 hover:text-white hover:bg-white/10"
@@ -732,7 +732,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                 <button
                                     type="button"
                                     onClick={() => handleAspectRatioChange(1)}
-                                    className={`px-3 py-1.5 rounded text-[11px] font-semibold transition-all border ${
+                                    className={`px-3 py-1.5 rounded text-[length:var(--font-size-xs)] font-semibold transition-all border ${
                                         aspectRatio === 1
                                             ? "bg-white text-black border-white"
                                             : "bg-white/10 hover:bg-white/20 text-white border-white/10"
@@ -743,7 +743,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                 <button
                                     type="button"
                                     onClick={() => handleAspectRatioChange(3/4)}
-                                    className={`px-3 py-1.5 rounded text-[11px] font-semibold transition-all border ${
+                                    className={`px-3 py-1.5 rounded text-[length:var(--font-size-xs)] font-semibold transition-all border ${
                                         aspectRatio === 3/4
                                             ? "bg-white text-black border-white"
                                             : "bg-white/10 hover:bg-white/20 text-white border-white/10"
@@ -754,7 +754,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                 <button
                                     type="button"
                                     onClick={() => handleAspectRatioChange(4/3)}
-                                    className={`px-3 py-1.5 rounded text-[11px] font-semibold transition-all border ${
+                                    className={`px-3 py-1.5 rounded text-[length:var(--font-size-xs)] font-semibold transition-all border ${
                                         aspectRatio === 4/3
                                             ? "bg-white text-black border-white"
                                             : "bg-white/10 hover:bg-white/20 text-white border-white/10"
@@ -817,7 +817,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                 <>
                     {/* Cropping Mode Screen */}
                     <div className="relative z-10 w-full px-6 py-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent flex items-center justify-between text-white shrink-0">
-                        <h2 className="text-[16px] font-semibold tracking-wide drop-shadow-md">Crop Photo</h2>
+                        <h2 className="text-[length:var(--font-size-xl)] font-semibold tracking-wide drop-shadow-md">Crop Photo</h2>
                         <button
                             type="button"
                             onClick={handleClose}
@@ -856,10 +856,10 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                         }}
                                     >
                                         {/* Crop Box Corner Guidelines */}
-                                        <div className="absolute -top-1 -left-1 w-4 h-4 border-t-4 border-l-4 border-[#155fb5]" />
-                                        <div className="absolute -top-1 -right-1 w-4 h-4 border-t-4 border-r-4 border-[#155fb5]" />
-                                        <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b-4 border-l-4 border-[#155fb5]" />
-                                        <div className="absolute -bottom-1 -right-1 w-4 h-4 border-b-4 border-r-4 border-[#155fb5]" />
+                                        <div className="absolute -top-1 -left-1 w-4 h-4 border-t-4 border-l-4 border-primary" />
+                                        <div className="absolute -top-1 -right-1 w-4 h-4 border-t-4 border-r-4 border-primary" />
+                                        <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b-4 border-l-4 border-primary" />
+                                        <div className="absolute -bottom-1 -right-1 w-4 h-4 border-b-4 border-r-4 border-primary" />
 
                                         {/* Resize Corner Handles */}
                                         <div
@@ -868,7 +868,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                             onPointerUp={handlePointerUp}
                                             className="absolute -top-3.5 -left-3.5 w-7 h-7 flex items-center justify-center cursor-nwse-resize z-20"
                                         >
-                                            <div className="w-3 h-3 bg-white border border-[#155fb5] rounded-full shadow-md" />
+                                            <div className="w-3 h-3 bg-white border border-primary rounded-full shadow-md" />
                                         </div>
                                         <div
                                             onPointerDown={(e) => handlePointerDown(e, "ne")}
@@ -876,7 +876,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                             onPointerUp={handlePointerUp}
                                             className="absolute -top-3.5 -right-3.5 w-7 h-7 flex items-center justify-center cursor-nesw-resize z-20"
                                         >
-                                            <div className="w-3 h-3 bg-white border border-[#155fb5] rounded-full shadow-md" />
+                                            <div className="w-3 h-3 bg-white border border-primary rounded-full shadow-md" />
                                         </div>
                                         <div
                                             onPointerDown={(e) => handlePointerDown(e, "sw")}
@@ -884,7 +884,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                             onPointerUp={handlePointerUp}
                                             className="absolute -bottom-3.5 -left-3.5 w-7 h-7 flex items-center justify-center cursor-nesw-resize z-20"
                                         >
-                                            <div className="w-3 h-3 bg-white border border-[#155fb5] rounded-full shadow-md" />
+                                            <div className="w-3 h-3 bg-white border border-primary rounded-full shadow-md" />
                                         </div>
                                         <div
                                             onPointerDown={(e) => handlePointerDown(e, "se")}
@@ -892,7 +892,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                             onPointerUp={handlePointerUp}
                                             className="absolute -bottom-3.5 -right-3.5 w-7 h-7 flex items-center justify-center cursor-nwse-resize z-20"
                                         >
-                                            <div className="w-3 h-3 bg-white border border-[#155fb5] rounded-full shadow-md" />
+                                            <div className="w-3 h-3 bg-white border border-primary rounded-full shadow-md" />
                                         </div>
                                     </div>
                                 )}
@@ -908,7 +908,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                 <button
                                     type="button"
                                     onClick={() => handleAspectRatioChange(1)}
-                                    className={`px-3 py-1 rounded text-[11px] font-semibold transition-all border ${
+                                    className={`px-3 py-1 rounded text-[length:var(--font-size-xs)] font-semibold transition-all border ${
                                         aspectRatio === 1
                                             ? "bg-white text-black border-white"
                                             : "bg-white/10 hover:bg-white/20 text-white border-white/10"
@@ -919,7 +919,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                 <button
                                     type="button"
                                     onClick={() => handleAspectRatioChange(3/4)}
-                                    className={`px-3 py-1 rounded text-[11px] font-semibold transition-all border ${
+                                    className={`px-3 py-1 rounded text-[length:var(--font-size-xs)] font-semibold transition-all border ${
                                         aspectRatio === 3/4
                                             ? "bg-white text-black border-white"
                                             : "bg-white/10 hover:bg-white/20 text-white border-white/10"
@@ -930,7 +930,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                 <button
                                     type="button"
                                     onClick={() => handleAspectRatioChange(4/3)}
-                                    className={`px-3 py-1 rounded text-[11px] font-semibold transition-all border ${
+                                    className={`px-3 py-1 rounded text-[length:var(--font-size-xs)] font-semibold transition-all border ${
                                         aspectRatio === 4/3
                                             ? "bg-white text-black border-white"
                                             : "bg-white/10 hover:bg-white/20 text-white border-white/10"
@@ -954,7 +954,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                             <button
                                 type="button"
                                 onClick={handleRotateImage}
-                                className="px-3 h-[30px] bg-white/10 hover:bg-white/20 active:bg-white/30 text-white rounded transition-colors border border-white/10 flex items-center justify-center gap-1.5 text-[13px] font-semibold flex-1"
+                                className="px-3 h-[30px] bg-white/10 hover:bg-white/20 active:bg-white/30 text-white rounded transition-colors border border-white/10 flex items-center justify-center gap-1.5 text-[length:var(--font-size-base)] font-semibold flex-1"
                                 title="Rotate"
                             >
                                 <RotateCw size={14} />
@@ -964,7 +964,7 @@ const CameraModal: React.FC<CameraModalProps> = ({
                                 type="button"
                                 variant="primary"
                                 onClick={handleSaveCrop}
-                                className="flex-1 !h-[30px] !rounded shadow-lg shadow-[#155fb5]/20"
+                                className="flex-1 !h-[30px] !rounded shadow-lg shadow-primary/20"
                             >
                                 Save Crop
                             </Button>

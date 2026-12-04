@@ -81,7 +81,7 @@ const columns: Column<Person>[] = [
 const rowActions: RowAction<Person>[] = [
     { label: "View", icon: Eye, onClick: () => {} },
     { label: "Edit", icon: Pencil, onClick: () => {}, showInMoreMenu: true },
-    { label: "Delete", icon: Trash2, onClick: () => {}, showInMoreMenu: true, className: "text-[#c5202b] hover:bg-[#fdeeee]" },
+    { label: "Delete", icon: Trash2, onClick: () => {}, showInMoreMenu: true, className: "text-danger hover:bg-danger-soft" },
 ];
 
 const simpleTable = { data: people, columns, hideSearch: true, hidePagination: true, className: "min-h-0 h-auto flex-none" };
@@ -116,7 +116,7 @@ export function DataTableDemo() {
                     content: tableBox(
                         <DataTable
                             {...simpleTable}
-                            getRowClassName={(item) => (item.amount > 3000 ? "bg-[#e7f6ec]" : item.amount < 2000 ? "bg-[#fdeeee]" : "")}
+                            getRowClassName={(item) => (item.amount > 3000 ? "bg-success-soft" : item.amount < 2000 ? "bg-danger-soft" : "")}
                         />
                     ),
                 },

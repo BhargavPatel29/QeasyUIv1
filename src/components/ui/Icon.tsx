@@ -22,14 +22,14 @@ const iconSizes = { xs: 12, sm: 16, md: 20, lg: 24, xl: 32 };
 const boxSizes = { xs: "w-5 h-5", sm: "w-7 h-7", md: "w-9 h-9", lg: "w-11 h-11", xl: "w-14 h-14" };
 
 const plainColors: Record<ColorName | "muted", string> = {
-    primary: "text-[#155fb5]",
-    secondary: "text-[#5c6f82]",
-    success: "text-[#18803a]",
-    warning: "text-[#d9a906]",
-    danger: "text-[#c5202b]",
-    info: "text-[#0e7490]",
-    dark: "text-[#1f2d3d]",
-    muted: "text-[#8795a3]",
+    primary: "text-primary",
+    secondary: "text-ink-muted",
+    success: "text-success",
+    warning: "text-warning-border",
+    danger: "text-danger",
+    info: "text-info",
+    dark: "text-ink",
+    muted: "text-ink-light",
 };
 
 // An icon alone, or inside a colored box
@@ -64,8 +64,8 @@ const Icon: React.FC<IconProps> = ({
             {badge !== undefined && badge !== false && (
                 <span
                     className={cn(
-                        "absolute flex items-center justify-center rounded-full bg-[#c5202b] font-bold text-white ring-2 ring-white",
-                        badge === true ? "-top-0.5 -right-0.5 h-2 w-2" : "-top-1.5 -right-1.5 h-4 min-w-4 px-1 text-[10px]"
+                        "absolute flex items-center justify-center rounded-full bg-danger font-bold text-white ring-2 ring-white",
+                        badge === true ? "-top-0.5 -right-0.5 h-2 w-2" : "-top-1.5 -right-1.5 h-4 min-w-4 px-1 text-[length:var(--font-size-2xs)]"
                     )}
                 >
                     {badge === true ? null : badge}

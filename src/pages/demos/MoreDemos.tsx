@@ -221,7 +221,7 @@ export function ProgressDemo() {
                             <Button variant="secondary" onClick={() => setValue((v) => Math.min(100, v + 10))}>
                                 + 10
                             </Button>
-                            <span className="text-[13px] text-[#5c6f82]">{value}%</span>
+                            <span className="text-[length:var(--font-size-base)] text-ink-muted">{value}%</span>
                         </div>
                     ),
                 },
@@ -359,7 +359,7 @@ export function SpinnerDemo() {
                 {
                     title: "On Dark",
                     content: (
-                        <div className="flex w-fit items-center gap-6 rounded bg-[#1f2d3d] px-5 py-3">
+                        <div className="flex w-fit items-center gap-6 rounded bg-surface-dark px-5 py-3">
                             <Spinner color="white" />
                             <Spinner color="white" variant="dots" />
                             <Spinner color="white" variant="bars" />
@@ -382,7 +382,7 @@ export function SpinnerDemo() {
                 {
                     title: "Full Box",
                     content: (
-                        <div className="flex h-32 max-w-[456px] items-center justify-center rounded border border-[#c3cfda] bg-[#f6f9fb]">
+                        <div className="flex h-32 max-w-[456px] items-center justify-center rounded border border-line bg-surface-subtle">
                             <Spinner size="lg" label="Loading data..." labelPosition="bottom" />
                         </div>
                     ),
@@ -475,7 +475,7 @@ export function IconDemo() {
                 {
                     title: "With Text",
                     content: (
-                        <div className="flex flex-wrap gap-6 text-[13px] text-[#1f2d3d]">
+                        <div className="flex flex-wrap gap-6 text-[length:var(--font-size-base)] text-ink">
                             <span className="flex items-center gap-1.5">
                                 <Icon icon={Phone} size="sm" color="muted" /> 98250 00001
                             </span>

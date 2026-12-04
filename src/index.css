@@ -1,17 +1,145 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
-/* One animation (150ms ease-out) and one corner radius for every component */
+/* ============================================================================
+   THEME CONFIG (Edit only here to change radius, fonts, sizes & colors app-wide)
+   ============================================================================ */
 @theme {
+    /* 1. Corner Radius (Khuna) */
     --radius: 5px;
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+
+    /* 2. Font Family */
+    --font-sans:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Helvetica,
+        Arial,
+        sans-serif;
+    --font-numeric: "Roboto", sans-serif;
+    --font-google: "Google Sans", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    /* 3. Font Sizes */
+    --font-size-2xs: 10px;
+    --font-size-xs: 11px;
+    --font-size-tooltip: 11.5px;
+    --font-size-sm: 12px;
+    --font-size-base: 13px;
+    --font-size-md: 14px;
+    --font-size-lg: 15px;
+    --font-size-xl: 16px;
+    --font-size-h4: 18px;
+    --font-size-title: 20px;
+    --font-size-h3: 22px;
+    --font-size-h2: 26px;
+    --font-size-h1: 32px;
+    --font-size-display: 40px;
+
+    /* Standard Tailwind text-* aliases */
+    --text-xs: var(--font-size-xs);
+    --text-sm: var(--font-size-sm);
+    --text-base: var(--font-size-base);
+    --text-lg: var(--font-size-lg);
+    --text-xl: var(--font-size-xl);
+
+    /* 4. Font Colors (Text) */
+    --color-ink: #1f2d3d;
+    --color-ink-heading: #1f3a5c;
+    --color-ink-strong: #2b3d50;
+    --color-ink-table: #3d5369;
+    --color-ink-secondary: #516375;
+    --color-ink-muted: #5c6f82;
+    --color-ink-light: #8795a3;
+
+    /* 5. Brand & Surface Colors */
+    --color-primary: #155fb5;
+    --color-primary-hover: #104d94;
+    --color-primary-active: #0d3f7a;
+    --color-primary-soft: #e8f1fb;
+    --color-primary-soft-hover: #d6e6f8;
+    --color-primary-border: #b9d3f0;
+    --color-primary-gradient-to: #3d8be0;
+
+    --color-secondary: #5c6f82;
+    --color-secondary-soft: #eef3f8;
+    --color-secondary-soft-hover: #dde6ee;
+    --color-secondary-border: #c3cfda;
+    --color-secondary-gradient-to: #8fa5ba;
+
+    --color-surface: #ffffff;
+    --color-surface-page: #f3f7fb;
+    --color-surface-subtle: #f6f9fb;
+    --color-surface-muted: #eef3f8;
+    --color-surface-hover: #e8eef4;
+    --color-surface-active: #e4ebf2;
+    --color-surface-skeleton: #e1e9f1;
+    --color-surface-tint: #dde6ee;
+    --color-surface-grad-light: #f1f5f9;
+    --color-surface-dark: #1f2d3d;
+    --color-surface-dark-hover: #131d28;
+    --color-surface-dark-soft: #e4e8ec;
+    --color-surface-dark-soft-hover: #d3d9df;
+    --color-surface-dark-gradient-to: #4a5b6c;
+
+    /* 6. Border, Divider & Scrollbar Colors */
+    --color-line: #c3cfda;
+    --color-line-subtle: #d8e1e9;
+    --color-line-input: #adbdcc;
+    --color-line-input-hover: #8fa5ba;
+    --color-line-dark: #c3cbd3;
+    --color-switch-off: #a4b3c2;
+    --color-scrollbar-thumb: #e2e8f0;
+    --color-scrollbar-thumb-hover: #cbd5e1;
+    --color-scrollbar-ff: #e6ebf1;
+
+    /* 7. Status Colors (Success, Warning, Danger, Info) */
+    --color-success: #18803a;
+    --color-success-text: #17753a;
+    --color-success-soft: #e7f6ec;
+    --color-success-soft-hover: #d3eedc;
+    --color-success-border: #b9dfc5;
+    --color-success-gradient-to: #35b063;
+
+    --color-warning: #f5c518;
+    --color-warning-hover: #e3b40c;
+    --color-warning-border: #d9a906;
+    --color-warning-text: #8a5e00;
+    --color-warning-on-solid: #3d2f00;
+    --color-warning-soft: #fdf6e3;
+    --color-warning-soft-hover: #f9ebc3;
+    --color-warning-soft-border: #ecd9a8;
+    --color-warning-gradient-to: #f59e0b;
+
+    --color-danger: #c5202b;
+    --color-danger-hover: #a51a24;
+    --color-danger-text: #b51d27;
+    --color-danger-alt: #cf222e;
+    --color-danger-soft: #fdeeee;
+    --color-danger-soft-alt: #fff1f0;
+    --color-danger-soft-hover: #fadadc;
+    --color-danger-border: #f0c4c7;
+    --color-danger-gradient-to: #e8505b;
+
+    --color-info: #0e7490;
+    --color-info-hover: #0b5f76;
+    --color-info-soft: #e3f5f9;
+    --color-info-soft-hover: #cdecf3;
+    --color-info-border: #b5e0ea;
+    --color-info-gradient-to: #22a7c9;
+
+    /* 8. Transition Defaults */
     --default-transition-duration: 150ms;
     --default-transition-timing-function: var(--ease-out);
 }
 
 /* CSS Custom Properties for Theme Colors & Client Branding */
 :root {
-    --brand-primary: #155fb5;
-    --brand-secondary: #ffffff;
+    --brand-primary: var(--color-primary);
+    --brand-secondary: var(--color-surface);
 
     --bs-blue: #4b7bec;
     --bs-indigo: #6610f2;
@@ -24,7 +152,7 @@
     --bs-teal: #20c997;
     --bs-cyan: #009eb3;
     --bs-bhrgv: #654321;
-    --bs-primary: #155fb5;
+    --bs-primary: var(--color-primary);
     --bs-secondary: #69809a;
     --bs-success: #1a9956;
     --bs-info: #4b7bec;
@@ -37,16 +165,9 @@
 
 /* Custom styles */
 body {
-    font-family:
-        "Inter",
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Helvetica,
-        Arial,
-        sans-serif;
-    background-color: #f3f7fb;
-    color: #1f2d3d;
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-page);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     margin: 0;
@@ -54,70 +175,13 @@ body {
 }
 
 .font-numeric {
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-numeric);
     font-variant-numeric: tabular-nums;
 }
 
 .font-google {
-    font-family: "Google Sans", sans-serif;
+    font-family: var(--font-google);
 }
-
-/* ─────────────────────────────────────────────────────────────
-   App Portal Custom Arbitrary Pixel Font Classes Overrides (+5%)
-   Scoped strictly to .app-portal container
-   ───────────────────────────────────────────────────────────── */
-/* .app-portal .text-\[5px\] { font-size: 5.25px !important; }
-.app-portal .text-\[5\.5px\] { font-size: 5.775px !important; }
-.app-portal .text-\[6px\] { font-size: 6.3px !important; }
-.app-portal .text-\[6\.5px\] { font-size: 6.825px !important; }
-.app-portal .text-\[7px\] { font-size: 7.35px !important; }
-.app-portal .text-\[7\.5px\] { font-size: 7.875px !important; }
-.app-portal .text-\[8px\] { font-size: 8.4px !important; }
-.app-portal .text-\[8\.5px\] { font-size: 8.925px !important; }
-.app-portal .text-\[9px\] { font-size: 9.45px !important; }
-.app-portal .text-\[9\.5px\] { font-size: 9.975px !important; }
-.app-portal .text-\[10px\] { font-size: 10.5px !important; }
-.app-portal .text-\[10\.5px\] { font-size: 11.025px !important; }
-.app-portal .text-\[11px\] { font-size: 11.55px !important; }
-.app-portal .text-\[11\.5px\] { font-size: 12.075px !important; }
-.app-portal .text-\[12px\] { font-size: 12.6px !important; }
-.app-portal .text-\[12\.5px\] { font-size: 13.125px !important; }
-.app-portal .text-\[13px\] { font-size: 13.65px !important; }
-.app-portal .text-\[13\.5px\] { font-size: 14.175px !important; }
-.app-portal .text-\[14px\] { font-size: 14.7px !important; }
-.app-portal .text-\[14\.5px\] { font-size: 15.225px !important; }
-.app-portal .text-\[15px\] { font-size: 15.75px !important; }
-.app-portal .text-\[15\.5px\] { font-size: 16.275px !important; }
-.app-portal .text-\[16px\] { font-size: 16.8px !important; }
-.app-portal .text-\[16\.5px\] { font-size: 17.325px !important; }
-.app-portal .text-\[17px\] { font-size: 17.85px !important; }
-.app-portal .text-\[17\.5px\] { font-size: 18.375px !important; }
-.app-portal .text-\[18px\] { font-size: 18.9px !important; }
-.app-portal .text-\[18\.5px\] { font-size: 19.425px !important; }
-.app-portal .text-\[19px\] { font-size: 19.95px !important; }
-.app-portal .text-\[19\.5px\] { font-size: 20.475px !important; }
-.app-portal .text-\[20px\] { font-size: 21px !important; }
-.app-portal .text-\[20\.5px\] { font-size: 21.525px !important; }
-.app-portal .text-\[21px\] { font-size: 22.05px !important; }
-.app-portal .text-\[21\.5px\] { font-size: 22.575px !important; }
-.app-portal .text-\[22px\] { font-size: 23.1px !important; }
-.app-portal .text-\[22\.5px\] { font-size: 23.625px !important; }
-.app-portal .text-\[23px\] { font-size: 24.15px !important; }
-.app-portal .text-\[23\.5px\] { font-size: 24.675px !important; }
-.app-portal .text-\[24px\] { font-size: 25.2px !important; }
-.app-portal .text-\[24\.5px\] { font-size: 25.725px !important; }
-.app-portal .text-\[25px\] { font-size: 26.25px !important; }
-.app-portal .text-\[25\.5px\] { font-size: 26.775px !important; }
-.app-portal .text-\[26px\] { font-size: 27.3px !important; }
-.app-portal .text-\[26\.5px\] { font-size: 27.825px !important; }
-.app-portal .text-\[27px\] { font-size: 28.35px !important; }
-.app-portal .text-\[27\.5px\] { font-size: 28.875px !important; }
-.app-portal .text-\[28px\] { font-size: 29.4px !important; }
-.app-portal .text-\[28\.5px\] { font-size: 29.925px !important; }
-.app-portal .text-\[29px\] { font-size: 30.45px !important; }
-.app-portal .text-\[29\.5px\] { font-size: 30.975px !important; }
-.app-portal .text-\[30px\] { font-size: 31.5px !important; }
-.app-portal .text-\[32px\] { font-size: 33.6px !important; } */
 
 /* Global Consistent Scrollbar Styling */
 html ::-webkit-scrollbar {
@@ -130,13 +194,13 @@ html ::-webkit-scrollbar {
 }
 
 html ::-webkit-scrollbar-thumb {
-    background-color: #e2e8f0 !important;
+    background-color: var(--color-scrollbar-thumb) !important;
     border-radius: 20px !important;
-    border: 3px solid #f3f7fb !important;
+    border: 3px solid var(--color-surface-page) !important;
 }
 
 html ::-webkit-scrollbar-thumb:hover {
-    background-color: #cbd5e1 !important;
+    background-color: var(--color-scrollbar-thumb-hover) !important;
 }
 
 /* Hide scrollbar arrows (buttons) */
@@ -149,7 +213,7 @@ html ::-webkit-scrollbar-thumb:hover {
 /* For Firefox */
 * {
     scrollbar-width: thin;
-    scrollbar-color: #e6ebf1 transparent;
+    scrollbar-color: var(--color-scrollbar-ff) transparent;
 }
 
 @keyframes spin-slow {

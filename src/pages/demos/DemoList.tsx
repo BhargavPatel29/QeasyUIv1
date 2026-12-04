@@ -11,7 +11,7 @@ export function DemoList({ items }: { items: DemoItem[] }) {
         <div className="flex flex-col gap-4">
             {items.map(({ title, content }) => (
                 <div key={title}>
-                    <h3 className="mb-1.5 text-[12px] font-medium text-[#5c6f82]">{title}</h3>
+                    <h3 className="mb-1.5 text-[length:var(--font-size-sm)] font-medium text-ink-muted">{title}</h3>
                     {content}
                 </div>
             ))}

@@ -1,1 +1,1 @@
-export const sectionTitleClass = "mb-3 text-[14px] font-semibold text-[#1f3a5c]";
+export const sectionTitleClass = "mb-3 text-[length:var(--font-size-md)] font-semibold text-ink-heading";

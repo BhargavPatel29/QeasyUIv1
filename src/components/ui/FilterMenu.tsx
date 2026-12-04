@@ -68,7 +68,7 @@ const FilterMenu: React.FC<FilterMenuProps> = ({ children, activeCount = 0, alig
             >
                 <span className="hidden sm:inline">{label}</span>
                 {activeCount > 0 && (
-                    <span className="px-1.5 py-0.5 text-[11px] bg-[#155fb5] text-white rounded min-w-[20px] text-center font-bold">
+                    <span className="px-1.5 py-0.5 text-[length:var(--font-size-xs)] bg-primary text-white rounded min-w-[20px] text-center font-bold">
                         {activeCount}
                     </span>
                 )}
@@ -84,7 +84,7 @@ const FilterMenu: React.FC<FilterMenuProps> = ({ children, activeCount = 0, alig
                         onClick={() => setIsOpen(false)}
                     />
                     <div
-                        className={`absolute ${effectiveAlign === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left"} mt-2 w-72 max-w-[calc(100vw-1.5rem)] bg-white border border-[#c3cfda] rounded shadow-sm z-[100] p-4 flex flex-col gap-4 transition-all duration-150 ease-out transform select-none ${
+                        className={`absolute ${effectiveAlign === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left"} mt-2 w-72 max-w-[calc(100vw-1.5rem)] bg-white border border-line rounded shadow-sm z-[100] p-4 flex flex-col gap-4 transition-all duration-150 ease-out transform select-none ${
                             active
                                 ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                                 : "opacity-0 scale-95 -translate-y-1 pointer-events-none"

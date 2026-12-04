@@ -43,21 +43,21 @@ const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
             }
         >
             <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-[#fdeeee] flex items-center justify-center shrink-0">
-                    <AlertTriangle className="text-[#c5202b]" size={20} />
+                <div className="w-10 h-10 rounded-full bg-danger-soft flex items-center justify-center shrink-0">
+                    <AlertTriangle className="text-danger" size={20} />
                 </div>
                 <div className="space-y-2">
                     {message ? (
                         message
                     ) : (
                         <>
-                            <p className="font-semibold text-[#1f2d3d]">
+                            <p className="font-semibold text-ink">
                                 {prompt || (itemName ? `Are you sure you want to permanently delete "${itemName}"?` : `Permanently delete this record?`)}
                             </p>
-                            <p className="text-[#5c6f82] text-[13px]">
+                            <p className="text-ink-muted text-[length:var(--font-size-base)]">
                                 {itemName ? (
                                     <>
-                                        Removing <span className="font-bold text-[#1f2d3d]">"{itemName}"</span> will erase all associated records from the master. This action cannot be reversed.
+                                        Removing <span className="font-bold text-ink">"{itemName}"</span> will erase all associated records from the master. This action cannot be reversed.
                                     </>
                                 ) : (
                                     <>

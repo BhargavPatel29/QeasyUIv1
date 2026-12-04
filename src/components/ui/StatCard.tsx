@@ -16,9 +16,9 @@ interface StatCardProps {
     trend?: string; // e.g. "+12%"
 }
 
-const StatCard: React.FC<StatCardProps> = ({ label, value, icon: Icon, color = "text-[#155fb5]", bg = "bg-[#e8f1fb]", className = "", isLoading = false, variant = "primary", appearance = "default", vertical = false, trend }) => {
+const StatCard: React.FC<StatCardProps> = ({ label, value, icon: Icon, color = "text-primary", bg = "bg-primary-soft", className = "", isLoading = false, variant = "primary", appearance = "default", vertical = false, trend }) => {
     const isColored = appearance === "soft" || appearance === "solid";
-    const plainClass = "bg-white border-[#c3cfda] hover:border-[#8fa5ba]";
+    const plainClass = "bg-white border-line hover:border-line-input-hover";
     const boxClass = { default: plainClass, accent: plainClass, soft: softColors[variant], solid: solidColors[variant] }[appearance];
 
     return (
@@ -30,10 +30,10 @@ const StatCard: React.FC<StatCardProps> = ({ label, value, icon: Icon, color = "
                 </div>
             )}
             <div className="flex flex-col flex-1">
-                <span className={`text-[12px] font-medium ${isColored ? "" : "text-[#5c6f82]"}`}>{label}</span>
-                {isLoading ? <div className="h-6 w-16 bg-[#dde6ee] animate-pulse rounded mt-1"></div> : <span className={`text-[18px] leading-6 font-bold ${isColored ? "" : "text-[#1f2d3d]"}`}>{value}</span>}
+                <span className={`text-[length:var(--font-size-sm)] font-medium ${isColored ? "" : "text-ink-muted"}`}>{label}</span>
+                {isLoading ? <div className="h-6 w-16 bg-surface-tint animate-pulse rounded mt-1"></div> : <span className={`text-[length:var(--font-size-h4)] leading-6 font-bold ${isColored ? "" : "text-ink"}`}>{value}</span>}
                 {trend && (
-                    <span className={`text-[11px] font-semibold ${isColored ? "" : trend.startsWith("-") ? "text-[#b51d27]" : "text-[#17753a]"}`}>
+                    <span className={`text-[length:var(--font-size-xs)] font-semibold ${isColored ? "" : trend.startsWith("-") ? "text-danger-text" : "text-success-text"}`}>
                         {trend}
                     </span>
                 )}

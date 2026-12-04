@@ -440,7 +440,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                         const opt = activeOptions.find(o => String(getOptionValue(o)) === String(val));
                         const labelText = opt ? getOptionLabel(opt) : (initialMultiLabels[String(val)] || val);
                         return (
-                            <span key={val} className="flex shrink-0 items-center bg-[#e8f1fb] text-[#155fb5] px-1.5 py-0.5 rounded text-[11px] font-medium border border-[#155fb5]/20">
+                            <span key={val} className="flex shrink-0 items-center bg-primary-soft text-primary px-1.5 py-0.5 rounded text-[length:var(--font-size-xs)] font-medium border border-primary/20">
                                 {labelText}
                                 <span
                                     role="button"
@@ -448,7 +448,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                         e.stopPropagation();
                                         handleSelect(val);
                                     }}
-                                    className="ml-1 hover:bg-[#155fb5]/20 rounded cursor-pointer inline-flex items-center"
+                                    className="ml-1 hover:bg-primary/20 rounded cursor-pointer inline-flex items-center"
                                     tabIndex={-1}
                                 >
                                     <X className="w-3 h-3" size={12} />
@@ -471,26 +471,26 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
             return <div className={multiLine ? "" : "truncate"}>{getOptionLabel(selectedOption)}</div>;
         }
         if (initialLoading) {
-            return <span className="text-[#8795a3] block truncate">Loading...</span>;
+            return <span className="text-ink-light block truncate">Loading...</span>;
         }
         if (initialLabel) {
             return <div className={multiLine ? "" : "truncate"}>{initialLabel}</div>;
         }
         
-        return <span className="text-[#8795a3] block truncate">{placeholder || "Select option"}</span>;
+        return <span className="text-ink-light block truncate">{placeholder || "Select option"}</span>;
     };
 
     return (
         <div className={`relative ${className}`} ref={dropdownRef} onKeyDown={handleKeyDown} onBlur={handleBlur}>
             {label && (
-                <label className="block text-[13px] font-semibold text-[#1f2d3d] mb-1">
-                    {label} {required && <span className="text-[#c5202b]">*</span>}
+                <label className="block text-[length:var(--font-size-base)] font-semibold text-ink mb-1">
+                    {label} {required && <span className="text-danger">*</span>}
                 </label>
             )}
 
             <div className="relative w-full flex items-center">
                 {Icon && (
-                    <div className={`absolute ${size === "sm" ? "left-[5px]" : size === "lg" ? "left-3" : "left-[7px]"} ${multiLine ? "top-[7px]" : "top-1/2 -translate-y-1/2"} text-[#8795a3] pointer-events-none flex items-center`}>
+                    <div className={`absolute ${size === "sm" ? "left-[5px]" : size === "lg" ? "left-3" : "left-[7px]"} ${multiLine ? "top-[7px]" : "top-1/2 -translate-y-1/2"} text-ink-light pointer-events-none flex items-center`}>
                         <Icon size={size === "sm" ? 14 : size === "lg" ? 18 : 16} strokeWidth={2} className="mr-[2px]" />
                     </div>
                 )}
@@ -501,14 +501,14 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                     onFocus={handleFocus}
                     disabled={disabled}
                     className={`w-full border rounded flex ${multiLine ? 'items-start' : 'items-center'} justify-between transition-all focus:outline-none cursor-pointer
-                        ${size === "sm" ? "min-h-[24px] py-0 text-[12px]" : size === "lg" ? "min-h-[42px] py-2 text-[15px]" : "min-h-[30px] py-0.5 text-[13px]"}
+                        ${size === "sm" ? "min-h-[24px] py-0 text-[length:var(--font-size-sm)]" : size === "lg" ? "min-h-[42px] py-2 text-[length:var(--font-size-lg)]" : "min-h-[30px] py-0.5 text-[length:var(--font-size-base)]"}
                         ${Icon ? (size === "sm" ? "pl-[27px] pr-[4px]" : size === "lg" ? "pl-10 pr-3" : "pl-[31px] pr-[6px]") : (size === "sm" ? "pl-2 pr-[4px]" : size === "lg" ? "pl-4 pr-3" : "pl-3 pr-[6px]")}
                         ${
                             disabled
-                                ? "bg-[#eef3f8] border-[#adbdcc] text-[#8795a3] cursor-not-allowed"
+                                ? "bg-surface-muted border-line-input text-ink-light cursor-not-allowed"
                                 : error
-                                  ? "bg-white border-[#c5202b] text-[#1f2d3d] focus:ring-[#c5202b]/20"
-                                  : "bg-white border-[#adbdcc] text-[#1f2d3d] hover:border-[#8fa5ba] focus:ring-2 focus:ring-[#155fb5]/15 focus:border-[#155fb5]"
+                                  ? "bg-white border-danger text-ink focus:ring-danger/20"
+                                  : "bg-white border-line-input text-ink hover:border-line-input-hover focus:ring-2 focus:ring-primary/15 focus:border-primary"
                         }`}
                 >
                     <div className="flex-1 text-left overflow-hidden">
@@ -523,22 +523,22 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                     e.stopPropagation();
                                     onChange("");
                                 }}
-                                className="p-1 rounded text-[#8795a3] hover:bg-[#f3f7fb] hover:text-[#1f2d3d] transition-colors cursor-pointer inline-flex items-center"
+                                className="p-1 rounded text-ink-light hover:bg-surface-page hover:text-ink transition-colors cursor-pointer inline-flex items-center"
                                 title="Clear selection"
                             >
                                 <X size={14} />
                             </span>
                         )}
-                        <ChevronDown className={`shrink-0 ${multiLine ? 'mt-[2px]' : ''} text-[#5c6f82] transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`} size={ size === "sm" ? 14 : 16 } />
+                        <ChevronDown className={`shrink-0 ${multiLine ? 'mt-[2px]' : ''} text-ink-muted transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`} size={ size === "sm" ? 14 : 16 } />
                     </div>
                 </button>
             </div>
-            {error && <p className="mt-1 text-[12px] text-[#c5202b] animate-in fade-in slide-in-from-top-1 duration-150 ease-out">{error}</p>}
+            {error && <p className="mt-1 text-[length:var(--font-size-sm)] text-danger animate-in fade-in slide-in-from-top-1 duration-150 ease-out">{error}</p>}
 
             {mounted && dropdownPos && createPortal(
                 <div 
                   id="select-dropdown-portal"
-                  className={`fixed bg-white border border-[#c3cfda] rounded shadow-sm z-[99999] overflow-hidden transition-all duration-150 ease-out transform ${
+                  className={`fixed bg-white border border-line rounded shadow-sm z-[99999] overflow-hidden transition-all duration-150 ease-out transform ${
                     dropdownPos.isUpwards 
                       ? "flex flex-col-reverse origin-bottom" 
                       : "flex flex-col origin-top"
@@ -557,13 +557,13 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                   onMouseDown={(e) => e.stopPropagation()} 
                 >
                     {searchable && (
-                        <div className={`p-2.5 bg-[#f6f9fb] ${dropdownPos.isUpwards ? "border-t" : "border-b"} border-[#c3cfda]`}>
+                        <div className={`p-2.5 bg-surface-subtle ${dropdownPos.isUpwards ? "border-t" : "border-b"} border-line`}>
                             <div className="relative">
-                                <Search className="absolute left-2 top-1/2 -translate-y-1/2 text-[#8795a3]" size={14} />
+                                <Search className="absolute left-2 top-1/2 -translate-y-1/2 text-ink-light" size={14} />
                                 <input
                                     ref={searchInputRef}
                                     type="text"
-                                    className="w-full bg-white border border-[#adbdcc] rounded h-[30px] pl-8 pr-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#155fb5]/20 focus:border-[#155fb5]"
+                                    className="w-full bg-white border border-line-input rounded h-[30px] pl-8 pr-2 text-[length:var(--font-size-base)] focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                                     placeholder="Search options..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -580,7 +580,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                     )}
                     <div className="max-h-[240px] overflow-y-auto custom-scrollbar flex-1" ref={optionsListRef}>
                         {minSearchLength > 0 && searchTerm.length < minSearchLength ? (
-                            <div className="px-3 py-2 text-center text-[13px] text-[#5c6f82]">
+                            <div className="px-3 py-2 text-center text-[length:var(--font-size-base)] text-ink-muted">
                                 Type atleast {minSearchLength} characters to search...
                             </div>
                         ) : visibleOptions.length > 0 ? (
@@ -597,9 +597,9 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                             key={index}
                                             type="button"
                                             tabIndex={-1}
-                                            className={`w-full text-left p-2.5 text-[13px] flex items-center justify-between gap-2 transition-colors border-b border-[#c3cfda]/50 last:border-b-0
-                                                ${isHighlighted ? "bg-[#e8f1fb] text-[#155fb5]" : "text-[#1f2d3d] hover:bg-[#f6f9fb]"}
-                                                ${isOptSelected ? "font-semibold text-[#155fb5] bg-[#e8f1fb]" : ""}
+                                            className={`w-full text-left p-2.5 text-[length:var(--font-size-base)] flex items-center justify-between gap-2 transition-colors border-b border-line/50 last:border-b-0
+                                                ${isHighlighted ? "bg-primary-soft text-primary" : "text-ink hover:bg-surface-subtle"}
+                                                ${isOptSelected ? "font-semibold text-primary bg-primary-soft" : ""}
                                             `}
                                             onClick={(e) => {
                                                 e.stopPropagation();
@@ -608,28 +608,28 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                             onMouseEnter={() => setHighlightedIndex(index)}
                                         >
                                             <div className="flex items-center gap-2 min-w-0">
-                                                {showOptionIcon && (OptIcon ? <OptIcon size={14} className="text-[#5c6f82] shrink-0" /> : <ChevronRight size={14} className="text-[#8795a3] shrink-0" />)}
+                                                {showOptionIcon && (OptIcon ? <OptIcon size={14} className="text-ink-muted shrink-0" /> : <ChevronRight size={14} className="text-ink-light shrink-0" />)}
                                                 <div className="flex flex-col min-w-0">
                                                     <span className="break-words leading-tight">{optLabel}</span>
                                                     {getOptionDescription(option) && (
-                                                        <span className="text-[12px] text-[#5c6f82] font-normal truncate opacity-80 leading-tight mt-0.5">
+                                                        <span className="text-[length:var(--font-size-sm)] text-ink-muted font-normal truncate opacity-80 leading-tight mt-0.5">
                                                             {getOptionDescription(option)}
                                                         </span>
                                                     )}
                                                 </div>
                                             </div>
-                                            {isOptSelected && <Check size={14} className="text-[#155fb5] shrink-0" />}
+                                            {isOptSelected && <Check size={14} className="text-primary shrink-0" />}
                                         </button>
                                     );
                                 })}
                                 {hasMoreOptions && (
-                                    <div className="px-3 py-1 text-center text-[11px] text-[#5c6f82] bg-[#f6f9fb] border-t border-[#c3cfda] font-medium sticky bottom-0">
+                                    <div className="px-3 py-1 text-center text-[length:var(--font-size-xs)] text-ink-muted bg-surface-subtle border-t border-line font-medium sticky bottom-0">
                                         Search for more options...
                                     </div>
                                 )}
                             </>
                         ) : (
-                            <div className="px-1 py-2 text-center text-[13px] text-[#5c6f82]">No results found</div>
+                            <div className="px-1 py-2 text-center text-[length:var(--font-size-base)] text-ink-muted">No results found</div>
                         )}
                     </div>
                 </div>,

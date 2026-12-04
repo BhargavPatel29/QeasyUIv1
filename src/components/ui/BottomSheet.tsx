@@ -164,24 +164,19 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
     if (!shouldRender) return null;
 
-    const portalTarget =
-        (typeof document !== "undefined" && document.getElementById("app-portal-container")) ||
-        (typeof document !== "undefined" && document.body) ||
-        null;
+    const portalTarget = typeof document !== "undefined" ? document.body : null;
 
     if (!portalTarget) return null;
 
-    const isAppPortal = portalTarget.id === "app-portal-container";
-
     const heightStyle = fullScreen ? { height: "100%" } : { maxHeight };
     const roundedClass = fullScreen ? "rounded-t-none" : "rounded-t";
-    const borderClass = fullScreen ? "border-x border-[#c3cfda]" : "border-t border-x border-[#c3cfda]";
+    const borderClass = fullScreen ? "border-x border-line" : "border-t border-x border-line";
 
     return createPortal(
-        <div className={`${isAppPortal ? "absolute inset-0" : "fixed inset-0"} z-[3000] flex items-end justify-center overflow-hidden ${phase === "closing" ? "pointer-events-none" : "pointer-events-auto"}`}>
+        <div className={`fixed inset-0 z-[3000] flex items-end justify-center overflow-hidden ${phase === "closing" ? "pointer-events-none" : "pointer-events-auto"}`}>
             {/* Backdrop */}
             <div
-                className={`absolute inset-0 bg-[#1f2d3d]/50 pointer-events-auto ${SHEET_BACKDROP_CLASSES[phase]}`}
+                className={`absolute inset-0 bg-surface-dark/50 pointer-events-auto ${SHEET_BACKDROP_CLASSES[phase]}`}
                 onClick={closeOnBackdropClick ? handleClose : undefined}
             />
 
@@ -190,22 +185,22 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                 role="dialog"
                 aria-modal="true"
                 style={heightStyle}
-                className={`relative w-full ${!isAppPortal ? "md:max-w-[400px]" : ""} bg-white ${roundedClass} ${borderClass} shadow-sm flex flex-col pointer-events-auto ${SHEET_PANEL_CLASSES[phase]}`}
+                className={`relative w-full md:max-w-[400px] bg-white ${roundedClass} ${borderClass} shadow-sm flex flex-col pointer-events-auto ${SHEET_PANEL_CLASSES[phase]}`}
             >
                 {/* Drag Handle */}
                 {!fullScreen && (
                     <div className="flex justify-center pt-3 pb-1 shrink-0">
-                        <div className="w-10 h-1 rounded-full bg-[#c3cfda]" />
+                        <div className="w-10 h-1 rounded-full bg-line" />
                     </div>
                 )}
 
                 {/* Header */}
                 {title !== undefined && (
-                    <div className={`px-3 pb-1 border-b border-[#c3cfda] flex items-center justify-between shrink-0 ${fullScreen ? "pt-3" : ""}`}>
-                        <h2 className="text-[14px] font-semibold text-[#1f2d3d]">{title}</h2>
+                    <div className={`px-3 pb-1 border-b border-line flex items-center justify-between shrink-0 ${fullScreen ? "pt-3" : ""}`}>
+                        <h2 className="text-[length:var(--font-size-md)] font-semibold text-ink">{title}</h2>
                         <button
                             onClick={handleClose}
-                            className="p-1.5 text-[#5c6f82] hover:bg-[#f6f9fb] rounded transition-colors cursor-pointer"
+                            className="p-1.5 text-ink-muted hover:bg-surface-subtle rounded transition-colors cursor-pointer"
                         >
                             <X size={18} />
                         </button>
@@ -219,7 +214,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
                 {/* Footer */}
                 {footer && (
-                    <div className="px-3 py-3 border-t border-[#c3cfda] bg-[#f6f9fb] flex items-center justify-end gap-3 shrink-0">
+                    <div className="px-3 py-3 border-t border-line bg-surface-subtle flex items-center justify-end gap-3 shrink-0">
                         {footer}
                     </div>
                 )}

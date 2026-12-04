@@ -182,21 +182,21 @@ const Modal: React.FC<ModalProps> = ({
     return createPortal(
         // No backdrop blur: over a transformed BottomSheet it makes Chrome draw a mirrored copy of the background
         <div className={`fixed inset-0 z-[100] flex ${{ center: "items-center", top: "items-start", bottom: "items-end" }[position]} justify-center p-4 ${phase === "closing" ? "pointer-events-none" : ""}`}>
-            <div className={`fixed inset-0 bg-[#1f2d3d]/40 ${BACKDROP_CLASSES[phase]}`} onClick={handleBackdropClick} />
+            <div className={`fixed inset-0 bg-surface-dark/40 ${BACKDROP_CLASSES[phase]}`} onClick={handleBackdropClick} />
             <div
                 ref={modalRef}
-                className={`relative w-full ${maxWidth} bg-white rounded shadow-sm border border-[#adbdcc] flex flex-col max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-4rem)] ${PANEL_CLASSES[phase]}`}
+                className={`relative w-full ${maxWidth} bg-white rounded shadow-sm border border-line-input flex flex-col max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-4rem)] ${PANEL_CLASSES[phase]}`}
                 role="dialog"
                 aria-modal="true"
             >
-                <div className="h-10 pl-4 pr-2 border-b border-[#c3cfda] flex items-center justify-between bg-[#eef3f8] rounded-t shrink-0">
-                    <h2 className="text-[14px] font-semibold text-[#1f3a5c]">{title}</h2>
-                    <button onClick={handleClose} className="p-1 text-[#5c6f82] hover:bg-[#dde6ee] hover:text-[#1f2d3d] rounded cursor-pointer transition-colors">
+                <div className="h-10 pl-4 pr-2 border-b border-line flex items-center justify-between bg-surface-muted rounded-t shrink-0">
+                    <h2 className="text-[length:var(--font-size-md)] font-semibold text-ink-heading">{title}</h2>
+                    <button onClick={handleClose} className="p-1 text-ink-muted hover:bg-surface-tint hover:text-ink rounded cursor-pointer transition-colors">
                         <X size={18} />
                     </button>
                 </div>
-                <div className={`${noPadding ? "p-0" : "p-4"} text-[13px] text-[#1f2d3d] flex-1 relative ${allowOverflow ? "overflow-visible z-10" : "overflow-y-auto z-0"}`}>{children}</div>
-                {footer && <div className="px-4 py-2.5 border-t border-[#c3cfda] bg-[#f6f9fb] flex items-center justify-end gap-2 rounded-b shrink-0">{footer}</div>}
+                <div className={`${noPadding ? "p-0" : "p-4"} text-[length:var(--font-size-base)] text-ink flex-1 relative ${allowOverflow ? "overflow-visible z-10" : "overflow-y-auto z-0"}`}>{children}</div>
+                {footer && <div className="px-4 py-2.5 border-t border-line bg-surface-subtle flex items-center justify-end gap-2 rounded-b shrink-0">{footer}</div>}
             </div>
         </div>,
         document.body,

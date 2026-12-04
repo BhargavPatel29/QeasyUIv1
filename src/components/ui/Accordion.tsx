@@ -24,7 +24,7 @@ interface AccordionProps {
     className?: string;
 }
 
-const paddings = { sm: "px-3 py-2 text-[12px]", md: "px-3.5 py-2.5 text-[13px]", lg: "px-4 py-3.5 text-[14px]" };
+const paddings = { sm: "px-3 py-2 text-[length:var(--font-size-sm)]", md: "px-3.5 py-2.5 text-[length:var(--font-size-base)]", lg: "px-4 py-3.5 text-[length:var(--font-size-md)]" };
 
 const Accordion: React.FC<AccordionProps> = ({
     items,
@@ -48,9 +48,9 @@ const Accordion: React.FC<AccordionProps> = ({
         <div
             className={cn(
                 isSeparated ? "flex flex-col gap-2" : "overflow-hidden",
-                appearance === "bordered" && "rounded border border-[#c3cfda] divide-y divide-[#c3cfda]",
-                appearance === "soft" && "rounded bg-[#f6f9fb] divide-y divide-[#d8e1e9]",
-                appearance === "flush" && "divide-y divide-[#d8e1e9] border-y border-[#d8e1e9]",
+                appearance === "bordered" && "rounded border border-line divide-y divide-line",
+                appearance === "soft" && "rounded bg-surface-subtle divide-y divide-line-subtle",
+                appearance === "flush" && "divide-y divide-line-subtle border-y border-line-subtle",
                 className
             )}
         >
@@ -64,7 +64,7 @@ const Accordion: React.FC<AccordionProps> = ({
                         className={cn(
                             "shrink-0 transition-transform duration-150",
                             toggleIcon === "chevron" && isOpen && "rotate-180",
-                            appearance === "primary" && isOpen ? "text-white" : "text-[#5c6f82]"
+                            appearance === "primary" && isOpen ? "text-white" : "text-ink-muted"
                         )}
                     />
                 );
@@ -74,8 +74,8 @@ const Accordion: React.FC<AccordionProps> = ({
                         key={item.id}
                         className={cn(
                             isSeparated && "overflow-hidden rounded border",
-                            appearance === "separated" && "border-[#c3cfda] shadow-[0_1px_2px_rgba(31,45,61,0.06)]",
-                            appearance === "primary" && (isOpen ? "border-[#155fb5]" : "border-[#c3cfda]")
+                            appearance === "separated" && "border-line shadow-[0_1px_2px_rgba(31,45,61,0.06)]",
+                            appearance === "primary" && (isOpen ? "border-primary" : "border-line")
                         )}
                     >
                         <button
@@ -88,17 +88,17 @@ const Accordion: React.FC<AccordionProps> = ({
                                 paddings[size],
                                 appearance === "flush" && "px-0",
                                 appearance === "primary" && isOpen
-                                    ? "bg-[#155fb5] text-white"
-                                    : cn("text-[#1f2d3d] hover:bg-[#f6f9fb]", isOpen && appearance !== "flush" && "bg-[#f6f9fb]"),
-                                appearance === "soft" && "hover:bg-[#eef3f8]"
+                                    ? "bg-primary text-white"
+                                    : cn("text-ink hover:bg-surface-subtle", isOpen && appearance !== "flush" && "bg-surface-subtle"),
+                                appearance === "soft" && "hover:bg-surface-muted"
                             )}
                         >
                             {iconPosition === "left" && toggleElement}
-                            {Icon && <Icon size={16} className={cn("shrink-0", appearance === "primary" && isOpen ? "text-white" : "text-[#155fb5]")} />}
+                            {Icon && <Icon size={16} className={cn("shrink-0", appearance === "primary" && isOpen ? "text-white" : "text-primary")} />}
                             <span className="flex min-w-0 flex-1 flex-col">
                                 <span>{item.title}</span>
                                 {item.subtitle && (
-                                    <span className={cn("text-[11px] font-normal", appearance === "primary" && isOpen ? "text-white/80" : "text-[#5c6f82]")}>
+                                    <span className={cn("text-[length:var(--font-size-xs)] font-normal", appearance === "primary" && isOpen ? "text-white/80" : "text-ink-muted")}>
                                         {item.subtitle}
                                     </span>
                                 )}
@@ -115,11 +115,11 @@ const Accordion: React.FC<AccordionProps> = ({
                             <div className="overflow-hidden">
                                 <div
                                     className={cn(
-                                        "text-[13px] leading-5 text-[#516375]",
+                                        "text-[length:var(--font-size-base)] leading-5 text-ink-secondary",
                                         paddings[size],
                                         "pt-1",
                                         appearance === "flush" && "px-0",
-                                        isOpen && isSeparated && "border-t border-[#d8e1e9] pt-2.5"
+                                        isOpen && isSeparated && "border-t border-line-subtle pt-2.5"
                                     )}
                                 >
                                     {item.content}

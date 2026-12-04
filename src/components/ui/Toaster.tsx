@@ -37,13 +37,13 @@ const typeIcons: Record<ToastType, LucideIcon | null> = {
 };
 
 const iconColors: Record<ColorName, string> = {
-    primary: "text-[#155fb5]",
-    secondary: "text-[#5c6f82]",
-    success: "text-[#18803a]",
-    warning: "text-[#d9a906]",
-    danger: "text-[#c5202b]",
-    info: "text-[#0e7490]",
-    dark: "text-[#1f2d3d]",
+    primary: "text-primary",
+    secondary: "text-ink-muted",
+    success: "text-success",
+    warning: "text-warning-border",
+    danger: "text-danger",
+    info: "text-info",
+    dark: "text-ink",
 };
 
 // One toast message; shown through showToast in utils/toast
@@ -71,13 +71,13 @@ export const ToastCard: React.FC<ToastCardProps> = ({
         const showClose = closable && type !== "loading";
         return (
             <div
-                className={`w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded border border-[#c3cfda] bg-white text-[13px] shadow-sm ${animationClass}`}
+                className={`w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded border border-line bg-white text-[length:var(--font-size-base)] shadow-sm ${animationClass}`}
                 role="status"
             >
                 <div className={`flex items-center gap-2 border-b px-3 py-2 ${solidColors[color]}`}>
                     {Icon && <Icon size={16} className={`shrink-0 ${type === "loading" ? "animate-spin" : ""}`} />}
                     <span className="min-w-0 flex-1 truncate font-semibold">{title}</span>
-                    {time && <span className="shrink-0 text-[11px] opacity-85">{time}</span>}
+                    {time && <span className="shrink-0 text-[length:var(--font-size-xs)] opacity-85">{time}</span>}
                     {showClose && (
                         <button
                             type="button"
@@ -90,13 +90,13 @@ export const ToastCard: React.FC<ToastCardProps> = ({
                     )}
                 </div>
                 {(description || action) && (
-                    <div className="flex flex-col gap-1 px-3 py-2.5 text-[#5c6f82]">
+                    <div className="flex flex-col gap-1 px-3 py-2.5 text-ink-muted">
                         {description && <span>{description}</span>}
                         {action && (
                             <button
                                 type="button"
                                 onClick={action.onClick}
-                                className="w-fit cursor-pointer text-[12px] font-semibold text-[#155fb5] underline-offset-2 hover:underline"
+                                className="w-fit cursor-pointer text-[length:var(--font-size-sm)] font-semibold text-primary underline-offset-2 hover:underline"
                             >
                                 {action.label}
                             </button>
@@ -108,16 +108,16 @@ export const ToastCard: React.FC<ToastCardProps> = ({
     }
 
     const boxClass = {
-        light: "bg-white text-[#1f2d3d] border-[#c3cfda]",
+        light: "bg-white text-ink border-line",
         soft: softColors[color],
         solid: solidColors[color],
-        accent: "bg-white text-[#1f2d3d] border-[#c3cfda] pl-4",
-        dark: "bg-[#1f2d3d] text-white border-[#1f2d3d]",
+        accent: "bg-white text-ink border-line pl-4",
+        dark: "bg-surface-dark text-white border-surface-dark",
     }[appearance as Exclude<ToastAppearance, "header">];
 
     return (
         <div
-            className={`relative flex w-[340px] max-w-[calc(100vw-2rem)] items-start gap-2.5 overflow-hidden rounded border px-3 py-2.5 text-[13px] shadow-sm ${animationClass} ${boxClass}`}
+            className={`relative flex w-[340px] max-w-[calc(100vw-2rem)] items-start gap-2.5 overflow-hidden rounded border px-3 py-2.5 text-[length:var(--font-size-base)] shadow-sm ${animationClass} ${boxClass}`}
             role="status"
         >
             {appearance === "accent" && <span className={`absolute inset-y-0 left-0 w-1 ${fillColors[color]}`} />}
@@ -129,12 +129,12 @@ export const ToastCard: React.FC<ToastCardProps> = ({
             )}
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="font-semibold leading-5">{title}</span>
-                {description && <span className={`text-[12px] leading-4 ${isFilled ? "opacity-85" : "text-[#5c6f82]"}`}>{description}</span>}
+                {description && <span className={`text-[length:var(--font-size-sm)] leading-4 ${isFilled ? "opacity-85" : "text-ink-muted"}`}>{description}</span>}
                 {action && (
                     <button
                         type="button"
                         onClick={action.onClick}
-                        className={`mt-1 w-fit cursor-pointer text-[12px] font-semibold underline-offset-2 hover:underline ${isFilled ? "" : "text-[#155fb5]"}`}
+                        className={`mt-1 w-fit cursor-pointer text-[length:var(--font-size-sm)] font-semibold underline-offset-2 hover:underline ${isFilled ? "" : "text-primary"}`}
                     >
                         {action.label}
                     </button>

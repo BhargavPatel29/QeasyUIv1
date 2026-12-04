@@ -160,7 +160,7 @@ const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
                 <div 
                     id="autocomplete-portal"
                     ref={suggestionsRef}
-                    className={`fixed bg-white border border-[#c3cfda] rounded shadow-sm z-[99999] overflow-hidden origin-top flex flex-col transition-all duration-150 ease-out transform ${
+                    className={`fixed bg-white border border-line rounded shadow-sm z-[99999] overflow-hidden origin-top flex flex-col transition-all duration-150 ease-out transform ${
                         active
                             ? "opacity-100 scale-100 translate-y-0"
                             : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
@@ -177,8 +177,8 @@ const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
                                 key={idx}
                                 type="button"
                                 tabIndex={-1}
-                                className={`w-full text-left p-2.5 text-[13px] transition-colors flex items-center justify-between group/item
-                                    ${idx === highlightedIndex ? "bg-[#e8f1fb] text-[#155fb5]" : "hover:bg-[#f6f9fb] text-[#1f2d3d]"}
+                                className={`w-full text-left p-2.5 text-[length:var(--font-size-base)] transition-colors flex items-center justify-between group/item
+                                    ${idx === highlightedIndex ? "bg-primary-soft text-primary" : "hover:bg-surface-subtle text-ink"}
                                 `}
                                 onMouseDown={(e) => {
                                     e.preventDefault();
@@ -188,7 +188,7 @@ const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
                                 onMouseEnter={() => setHighlightedIndex(idx)}
                             >
                                 <div className="flex items-center gap-2 min-w-0">
-                                    <ChevronRight size={14} className={`shrink-0 transition-colors ${idx === highlightedIndex ? "text-[#155fb5]" : "text-[#8795a3]"}`} />
+                                    <ChevronRight size={14} className={`shrink-0 transition-colors ${idx === highlightedIndex ? "text-primary" : "text-ink-light"}`} />
                                     <span className="truncate">{suggestion}</span>
                                 </div>
                             </button>

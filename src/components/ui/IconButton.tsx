@@ -22,23 +22,23 @@ const IconButton: React.FC<IconButtonProps> = ({
     disabled,
     ...props
 }) => {
-    const baseStyles = "inline-flex items-center justify-center transition-all duration-150 ease-out border shrink-0 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#155fb5]/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none";
+    const baseStyles = "inline-flex items-center justify-center transition-all duration-150 ease-out border shrink-0 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none";
 
     const variants = {
-        primary: "text-[#155fb5] bg-[#e8f1fb] border-[#b9d3f0] hover:bg-[#b9d3f0]",
-        dark: "text-[#1f2d3d] bg-[#e4e8ec] border-[#c3cbd3] hover:bg-[#c3cbd3]",
-        success: "text-[#17753a] bg-[#e7f6ec] border-[#b9dfc5] hover:bg-[#b9dfc5]",
-        warning: "text-[#8a5e00] bg-[#fdf6e3] border-[#ecd9a8] hover:bg-[#ecd9a8]",
-        danger: "text-[#c5202b] bg-[#fdeeee] border-[#f0c4c7] hover:bg-[#f0c4c7]",
-        info: "text-[#155fb5] bg-[#e8f1fb] border-[#b9d3f0] hover:bg-[#b9d3f0]",
-        secondary: "text-[#5c6f82] bg-[#f6f9fb] border-[#c3cfda] hover:bg-[#c3cfda] hover:text-[#1f2d3d]",
+        primary: "text-primary bg-primary-soft border-primary-border hover:bg-primary-border",
+        dark: "text-ink bg-surface-dark-soft border-line-dark hover:bg-line-dark",
+        success: "text-success-text bg-success-soft border-success-border hover:bg-success-border",
+        warning: "text-warning-text bg-warning-soft border-warning-soft-border hover:bg-warning-soft-border",
+        danger: "text-danger bg-danger-soft border-danger-border hover:bg-danger-border",
+        info: "text-primary bg-primary-soft border-primary-border hover:bg-primary-border",
+        secondary: "text-ink-muted bg-surface-subtle border-line hover:bg-line hover:text-ink",
     };
 
     const appearances = {
         soft: variants[variant],
         solid: `${solidColors[variant]} hover:opacity-90`,
-        outline: `${outlineColors[variant]} hover:bg-[#f6f9fb]`,
-        text: `${outlineColors[variant]} border-transparent! shadow-none! hover:bg-[#eef3f8]`,
+        outline: `${outlineColors[variant]} hover:bg-surface-subtle`,
+        text: `${outlineColors[variant]} border-transparent! shadow-none! hover:bg-surface-muted`,
     };
 
     const sizes = {

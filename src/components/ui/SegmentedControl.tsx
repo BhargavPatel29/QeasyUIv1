@@ -35,17 +35,17 @@ export function SegmentedControl<T extends string | number>({
     pill = false,
     disabled = false,
 }: SegmentedControlProps<T>) {
-    const sizes = { sm: "h-7 text-[12px]", md: "h-[30px] text-[13px]", lg: "h-10 text-[14px]" };
+    const sizes = { sm: "h-7 text-[length:var(--font-size-sm)]", md: "h-[30px] text-[length:var(--font-size-base)]", lg: "h-10 text-[length:var(--font-size-md)]" };
     const selectedClass = appearance === "soft" ? softColors[color] : solidColors[color];
 
     return (
         <div className={`flex flex-col ${className}`}>
             {label && (
-                <label className="block text-[13px] font-semibold text-[#1f2d3d] mb-1">
-                    {label} {required && <span className="text-[#c5202b]">*</span>}
+                <label className="block text-[length:var(--font-size-base)] font-semibold text-ink mb-1">
+                    {label} {required && <span className="text-danger">*</span>}
                 </label>
             )}
-            <div className={`flex ${pill ? "rounded-full" : "rounded"} border border-[#adbdcc] overflow-hidden bg-white ${sizes[size]} divide-x divide-[#c3cfda] ${disabled ? "opacity-50" : ""}`}>
+            <div className={`flex ${pill ? "rounded-full" : "rounded"} border border-line-input overflow-hidden bg-white ${sizes[size]} divide-x divide-line ${disabled ? "opacity-50" : ""}`}>
                 {options.map((opt) => {
                     const Icon = opt.icon;
                     const isSelected = value === opt.value;
@@ -58,7 +58,7 @@ export function SegmentedControl<T extends string | number>({
                             className={`flex-1 h-full px-2 font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed select-none whitespace-nowrap ${
                                 isSelected
                                     ? `${selectedClass} font-semibold`
-                                    : "bg-white text-[#5c6f82] hover:text-[#1f2d3d] hover:bg-[#f6f9fb]"
+                                    : "bg-white text-ink-muted hover:text-ink hover:bg-surface-subtle"
                             }`}
                         >
                             {Icon && <Icon size={14} />}

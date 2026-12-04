@@ -81,19 +81,19 @@ export const Tooltip: React.FC<TooltipProps> = ({
   };
 
   const colors = {
-    dark: "bg-[#1f2d3d]/95 text-white",
-    light: "bg-white text-[#1f2d3d] border border-[#c3cfda]",
-    primary: "bg-[#155fb5] text-white",
-    success: "bg-[#18803a] text-white",
-    danger: "bg-[#c5202b] text-white",
+    dark: "bg-surface-dark/95 text-white",
+    light: "bg-white text-ink border border-line",
+    primary: "bg-primary text-white",
+    success: "bg-success text-white",
+    danger: "bg-danger text-white",
   };
 
   const arrowColors = {
-    dark: "bg-[#1f2d3d]/90",
+    dark: "bg-surface-dark/90",
     light: "bg-white",
-    primary: "bg-[#155fb5]",
-    success: "bg-[#18803a]",
-    danger: "bg-[#c5202b]",
+    primary: "bg-primary",
+    success: "bg-success",
+    danger: "bg-danger",
   };
 
   const arrowClasses = {
@@ -124,7 +124,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
           className="fixed z-[9999] pointer-events-none"
           style={getPositionStyles()}
         >
-          <div className={`relative px-2.5 py-1.5 text-[11.5px] font-medium ${colors[color]} rounded shadow-sm whitespace-pre-line text-left backdrop-blur-sm transition-all duration-150 ease-out ${active ? "opacity-100 scale-100" : "opacity-0 scale-95"} ${tooltipClassName}`}>
+          <div className={`relative px-2.5 py-1.5 text-[length:var(--font-size-tooltip)] font-medium ${colors[color]} rounded shadow-sm whitespace-pre-line text-left backdrop-blur-sm transition-all duration-150 ease-out ${active ? "opacity-100 scale-100" : "opacity-0 scale-95"} ${tooltipClassName}`}>
             {content}
             {/* Arrow */}
             <div className={`absolute w-1.5 h-1.5 ${arrowColors[color]} rotate-45 ${arrowClasses[position]}`} />

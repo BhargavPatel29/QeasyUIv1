@@ -259,19 +259,19 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
     return (
         <div className={`relative ${className} ${isOpen ? "z-[1000]" : "z-0"}`} ref={dropdownRef} onBlur={handleBlur}>
             {label && (
-                <label className="block text-[13px] font-semibold text-[#1f2d3d] mb-1">
-                    {label} {required && <span className="text-[#c5202b]">*</span>}
+                <label className="block text-[length:var(--font-size-base)] font-semibold text-ink mb-1">
+                    {label} {required && <span className="text-danger">*</span>}
                 </label>
             )}
 
             <div
-                className={`relative w-full min-h-[30px] border rounded transition-all focus-within:ring-2 focus-within:ring-[#155fb5]/15 focus-within:border-[#155fb5] ${
-                    disabled ? "bg-[#eef3f8] border-[#adbdcc] cursor-not-allowed" : "bg-white border-[#adbdcc] hover:border-[#8fa5ba]"
+                className={`relative w-full min-h-[30px] border rounded transition-all focus-within:ring-2 focus-within:ring-primary/15 focus-within:border-primary ${
+                    disabled ? "bg-surface-muted border-line-input cursor-not-allowed" : "bg-white border-line-input hover:border-line-input-hover"
                 } ${Icon ? "pl-[31px]" : "pl-3"} pr-[6px] py-[3px] flex flex-wrap gap-1.5 items-center cursor-text`}
                 onClick={() => inputRef.current?.focus()}
             >
                 {Icon && (
-                    <div className="absolute left-[6px] top-[6px] text-[#8795a3] pointer-events-none flex items-center">
+                    <div className="absolute left-[6px] top-[6px] text-ink-light pointer-events-none flex items-center">
                         <Icon size={16} strokeWidth={2} />
                     </div>
                 )}
@@ -279,7 +279,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                 {selectedOptions.map((opt) => (
                     <span
                         key={opt.id}
-                        className="inline-flex items-center gap-1 px-1.5 py-px bg-[#e8f1fb] text-[#155fb5] rounded text-[12px] font-medium border border-[#155fb5]/20 animate-in zoom-in-95 duration-150 ease-out"
+                        className="inline-flex items-center gap-1 px-1.5 py-px bg-primary-soft text-primary rounded text-[length:var(--font-size-sm)] font-medium border border-primary/20 animate-in zoom-in-95 duration-150 ease-out"
                     >
                         {opt.label}
                         {!disabled && (
@@ -289,7 +289,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                                     e.stopPropagation();
                                     removeOption(opt.id);
                                 }}
-                                className="ml-1 hover:bg-[#155fb5]/20 rounded"
+                                className="ml-1 hover:bg-primary/20 rounded"
                             >
                                 <X size={12} />
                             </button>
@@ -301,7 +301,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                     ref={inputRef}
                     type="text"
                     disabled={disabled}
-                    className="flex-1 min-w-[60px] bg-transparent border-none text-[13px] text-[#1f2d3d] focus:outline-none p-0 h-5 placeholder:text-[#8795a3]"
+                    className="flex-1 min-w-[60px] bg-transparent border-none text-[length:var(--font-size-base)] text-ink focus:outline-none p-0 h-5 placeholder:text-ink-light"
                     placeholder={value.length === 0 ? placeholder : ""}
                     value={searchTerm}
                     onChange={(e) => {
@@ -313,7 +313,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                 />
 
                 <ChevronDown
-                    className={`ml-auto shrink-0 text-[#5c6f82] transition-transform duration-150 cursor-pointer ${isOpen ? "rotate-180" : ""}`}
+                    className={`ml-auto shrink-0 text-ink-muted transition-transform duration-150 cursor-pointer ${isOpen ? "rotate-180" : ""}`}
                     size={16}
                     onClick={(e) => {
                         e.stopPropagation();
@@ -323,7 +323,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
             </div>
 
             {mounted && !disabled && (
-                <div className={`absolute top-full left-0 mt-1 w-full bg-white border border-[#c3cfda] rounded shadow-sm z-[1001] overflow-hidden origin-top transition-all duration-150 ease-out transform ${
+                <div className={`absolute top-full left-0 mt-1 w-full bg-white border border-line rounded shadow-sm z-[1001] overflow-hidden origin-top transition-all duration-150 ease-out transform ${
                     active
                         ? "opacity-100 scale-100 translate-y-0"
                         : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
@@ -340,7 +340,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                                     setSearchTerm("");
                                     setTimeout(() => inputRef.current?.focus(), 0);
                                 }}
-                                className="w-full flex items-center gap-2 p-2.5 text-[13px] text-[#155fb5] hover:bg-[#f6f9fb] transition-colors text-left border-b border-[#c3cfda] mb-1"
+                                className="w-full flex items-center gap-2 p-2.5 text-[length:var(--font-size-base)] text-primary hover:bg-surface-subtle transition-colors text-left border-b border-line mb-1"
                             >
                                 <Plus size={14} />
                                 <span>
@@ -361,13 +361,13 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                                             type="button"
                                             tabIndex={-1}
                                             onClick={() => toggleOption(optVal)}
-                                            className={`w-full flex items-center gap-2 p-2.5 text-[13px] text-left transition-colors border-b border-[#c3cfda]/50 last:border-b-0 ${
-                                                isSelected ? "bg-[#f6f9fb] text-[#155fb5] font-medium" : "text-[#1f2d3d]"
-                                            } ${isHighlighted ? "bg-[#f3f7fb]" : isSelected ? "" : "hover:bg-[#f3f7fb]"}`}
+                                            className={`w-full flex items-center gap-2 p-2.5 text-[length:var(--font-size-base)] text-left transition-colors border-b border-line/50 last:border-b-0 ${
+                                                isSelected ? "bg-surface-subtle text-primary font-medium" : "text-ink"
+                                            } ${isHighlighted ? "bg-surface-page" : isSelected ? "" : "hover:bg-surface-page"}`}
                                         >
                                             <div
                                                 className={`w-4 h-4 border rounded flex items-center justify-center shrink-0 transition-all ${
-                                                    isSelected ? "bg-[#155fb5] border-[#155fb5]" : "border-[#c3cfda] bg-white"
+                                                    isSelected ? "bg-primary border-primary" : "border-line bg-white"
                                                 }`}
                                             >
                                                 {isSelected && (
@@ -379,7 +379,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                                             <div className="flex flex-col min-w-0">
                                                 <span className="break-words leading-tight">{optLabel}</span>
                                                 {getOptionDescription(option) && (
-                                                    <span className="text-[12px] text-[#5c6f82] font-normal truncate opacity-80 leading-tight mt-0.5">
+                                                    <span className="text-[length:var(--font-size-sm)] text-ink-muted font-normal truncate opacity-80 leading-tight mt-0.5">
                                                         {getOptionDescription(option)}
                                                     </span>
                                                 )}
@@ -388,13 +388,13 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                                     );
                                 })}
                                 {hasMoreOptions && (
-                                    <div className="px-3 py-1.5 text-center text-[11px] text-[#5c6f82] bg-[#f6f9fb] border-t border-[#c3cfda] font-medium sticky bottom-0">
+                                    <div className="px-3 py-1.5 text-center text-[length:var(--font-size-xs)] text-ink-muted bg-surface-subtle border-t border-line font-medium sticky bottom-0">
                                         Search for more options...
                                     </div>
                                 )}
                             </>
                         ) : (
-                            <div className="px-3 py-2 text-[13px] text-[#5c6f82] italic">No results found</div>
+                            <div className="px-3 py-2 text-[length:var(--font-size-base)] text-ink-muted italic">No results found</div>
                         )}
                     </div>
                 </div>

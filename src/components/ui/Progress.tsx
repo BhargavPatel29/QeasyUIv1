@@ -3,13 +3,13 @@ import { cn } from "@/utils/cn";
 import { fillColors, type ColorName } from "@/utils/colors";
 
 const strokeColors: Record<ColorName, string> = {
-    primary: "#155fb5",
-    secondary: "#5c6f82",
-    success: "#18803a",
-    warning: "#f5c518",
-    danger: "#c5202b",
-    info: "#0e7490",
-    dark: "#1f2d3d",
+    primary: "var(--color-primary)",
+    secondary: "var(--color-secondary)",
+    success: "var(--color-success)",
+    warning: "var(--color-warning)",
+    danger: "var(--color-danger)",
+    info: "var(--color-info)",
+    dark: "var(--color-surface-dark)",
 };
 
 interface ProgressProps {
@@ -51,15 +51,15 @@ const Progress: React.FC<ProgressProps> = ({
     className = "",
 }) => {
     const percent = Math.round((Math.min(max, Math.max(0, value)) / max) * 100);
-    const rounded = pill ? "rounded-full" : "rounded-[2px]";
+    const rounded = pill ? "rounded-full" : "rounded-[var(--radius-xs)]";
     const valueText = `${percent}%`;
 
     return (
         <div className={cn("flex w-full flex-col gap-1", className)}>
             {(label || showValue === "above") && (
-                <div className="flex items-center justify-between text-[12px]">
-                    <span className="font-medium text-[#1f2d3d]">{label}</span>
-                    {showValue === "above" && !indeterminate && <span className="font-semibold text-[#5c6f82] tabular-nums">{valueText}</span>}
+                <div className="flex items-center justify-between text-[length:var(--font-size-sm)]">
+                    <span className="font-medium text-ink">{label}</span>
+                    {showValue === "above" && !indeterminate && <span className="font-semibold text-ink-muted tabular-nums">{valueText}</span>}
                 </div>
             )}
             <div className="flex items-center gap-2">
@@ -68,7 +68,7 @@ const Progress: React.FC<ProgressProps> = ({
                     aria-valuenow={indeterminate ? undefined : percent}
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    className={cn("relative flex-1 overflow-hidden bg-[#e4ebf2]", heights[showValue === "inside" ? "lg" : size], rounded)}
+                    className={cn("relative flex-1 overflow-hidden bg-surface-active", heights[showValue === "inside" ? "lg" : size], rounded)}
                 >
                     {segments ? (
                         <div className="flex h-full">
@@ -93,13 +93,13 @@ const Progress: React.FC<ProgressProps> = ({
                             style={{ ...(indeterminate ? {} : { width: `${percent}%` }), ...(striped || animated ? stripeStyle : {}) }}
                         >
                             {showValue === "inside" && percent >= 10 && (
-                                <span className={cn("text-[10px] font-bold", color === "warning" ? "text-[#3d2f00]" : "text-white")}>{valueText}</span>
+                                <span className={cn("text-[length:var(--font-size-2xs)] font-bold", color === "warning" ? "text-warning-on-solid" : "text-white")}>{valueText}</span>
                             )}
                         </div>
                     )}
                 </div>
                 {showValue === "right" && !indeterminate && (
-                    <span className="w-9 shrink-0 text-right text-[12px] font-semibold text-[#5c6f82] tabular-nums">{valueText}</span>
+                    <span className="w-9 shrink-0 text-right text-[length:var(--font-size-sm)] font-semibold text-ink-muted tabular-nums">{valueText}</span>
                 )}
             </div>
         </div>
@@ -135,7 +135,7 @@ const CircleProgress: React.FC<CircleProgressProps> = ({
     return (
         <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
             <svg width={size} height={size} className={cn("-rotate-90", indeterminate && "animate-spin")}>
-                <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#e4ebf2" strokeWidth={thickness} />
+                <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--color-surface-active)" strokeWidth={thickness} />
                 <circle
                     cx={size / 2}
                     cy={size / 2}
@@ -151,10 +151,10 @@ const CircleProgress: React.FC<CircleProgressProps> = ({
             </svg>
             {showValue && !indeterminate && (
                 <span className="absolute flex flex-col items-center leading-tight">
-                    <span className="font-bold text-[#1f2d3d] tabular-nums" style={{ fontSize: Math.max(10, size / 4.5) }}>
+                    <span className="font-bold text-ink tabular-nums" style={{ fontSize: Math.max(10, size / 4.5) }}>
                         {percent}%
                     </span>
-                    {label && <span className="text-[10px] text-[#5c6f82]">{label}</span>}
+                    {label && <span className="text-[length:var(--font-size-2xs)] text-ink-muted">{label}</span>}
                 </span>
             )}
         </div>

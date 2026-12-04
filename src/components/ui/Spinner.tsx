@@ -17,13 +17,13 @@ interface SpinnerProps {
 const pixelSizes = { xs: 12, sm: 16, md: 24, lg: 32, xl: 48 };
 
 const textColors: Record<ColorName | "white", string> = {
-    primary: "text-[#155fb5]",
-    secondary: "text-[#5c6f82]",
-    success: "text-[#18803a]",
-    warning: "text-[#d9a906]",
-    danger: "text-[#c5202b]",
-    info: "text-[#0e7490]",
-    dark: "text-[#1f2d3d]",
+    primary: "text-primary",
+    secondary: "text-ink-muted",
+    success: "text-success",
+    warning: "text-warning-border",
+    danger: "text-danger",
+    info: "text-info",
+    dark: "text-ink",
     white: "text-white",
 };
 
@@ -89,7 +89,7 @@ const Spinner: React.FC<SpinnerProps> = ({
             <span className="inline-flex items-center justify-center" style={{ minWidth: px, minHeight: px }}>
                 {spinner}
             </span>
-            {label && <span className="text-[13px] font-medium text-[#5c6f82]">{label}</span>}
+            {label && <span className="text-[length:var(--font-size-base)] font-medium text-ink-muted">{label}</span>}
         </span>
     );
 };

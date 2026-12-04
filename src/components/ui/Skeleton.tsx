@@ -7,7 +7,7 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
 export const Skeleton: React.FC<SkeletonProps> = ({ className = "", ...props }) => {
     return (
         <div
-            className={`bg-[#e1e9f1] animate-pulse rounded ${className}`}
+            className={`bg-surface-skeleton animate-pulse rounded ${className}`}
             {...props}
         />
     );
@@ -15,7 +15,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({ className = "", ...props }) 
 
 export const ListSkeleton: React.FC<{ count?: number }> = ({ count = 5 }) => {
     return (
-        <div className="divide-y divide-[#c3cfda]">
+        <div className="divide-y divide-line">
             {Array.from({ length: count }).map((_, i) => (
                 <div key={i} className="px-3 py-2.5 bg-white flex items-stretch gap-2.5">
                     <Skeleton className="w-1 rounded-full shrink-0 my-0.5" />
@@ -39,7 +39,7 @@ export const CardSkeleton: React.FC<{ count?: number }> = ({ count = 3 }) => {
     return (
         <div className="space-y-3 p-3">
             {Array.from({ length: count }).map((_, i) => (
-                <div key={i} className="p-4 bg-white border border-[#c3cfda] rounded space-y-3">
+                <div key={i} className="p-4 bg-white border border-line rounded space-y-3">
                     <div className="flex items-center justify-between">
                         <Skeleton className="h-4 w-1/3" />
                         <Skeleton className="h-4 w-16 rounded" />
@@ -55,7 +55,7 @@ export const CardSkeleton: React.FC<{ count?: number }> = ({ count = 3 }) => {
 export const DetailSkeleton: React.FC = () => {
     return (
         <div className="p-4 space-y-4 bg-white">
-            <div className="flex items-center gap-3 pb-3 border-b border-[#c3cfda]">
+            <div className="flex items-center gap-3 pb-3 border-b border-line">
                 <Skeleton className="w-12 h-12 rounded-full shrink-0" />
                 <div className="space-y-2 flex-1">
                     <Skeleton className="h-5 w-1/2" />

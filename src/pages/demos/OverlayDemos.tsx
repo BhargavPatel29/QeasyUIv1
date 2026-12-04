@@ -185,7 +185,7 @@ export function BottomSheetDemo() {
             {label}
         </Button>
     );
-    const content = <p className="text-[13px] text-[#1f2d3d]">Bottom sheet content</p>;
+    const content = <p className="text-[length:var(--font-size-base)] text-ink">Bottom sheet content</p>;
 
     return (
         <>
@@ -209,7 +209,7 @@ export function BottomSheetDemo() {
             </BottomSheet>
             <BottomSheet isOpen={open === "short"} onClose={close} title="Bottom Sheet" maxHeight="200px">
                 {Array.from({ length: 20 }, (_, i) => (
-                    <p key={i} className="py-1 text-[13px]">
+                    <p key={i} className="py-1 text-[length:var(--font-size-base)]">
                         Line {i + 1}
                     </p>
                 ))}

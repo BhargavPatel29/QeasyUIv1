@@ -11,7 +11,7 @@ const customerItems = [
     {
         label: "Mobile",
         value: (
-            <a href="tel:9825000001" className="inline-flex items-center gap-1.5 text-[#155fb5] hover:underline">
+            <a href="tel:9825000001" className="inline-flex items-center gap-1.5 text-primary hover:underline">
                 <Phone size={13} />
                 98250 00001
             </a>
@@ -39,11 +39,11 @@ const orderList: DetailSection = {
     title: `Order Items (${orderItems.length})`,
     icon: Package,
     columns: [
-        { header: "#", className: "text-[#5c6f82]" },
+        { header: "#", className: "text-ink-muted" },
         { header: "Product Name", className: "w-full" },
         { header: "Qty", align: "right", className: "font-bold" },
-        { header: "Rate", align: "right", className: "whitespace-nowrap text-[#5c6f82]" },
-        { header: "Amount", align: "right", className: "font-semibold whitespace-nowrap text-[#17753a]" },
+        { header: "Rate", align: "right", className: "whitespace-nowrap text-ink-muted" },
+        { header: "Amount", align: "right", className: "font-semibold whitespace-nowrap text-success-text" },
     ],
     rows: orderItems.map((item, i) => [i + 1, item.name, item.qty, money(item.rate), money(item.qty * item.rate)]),
     total: ["", "Total", orderItems.reduce((sum, item) => sum + item.qty, 0), "", money(orderTotal)],
@@ -55,7 +55,7 @@ const billSection: DetailSection = {
     items: [
         { label: "Basic Amount", value: money(orderTotal / 1.05) },
         { label: "GST Amount", value: `+ ${money(orderTotal - orderTotal / 1.05)}` },
-        { label: "Net Amount", value: <span className="font-bold text-[#17753a]">{money(orderTotal)}</span> },
+        { label: "Net Amount", value: <span className="font-bold text-success-text">{money(orderTotal)}</span> },
     ],
 };
 

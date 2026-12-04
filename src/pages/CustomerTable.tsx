@@ -87,7 +87,7 @@ const getDetails = (customer: Customer): DetailSection[] => {
                     label: "Order No",
                     value: (
                         <span className="flex flex-wrap items-center gap-2">
-                            <span className="font-bold text-[#155fb5]">#OR-{String(customer.id).padStart(4, "0")}</span>
+                            <span className="font-bold text-primary">#OR-{String(customer.id).padStart(4, "0")}</span>
                             {renderStatus(customer)}
                         </span>
                     ),
@@ -99,7 +99,7 @@ const getDetails = (customer: Customer): DetailSection[] => {
                     value: (
                         <a
                             href={`tel:${customer.mobile.replace(/\s/g, "")}`}
-                            className="inline-flex items-center gap-1.5 text-[#155fb5] hover:underline"
+                            className="inline-flex items-center gap-1.5 text-primary hover:underline"
                         >
                             <Phone size={13} />
                             {customer.mobile}
@@ -114,11 +114,11 @@ const getDetails = (customer: Customer): DetailSection[] => {
             title: `Order Items (${items.length})`,
             icon: Package,
             columns: [
-                { header: "#", className: "text-[#5c6f82]" },
+                { header: "#", className: "text-ink-muted" },
                 { header: "Product Name", className: "w-full" },
                 { header: "Qty", align: "right", className: "font-bold" },
-                { header: "Rate", align: "right", className: "whitespace-nowrap text-[#5c6f82]" },
-                { header: "Amount", align: "right", className: "font-semibold whitespace-nowrap text-[#17753a]" },
+                { header: "Rate", align: "right", className: "whitespace-nowrap text-ink-muted" },
+                { header: "Amount", align: "right", className: "font-semibold whitespace-nowrap text-success-text" },
             ],
             rows: items.map((item, i) => [i + 1, item.name, item.qty, formatMoney(item.rate), formatMoney(item.amount)]),
             total: ["", "Total", totalQty, "", formatMoney(customer.amount)],
@@ -132,7 +132,7 @@ const getDetails = (customer: Customer): DetailSection[] => {
                 { label: "GST Amount", value: `+ ${formatMoney(customer.amount - basicAmount)}` },
                 {
                     label: "Net Amount",
-                    value: <span className="font-bold text-[#17753a]">{formatMoney(customer.amount)}</span>,
+                    value: <span className="font-bold text-success-text">{formatMoney(customer.amount)}</span>,
                 },
             ],
         },
@@ -150,7 +150,7 @@ export function CustomerTable() {
 
     const rowActions: RowAction<Customer>[] = [
         { label: "Edit", icon: Pencil, onClick: setEditing },
-        { label: "Delete", icon: Trash2, onClick: setDeleting, className: "text-[#cf222e] hover:bg-[#fff1f0]" },
+        { label: "Delete", icon: Trash2, onClick: setDeleting, className: "text-danger-alt hover:bg-danger-soft-alt" },
     ];
 
     const handleView = (item: Customer) => {

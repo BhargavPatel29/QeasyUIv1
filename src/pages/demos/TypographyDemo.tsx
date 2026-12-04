@@ -20,7 +20,7 @@ const weights = ["light", "normal", "medium", "semibold", "bold", "extrabold"] a
 const longText =
     "This is a long text used to show how the text is cut when it does not fit. Customers can see their orders, payments and documents in one place, and the team can follow every step from order to delivery without missing anything.";
 
-const boxClass = "max-w-[456px] rounded border border-[#c3cfda] p-3";
+const boxClass = "max-w-[456px] rounded border border-line p-3";
 
 const capitalize = (text: string) => text[0].toUpperCase() + text.slice(1);
 
@@ -61,7 +61,7 @@ export function TypographyDemo() {
                                     {capitalize(color)}
                                 </Typography>
                             ))}
-                            <span className="rounded bg-[#1f2d3d] px-2">
+                            <span className="rounded bg-surface-dark px-2">
                                 <Typography as="span" color="white" weight="semibold">
                                     White
                                 </Typography>
@@ -89,18 +89,18 @@ export function TypographyDemo() {
                             <Typography underline>Underline</Typography>
                             <Typography strike>Line Through</Typography>
                             <Typography>
-                                <mark className="rounded bg-[#fdf6e3] px-1">Marked</mark>
+                                <mark className="rounded bg-warning-soft px-1">Marked</mark>
                             </Typography>
                             <Typography>
-                                <small className="text-[11px]">Small</small>
+                                <small className="text-[length:var(--font-size-xs)]">Small</small>
                             </Typography>
                             <Typography>
                                 H<sub>2</sub>O and x<sup>2</sup>
                             </Typography>
                             <Typography variant="code">npm run build</Typography>
                             <Typography>
-                                Press <kbd className="rounded border border-[#adbdcc] bg-[#f6f9fb] px-1.5 font-mono text-[11px] shadow-[0_1px_0_#adbdcc]">Ctrl</kbd> +{" "}
-                                <kbd className="rounded border border-[#adbdcc] bg-[#f6f9fb] px-1.5 font-mono text-[11px] shadow-[0_1px_0_#adbdcc]">S</kbd>
+                                Press <kbd className="rounded border border-line-input bg-surface-subtle px-1.5 font-mono text-[length:var(--font-size-xs)] shadow-[0_1px_0_var(--color-line-input)]">Ctrl</kbd> +{" "}
+                                <kbd className="rounded border border-line-input bg-surface-subtle px-1.5 font-mono text-[length:var(--font-size-xs)] shadow-[0_1px_0_var(--color-line-input)]">S</kbd>
                             </Typography>
                             <Typography>
                                 <abbr title="Goods and Services Tax" className="cursor-help underline decoration-dotted underline-offset-2">
@@ -142,7 +142,7 @@ export function TypographyDemo() {
                     content: (
                         <div className="flex max-w-[456px] flex-col gap-2">
                             {(["left", "center", "right", "justify"] as const).map((align) => (
-                                <div key={align} className="rounded border border-[#d8e1e9] p-2">
+                                <div key={align} className="rounded border border-line-subtle p-2">
                                     <Typography align={align} lines={align === "justify" ? 2 : undefined}>
                                         {align === "justify" ? longText : `${capitalize(align)} aligned text`}
                                     </Typography>
@@ -170,20 +170,20 @@ export function TypographyDemo() {
                 {
                     title: "Links",
                     content: (
-                        <div className="flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
-                            <a href="#typography" className="text-[#155fb5] hover:underline">
+                        <div className="flex flex-wrap gap-x-5 gap-y-1 text-[length:var(--font-size-base)]">
+                            <a href="#typography" className="text-primary hover:underline">
                                 Normal Link
                             </a>
-                            <a href="#typography" className="text-[#155fb5] underline underline-offset-2">
+                            <a href="#typography" className="text-primary underline underline-offset-2">
                                 Underline Link
                             </a>
-                            <a href="#typography" className="font-semibold text-[#155fb5] hover:underline">
+                            <a href="#typography" className="font-semibold text-primary hover:underline">
                                 Bold Link
                             </a>
-                            <a href="#typography" className="text-[#5c6f82] hover:text-[#1f2d3d] hover:underline">
+                            <a href="#typography" className="text-ink-muted hover:text-ink hover:underline">
                                 Muted Link
                             </a>
-                            <a href="#typography" className="text-[#c5202b] hover:underline">
+                            <a href="#typography" className="text-danger hover:underline">
                                 Danger Link
                             </a>
                         </div>
@@ -192,7 +192,7 @@ export function TypographyDemo() {
                 {
                     title: "Lists",
                     content: (
-                        <div className="flex flex-wrap gap-10 text-[13px] text-[#1f2d3d]">
+                        <div className="flex flex-wrap gap-10 text-[length:var(--font-size-base)] text-ink">
                             <ul className="list-disc pl-5">
                                 <li>Ahmedabad</li>
                                 <li>Rajkot</li>
@@ -206,7 +206,7 @@ export function TypographyDemo() {
                             <ul className="flex flex-col gap-1">
                                 <li>✓ Order placed</li>
                                 <li>✓ Payment received</li>
-                                <li className="text-[#8795a3]">○ Delivered</li>
+                                <li className="text-ink-light">○ Delivered</li>
                             </ul>
                             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
                                 <dt className="font-semibold">Name</dt>
@@ -220,7 +220,7 @@ export function TypographyDemo() {
                 {
                     title: "Quote",
                     content: (
-                        <blockquote className="max-w-[456px] border-l-4 border-[#155fb5] bg-[#f6f9fb] py-2 pr-3 pl-4">
+                        <blockquote className="max-w-[456px] border-l-4 border-primary bg-surface-subtle py-2 pr-3 pl-4">
                             <Typography italic>"Good service and fast delivery. The team was very helpful."</Typography>
                             <Typography variant="caption" as="p" className="mt-1">
                                 - Customer 1, Ahmedabad
@@ -231,7 +231,7 @@ export function TypographyDemo() {
                 {
                     title: "Code Block",
                     content: (
-                        <pre className="max-w-[456px] overflow-x-auto rounded bg-[#1f2d3d] p-3 font-mono text-[12px] leading-5 text-[#e4e8ec]">
+                        <pre className="max-w-[456px] overflow-x-auto rounded bg-surface-dark p-3 font-mono text-[length:var(--font-size-sm)] leading-5 text-surface-dark-soft">
                             {`<Typography variant="h3" color="primary">\n    Order Details\n</Typography>`}
                         </pre>
                     ),

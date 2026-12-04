@@ -23,7 +23,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
     return (
         <div className={cn(
             "flex shrink-0 bg-white select-none",
-            appearance !== "pills" && "border-b border-[#c3cfda]",
+            appearance !== "pills" && "border-b border-line",
             fullWidth ? "" : "gap-2 overflow-x-auto overflow-y-hidden custom-scrollbar-hide",
             className,
         )}>
@@ -38,21 +38,21 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
                         disabled={tab.disabled}
                         onClick={() => onChange(tab.id)}
                         className={cn(
-                            "px-2.5 py-2 text-[13px] font-medium transition-colors relative outline-none hover:bg-[#f3f7fb]/40 cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed",
+                            "px-2.5 py-2 text-[length:var(--font-size-base)] font-medium transition-colors relative outline-none hover:bg-surface-page/40 cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed",
                             appearance === "pills" && "rounded",
-                            appearance === "pills" && isActive && "bg-[#e8f1fb]",
+                            appearance === "pills" && isActive && "bg-primary-soft",
                             appearance === "boxed" && "rounded-t border border-b-0 border-transparent",
-                            appearance === "boxed" && isActive && "border-[#c3cfda] bg-[#f6f9fb]",
+                            appearance === "boxed" && isActive && "border-line bg-surface-subtle",
                             fullWidth ? "flex-1" : "flex-shrink-0",
-                            isActive ? "text-[#1f2d3d]" : "text-[#5c6f82] hover:text-[#1f2d3d]",
+                            isActive ? "text-ink" : "text-ink-muted hover:text-ink",
                             tab.className
                         )}
                     >
                         <div className={cn("flex items-center gap-2", fullWidth && "justify-center")}>
-                            {Icon && <Icon size={16} className={cn(isActive ? "text-[#155fb5]" : "text-[#8795a3]")} />}
-                            <span className={cn(isActive ? "text-[#155fb5]" : "text-[#8795a3]")}>{tab.label}</span>
+                            {Icon && <Icon size={16} className={cn(isActive ? "text-primary" : "text-ink-light")} />}
+                            <span className={cn(isActive ? "text-primary" : "text-ink-light")}>{tab.label}</span>
                         </div>
-                        {isActive && appearance === "underline" && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#155fb5] rounded-t animate-in slide-in-from-bottom-1 duration-150 ease-out" />}
+                        {isActive && appearance === "underline" && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-primary rounded-t animate-in slide-in-from-bottom-1 duration-150 ease-out" />}
                     </button>
                 );
             })}

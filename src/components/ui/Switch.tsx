@@ -23,13 +23,13 @@ const Switch: React.FC<SwitchProps> = ({ checked, onChange, label, disabled, des
         <label className={`flex items-center gap-2 select-none ${labelPosition === "left" ? "flex-row-reverse justify-end" : ""} ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}>
             <div className="relative">
                 <input type="checkbox" className="sr-only" checked={checked} onChange={(e) => !disabled && onChange(e.target.checked)} />
-                <div className={`${sizes.track} rounded-full transition-colors duration-150 ${checked ? fillColors[color] : "bg-[#a4b3c2]"}`}></div>
+                <div className={`${sizes.track} rounded-full transition-colors duration-150 ${checked ? fillColors[color] : "bg-switch-off"}`}></div>
                 <div className={`absolute left-0.5 top-0.5 bg-white ${sizes.knob} rounded-full shadow-sm transition-transform duration-150 transform ${checked ? sizes.on : "translate-x-0"}`}></div>
             </div>
             {label && (
                 <span className="flex flex-col">
-                    <span className="text-[13px] font-medium text-[#1f2d3d]">{label}</span>
-                    {description && <span className="text-[11px] text-[#5c6f82]">{description}</span>}
+                    <span className="text-[length:var(--font-size-base)] font-medium text-ink">{label}</span>
+                    {description && <span className="text-[length:var(--font-size-xs)] text-ink-muted">{description}</span>}
                 </span>
             )}
         </label>

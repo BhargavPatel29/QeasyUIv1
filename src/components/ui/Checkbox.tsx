@@ -44,7 +44,7 @@ const Checkbox: React.FC<CheckboxProps> = ({
                     className={`${boxSizes[boxSize]} ${round ? "rounded-full" : "rounded"} border transition-all duration-150 flex items-center justify-center ${
                         isFilled
                             ? `${solidColors[color]} shadow-sm`
-                            : "bg-white border-[#adbdcc] group-hover:border-[#155fb5]"
+                            : "bg-white border-line-input group-hover:border-primary"
                     }`}
                 >
                     {isFilled && <MarkIcon size={iconSizes[boxSize]} strokeWidth={4} />}
@@ -52,8 +52,8 @@ const Checkbox: React.FC<CheckboxProps> = ({
             </div>
             {label && (
                 <span className="flex flex-col">
-                    <span className="text-[13px] text-[#1f2d3d]">{label}</span>
-                    {description && <span className="text-[11px] text-[#5c6f82]">{description}</span>}
+                    <span className="text-[length:var(--font-size-base)] text-ink">{label}</span>
+                    {description && <span className="text-[length:var(--font-size-xs)] text-ink-muted">{description}</span>}
                 </span>
             )}
         </label>

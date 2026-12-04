@@ -19,7 +19,7 @@ interface PaginationProps {
     className?: string;
 }
 
-const sizes = { sm: "h-6 min-w-6 text-[11px]", md: "h-[30px] min-w-[30px] text-[12px]", lg: "h-10 min-w-10 text-[14px]" };
+const sizes = { sm: "h-6 min-w-6 text-[length:var(--font-size-xs)]", md: "h-[30px] min-w-[30px] text-[length:var(--font-size-sm)]", lg: "h-10 min-w-10 text-[length:var(--font-size-md)]" };
 const iconSizes = { sm: 12, md: 14, lg: 16 };
 
 // Page numbers with "..." where pages are skipped
@@ -61,9 +61,9 @@ const Pagination: React.FC<PaginationProps> = ({
             active
                 ? cn(solidColors[color], "relative z-10 font-semibold")
                 : cn(
-                      "text-[#1f2d3d]",
-                      appearance === "soft" ? "bg-[#eef3f8] hover:bg-[#dde6ee]" : "bg-white hover:bg-[#f6f9fb]",
-                      (isJoined || appearance === "separated") && "border-[#c3cfda]",
+                      "text-ink",
+                      appearance === "soft" ? "bg-surface-muted hover:bg-surface-tint" : "bg-white hover:bg-surface-subtle",
+                      (isJoined || appearance === "separated") && "border-line",
                       appearance === "minimal" && "bg-transparent"
                   )
         );
@@ -85,8 +85,8 @@ const Pagination: React.FC<PaginationProps> = ({
             <div className={cn("flex items-center gap-2", className)}>
                 {first}
                 {prev}
-                <span className="px-1 text-[12px] text-[#5c6f82]">
-                    Page <b className="text-[#1f2d3d]">{page}</b> of <b className="text-[#1f2d3d]">{totalPages}</b>
+                <span className="px-1 text-[length:var(--font-size-sm)] text-ink-muted">
+                    Page <b className="text-ink">{page}</b> of <b className="text-ink">{totalPages}</b>
                 </span>
                 {next}
                 {last}

@@ -134,9 +134,9 @@ export const DateNavigator: React.FC<DateNavigatorProps> = ({
     };
 
     const appearances = {
-        line: "bg-white border-b border-[#c3cfda]",
-        boxed: "bg-white border border-[#adbdcc] rounded",
-        soft: "bg-[#eef3f8] rounded",
+        line: "bg-white border-b border-line",
+        boxed: "bg-white border border-line-input rounded",
+        soft: "bg-surface-muted rounded",
     };
 
     return (
@@ -145,13 +145,13 @@ export const DateNavigator: React.FC<DateNavigatorProps> = ({
                 type="button"
                 onClick={handlePrev}
                 disabled={isPrevDisabled}
-                className="p-0.5 rounded text-[#516375] hover:text-[#1f2d3d] hover:bg-[#f6f9fb] active:bg-[#e4ebf2] transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:text-[#8795a3]"
+                className="p-0.5 rounded text-ink-secondary hover:text-ink hover:bg-surface-subtle active:bg-surface-active transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:text-ink-light"
                 title={mode === "month" ? "Previous Month" : "Previous Day"}
             >
                 <ChevronLeft size={18} />
             </button>
 
-            <div className="relative flex items-center justify-center gap-1.5 px-3 py-0.5 rounded hover:bg-[#f6f9fb] active:bg-[#e4ebf2] cursor-pointer text-[13px] font-semibold text-[#1f2d3d] transition-colors">
+            <div className="relative flex items-center justify-center gap-1.5 px-3 py-0.5 rounded hover:bg-surface-subtle active:bg-surface-active cursor-pointer text-[length:var(--font-size-base)] font-semibold text-ink transition-colors">
                 <span>{mode === "month" ? formatMonthLabel(value) : formatDateLabel(value)}</span>
                 {mode === "month" ? (
                     <input
@@ -180,7 +180,7 @@ export const DateNavigator: React.FC<DateNavigatorProps> = ({
                 type="button"
                 onClick={handleNext}
                 disabled={isNextDisabled}
-                className="p-0.5 rounded text-[#516375] hover:text-[#1f2d3d] hover:bg-[#f6f9fb] active:bg-[#e4ebf2] transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:text-[#8795a3]"
+                className="p-0.5 rounded text-ink-secondary hover:text-ink hover:bg-surface-subtle active:bg-surface-active transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:text-ink-light"
                 title={mode === "month" ? "Next Month" : "Next Day"}
             >
                 <ChevronRight size={18} />

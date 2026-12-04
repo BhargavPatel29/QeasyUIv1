@@ -116,8 +116,8 @@ export function StatCardDemo() {
                                 label="Collection"
                                 value="₹ 5,40,000"
                                 icon={Wallet}
-                                color="text-[#17753a]"
-                                bg="bg-[#e7f6ec]"
+                                color="text-success-text"
+                                bg="bg-success-soft"
                             />
                             <StatCard className="w-[220px]" label="Without Icon" value="1,240" />
                         </div>
@@ -148,12 +148,12 @@ export function StatCardDemo() {
     );
 }
 
-const listBoxClass = "max-w-[456px] overflow-hidden rounded border border-[#c3cfda]";
+const listBoxClass = "max-w-[456px] overflow-hidden rounded border border-line";
 
 const listText = (title: string, text?: string) => (
     <>
-        <div className="text-[13px] font-semibold text-[#1f2d3d]">{title}</div>
-        {text && <div className="text-[12px] text-[#5c6f82]">{text}</div>}
+        <div className="text-[length:var(--font-size-base)] font-semibold text-ink">{title}</div>
+        {text && <div className="text-[length:var(--font-size-sm)] text-ink-muted">{text}</div>}
     </>
 );
 
@@ -180,7 +180,7 @@ export function ListItemDemo() {
                     title: "Right Side Icon",
                     content: list((city) => ({
                         avatarChar: city[0],
-                        rightElement: <ChevronRight size={16} className="text-[#8795a3]" />,
+                        rightElement: <ChevronRight size={16} className="text-ink-light" />,
                     })),
                 },
                 {
@@ -260,9 +260,9 @@ const capitalize = (text: string) => text[0].toUpperCase() + text.slice(1);
 
 // Box with the design and its name in the corner
 const decorationBox = (name: string, props: ComponentProps<typeof GridDecoration>) => (
-    <div key={name} className="relative h-36 overflow-hidden rounded border border-[#c3cfda] bg-white">
+    <div key={name} className="relative h-36 overflow-hidden rounded border border-line bg-white">
         <GridDecoration {...props} />
-        <span className="absolute top-2 left-2 rounded bg-white/85 px-1.5 text-[11px] font-semibold text-[#1f2d3d]">{name}</span>
+        <span className="absolute top-2 left-2 rounded bg-white/85 px-1.5 text-[length:var(--font-size-xs)] font-semibold text-ink">{name}</span>
     </div>
 );
 
@@ -303,7 +303,7 @@ export function GridDecorationDemo() {
 }
 
 const accessBox = (props: ComponentProps<typeof AccessDenied>) => (
-    <div className="flex overflow-hidden rounded border border-[#c3cfda]">
+    <div className="flex overflow-hidden rounded border border-line">
         <AccessDenied {...props} />
     </div>
 );

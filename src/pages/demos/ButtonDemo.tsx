@@ -161,7 +161,7 @@ export function ButtonDemo() {
                 {
                     title: "Floating Button In Corner",
                     content: (
-                        <div className="relative h-28 max-w-[456px] rounded border border-[#c3cfda] bg-[#f6f9fb]">
+                        <div className="relative h-28 max-w-[456px] rounded border border-line bg-surface-subtle">
                             <FloatingButton text="Add New" />
                         </div>
                     ),

@@ -89,28 +89,13 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
         const menuWidth = Math.min(360, window.innerWidth - 16);
         const menuHeight = 270;
 
-        const portalTarget =
-            (typeof document !== "undefined" && document.getElementById("app-portal-container")) ||
-            (typeof document !== "undefined" && document.body) ||
-            null;
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
 
-        let portalLeft = 0;
-        let portalTop = 0;
-        let viewportWidth = window.innerWidth;
-        let viewportHeight = window.innerHeight;
-
-        if (portalTarget && portalTarget.id === "app-portal-container") {
-            const pRect = portalTarget.getBoundingClientRect();
-            portalLeft = pRect.left;
-            portalTop = pRect.top;
-            viewportWidth = pRect.width;
-            viewportHeight = pRect.height;
-        }
-
-        const triggerLeft = rect.left - portalLeft;
-        const triggerRight = rect.right - portalLeft;
-        const triggerTop = rect.top - portalTop;
-        const triggerBottom = rect.bottom - portalTop;
+        const triggerLeft = rect.left;
+        const triggerRight = rect.right;
+        const triggerTop = rect.top;
+        const triggerBottom = rect.bottom;
 
         let left = triggerLeft;
         if (left + menuWidth > viewportWidth - 8) {
@@ -230,36 +215,31 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
         setIsOpen(false);
     };
 
-    const portalTarget =
-        (typeof document !== "undefined" && document.getElementById("app-portal-container")) ||
-        (typeof document !== "undefined" && document.body) ||
-        null;
-
-    const isAppPortal = portalTarget?.id === "app-portal-container";
+    const portalTarget = typeof document !== "undefined" ? document.body : null;
 
     return (
         <div className={cn("relative", className)} ref={dropdownRef}>
-            {label && <span className="block text-[13px] font-semibold text-[#1f2d3d] mb-1">{label}</span>}
+            {label && <span className="block text-[length:var(--font-size-base)] font-semibold text-ink mb-1">{label}</span>}
             <button
                 type="button"
                 disabled={disabled}
                 onClick={() => setIsOpen(!isOpen)}
-                className={`flex items-center gap-2 pl-[6px] pr-[7px] h-[30px] border border-[#adbdcc] rounded text-[13px] transition-all focus:outline-none focus:ring-2 focus:ring-[#155fb5]/20 w-full ${
-                    disabled ? "bg-[#eef3f8] text-[#8795a3] cursor-not-allowed" : "bg-white text-[#1f2d3d] hover:border-[#8fa5ba] cursor-pointer"
+                className={`flex items-center gap-2 pl-[6px] pr-[7px] h-[30px] border border-line-input rounded text-[length:var(--font-size-base)] transition-all focus:outline-none focus:ring-2 focus:ring-primary/20 w-full ${
+                    disabled ? "bg-surface-muted text-ink-light cursor-not-allowed" : "bg-white text-ink hover:border-line-input-hover cursor-pointer"
                 }`}
             >
-                <Calendar size={16} className="text-[#5c6f82]" />
-                <span className="flex-1 text-left truncate tabular-nums text-[13px]">
+                <Calendar size={16} className="text-ink-muted" />
+                <span className="flex-1 text-left truncate tabular-nums text-[length:var(--font-size-base)]">
                     {value.from && value.to ? `${formatDateLabel(value.from)} - ${formatDateLabel(value.to)}` : placeholder}
                 </span>
-                <ChevronDown size={14} className={cn("text-[#5c6f82] transition-transform duration-150", isOpen && "rotate-180")} />
+                <ChevronDown size={14} className={cn("text-ink-muted transition-transform duration-150", isOpen && "rotate-180")} />
             </button>
 
             {mounted && dropdownPos && portalTarget && createPortal(
                 <>
                     <div
                         className={cn(
-                            isAppPortal ? "absolute inset-0" : "fixed inset-0",
+                            "fixed inset-0",
                             "z-[2999] transition-opacity duration-150 ease-out pointer-events-auto",
                             active ? "opacity-100" : "opacity-0 pointer-events-none"
                         )}
@@ -268,7 +248,7 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                     <div
                         ref={popupRef}
                         style={{
-                            position: isAppPortal ? "absolute" : "fixed",
+                            position: "fixed",
                             top: dropdownPos.isUpwards ? "auto" : `${dropdownPos.top}px`,
                             bottom: dropdownPos.isUpwards ? `${dropdownPos.bottom}px` : "auto",
                             left: `${dropdownPos.left}px`,
@@ -276,7 +256,7 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                             zIndex: 3000,
                         }}
                         className={cn(
-                            "bg-white border border-[#c3cfda] rounded shadow-sm overflow-hidden flex flex-col md:flex-row transition-all duration-150 ease-out transform select-none pointer-events-auto",
+                            "bg-white border border-line rounded shadow-sm overflow-hidden flex flex-col md:flex-row transition-all duration-150 ease-out transform select-none pointer-events-auto",
                             dropdownPos.isUpwards ? "origin-bottom" : "origin-top",
                             active
                                 ? "opacity-100 scale-100 translate-y-0"
@@ -284,21 +264,21 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                         )}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="w-full md:w-[155px] border-b md:border-b-0 md:border-r border-[#c3cfda] bg-[#f6f9fb] p-2 flex flex-col gap-1 shrink-0">
+                        <div className="w-full md:w-[155px] border-b md:border-b-0 md:border-r border-line bg-surface-subtle p-2 flex flex-col gap-1 shrink-0">
                             {presets.map((preset) => (
                                 <button
                                     key={preset}
                                     type="button"
                                     onClick={() => handlePresetClick(preset)}
                                     className={cn(
-                                        "flex items-center justify-between px-3 py-1.5 text-[12px] font-semibold rounded transition-all cursor-pointer",
+                                        "flex items-center justify-between px-3 py-1.5 text-[length:var(--font-size-sm)] font-semibold rounded transition-all cursor-pointer",
                                         activePreset === preset
-                                            ? "bg-[#e8f1fb] text-[#155fb5] border border-[#155fb5]/20 shadow-sm"
-                                            : "text-[#5c6f82] hover:bg-[#e1e9f1] border border-transparent"
+                                            ? "bg-primary-soft text-primary border border-primary/20 shadow-sm"
+                                            : "text-ink-muted hover:bg-surface-skeleton border border-transparent"
                                     )}
                                 >
                                     {preset}
-                                    {activePreset === preset && <Check size={12} className="text-[#155fb5]" />}
+                                    {activePreset === preset && <Check size={12} className="text-primary" />}
                                 </button>
                             ))}
                         </div>

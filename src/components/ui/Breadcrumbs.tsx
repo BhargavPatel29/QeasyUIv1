@@ -20,7 +20,7 @@ interface BreadcrumbsProps {
     className?: string;
 }
 
-const textSizes = { sm: "text-[11px]", md: "text-[13px]", lg: "text-[15px]" };
+const textSizes = { sm: "text-[length:var(--font-size-xs)]", md: "text-[length:var(--font-size-base)]", lg: "text-[length:var(--font-size-lg)]" };
 
 const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
     items,
@@ -37,9 +37,9 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
     const separatorElement =
         separator === "chevron" ? (
-            <ChevronRight size={14} className="shrink-0 text-[#8795a3]" />
+            <ChevronRight size={14} className="shrink-0 text-ink-light" />
         ) : (
-            <span className="shrink-0 text-[#8795a3]">{{ slash: "/", dot: "•", arrow: "→", dash: "-" }[separator]}</span>
+            <span className="shrink-0 text-ink-light">{{ slash: "/", dot: "•", arrow: "→", dash: "-" }[separator]}</span>
         );
 
     const isArrows = appearance === "arrows";
@@ -51,8 +51,8 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                     "flex flex-wrap items-center",
                     isArrows ? "gap-0" : "gap-1.5",
                     textSizes[size],
-                    appearance === "soft" && "w-fit rounded bg-[#eef3f8] px-3 py-1.5",
-                    appearance === "bordered" && "w-fit rounded border border-[#c3cfda] bg-white px-3 py-1.5"
+                    appearance === "soft" && "w-fit rounded bg-surface-muted px-3 py-1.5",
+                    appearance === "bordered" && "w-fit rounded border border-line bg-white px-3 py-1.5"
                 )}
             >
                 {list.map((item, i) => {
@@ -64,7 +64,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                                     type="button"
                                     title="Show all"
                                     onClick={() => setExpanded(true)}
-                                    className="cursor-pointer rounded px-1 text-[#5c6f82] hover:bg-[#eef3f8]"
+                                    className="cursor-pointer rounded px-1 text-ink-muted hover:bg-surface-muted"
                                 >
                                     ...
                                 </button>
@@ -82,12 +82,12 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                                 aria-current={isLast ? "page" : undefined}
                                 className={cn(
                                     "flex items-center gap-1 whitespace-nowrap transition-colors",
-                                    isLast ? "cursor-default font-semibold text-[#1f2d3d]" : "cursor-pointer text-[#155fb5] hover:underline",
+                                    isLast ? "cursor-default font-semibold text-ink" : "cursor-pointer text-primary hover:underline",
                                     appearance === "pills" && "rounded-full px-2.5 py-0.5 hover:no-underline",
-                                    appearance === "pills" && (isLast ? "bg-[#155fb5] text-white" : "bg-[#e8f1fb] hover:bg-[#d6e6f8]"),
+                                    appearance === "pills" && (isLast ? "bg-primary text-white" : "bg-primary-soft hover:bg-primary-soft-hover"),
                                     isArrows &&
                                         "h-7 px-4 hover:no-underline [clip-path:polygon(0_0,calc(100%-10px)_0,100%_50%,calc(100%-10px)_100%,0_100%,10px_50%)] first:[clip-path:polygon(0_0,calc(100%-10px)_0,100%_50%,calc(100%-10px)_100%,0_100%)]",
-                                    isArrows && (isLast ? "bg-[#155fb5] text-white" : "bg-[#e8f1fb] hover:bg-[#d6e6f8]")
+                                    isArrows && (isLast ? "bg-primary text-white" : "bg-primary-soft hover:bg-primary-soft-hover")
                                 )}
                             >
                                 {Icon && <Icon size={14} className="shrink-0" />}

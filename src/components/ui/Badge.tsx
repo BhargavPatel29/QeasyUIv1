@@ -44,33 +44,33 @@ export interface BadgeProps {
 }
 
 const styles: Record<BadgeVariant, string> = {
-    success:   "bg-[#e7f6ec] text-[#17753a] border-[#b9dfc5]",
-    warning:   "bg-[#fdf6e3] text-[#8a5e00] border-[#ecd9a8]",
-    danger:    "bg-[#fdeeee] text-[#b51d27] border-[#f0c4c7]",
-    info:      "bg-[#e8f1fb] text-[#155fb5] border-[#b9d3f0]",
-    default:   "bg-[#eef3f8] text-[#516375] border-[#c3cfda]",
-    secondary: "bg-[#eef3f8] text-[#516375] border-[#c3cfda]",
-    error:     "bg-[#fdeeee] text-[#b51d27] border-[#f0c4c7]",
-    primary:   "bg-[#e8f1fb] text-[#155fb5] border-[#b9d3f0]",
-    dark:      "bg-[#e4e8ec] text-[#1f2d3d] border-[#c3cbd3]",
+    success:   "bg-success-soft text-success-text border-success-border",
+    warning:   "bg-warning-soft text-warning-text border-warning-soft-border",
+    danger:    "bg-danger-soft text-danger-text border-danger-border",
+    info:      "bg-primary-soft text-primary border-primary-border",
+    default:   "bg-surface-muted text-ink-secondary border-line",
+    secondary: "bg-surface-muted text-ink-secondary border-line",
+    error:     "bg-danger-soft text-danger-text border-danger-border",
+    primary:   "bg-primary-soft text-primary border-primary-border",
+    dark:      "bg-surface-dark-soft text-ink border-line-dark",
 };
 
 const dotColors: Record<BadgeVariant, string> = {
-    success:   "bg-[#17753a]",
-    warning:   "bg-[#8a5e00]",
-    danger:    "bg-[#c5202b]",
-    info:      "bg-[#155fb5]",
-    default:   "bg-[#5c6f82]",
-    secondary: "bg-[#5c6f82]",
-    error:     "bg-[#c5202b]",
-    primary:   "bg-[#155fb5]",
-    dark:      "bg-[#1f2d3d]",
+    success:   "bg-success-text",
+    warning:   "bg-warning-text",
+    danger:    "bg-danger",
+    info:      "bg-primary",
+    default:   "bg-secondary",
+    secondary: "bg-secondary",
+    error:     "bg-danger",
+    primary:   "bg-primary",
+    dark:      "bg-surface-dark",
 };
 
 const badgeSizes = {
-    sm: "px-1.5 text-[10px] leading-[15px]",
-    md: "px-2 text-[11px] leading-[18px]",
-    lg: "px-2.5 text-[13px] leading-[22px]",
+    sm: "px-1.5 text-[length:var(--font-size-2xs)] leading-[15px]",
+    md: "px-2 text-[length:var(--font-size-xs)] leading-[18px]",
+    lg: "px-2.5 text-[length:var(--font-size-base)] leading-[22px]",
 };
 
 const defaultStatusMap: Record<string, BadgeVariant> = {
@@ -239,7 +239,7 @@ const Badge: React.FC<BadgeProps> = ({
             {mounted && dropdownPos && createPortal(
                 <div
                     ref={dropdownRef}
-                    className={`fixed z-[9999] bg-white border border-[#c3cfda] rounded shadow-sm py-1 ${dropdownWidth} flex flex-col overflow-hidden divide-y divide-[#d8e1e9] normal-case transition-all duration-150 ease-out transform ${
+                    className={`fixed z-[9999] bg-white border border-line rounded shadow-sm py-1 ${dropdownWidth} flex flex-col overflow-hidden divide-y divide-line-subtle normal-case transition-all duration-150 ease-out transform ${
                         dropdownPos.showAbove ? "origin-bottom" : "origin-top"
                     } ${
                         active
@@ -294,15 +294,15 @@ const Badge: React.FC<BadgeProps> = ({
                                         onSelect(optVal, rawOpt);
                                     }
                                 }}
-                                className={`w-full text-left p-2.5 text-[13px] flex items-center justify-between gap-3 font-medium whitespace-nowrap transition-colors hover:bg-[#f6f9fb] disabled:opacity-40 disabled:hover:bg-transparent ${
-                                    isSelected ? "text-[#155fb5] bg-[#e8f1fb]" : "text-[#1f2d3d]"
+                                className={`w-full text-left p-2.5 text-[length:var(--font-size-base)] flex items-center justify-between gap-3 font-medium whitespace-nowrap transition-colors hover:bg-surface-subtle disabled:opacity-40 disabled:hover:bg-transparent ${
+                                    isSelected ? "text-primary bg-primary-soft" : "text-ink"
                                 }`}
                             >
                                 <span className="flex items-center gap-2 whitespace-nowrap">
-                                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColors[optVariant] || "bg-[#5c6f82]"}`} />
+                                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColors[optVariant] || "bg-secondary"}`} />
                                     <span>{optLabel}</span>
                                 </span>
-                                {isSelected && <Check size={13} className="text-[#155fb5] shrink-0 ml-1" />}
+                                {isSelected && <Check size={13} className="text-primary shrink-0 ml-1" />}
                             </button>
                         );
                     })}

@@ -20,19 +20,19 @@ const FloatingButton: React.FC<FloatingButtonProps> = ({
         "absolute bottom-6 right-6 z-20 shadow-lg hover:shadow-xl flex items-center justify-center transition-all duration-150 ease-out cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed";
 
     const variants = {
-        primary: "bg-[#155fb5] hover:bg-[#104d94] text-white border border-transparent",
-        success: "bg-[#17753a] hover:bg-[#17753a]/90 text-white border border-transparent",
-        secondary: "bg-white text-[#2b3d50] border border-[#adbdcc] hover:bg-[#f6f9fb] hover:text-[#1f2d3d]",
-        warning: "bg-[#f5c518] hover:bg-[#e3b40c] text-[#3d2f00] border border-transparent",
-        info: "bg-[#0e7490] hover:bg-[#0b5f76] text-white border border-transparent",
-        dark: "bg-[#1f2d3d] hover:bg-[#131d28] text-white border border-transparent",
-        danger: "bg-[#c5202b] text-white hover:bg-[#a51a24] border border-transparent",
+        primary: "bg-primary hover:bg-primary-hover text-white border border-transparent",
+        success: "bg-success-text hover:bg-success-text/90 text-white border border-transparent",
+        secondary: "bg-white text-ink-strong border border-line-input hover:bg-surface-subtle hover:text-ink",
+        warning: "bg-warning hover:bg-warning-hover text-warning-on-solid border border-transparent",
+        info: "bg-info hover:bg-info-hover text-white border border-transparent",
+        dark: "bg-surface-dark hover:bg-surface-dark-hover text-white border border-transparent",
+        danger: "bg-danger text-white hover:bg-danger-hover border border-transparent",
     };
 
     // If text is provided and not empty, render as a pill (extended FAB), otherwise render as a perfect circle.
     const isPill = text && text.trim().length > 0;
     const shapeStyles = isPill
-        ? "h-12 px-4 rounded gap-2 text-[14px] font-semibold"
+        ? "h-12 px-4 rounded gap-2 text-[length:var(--font-size-md)] font-semibold"
         : "w-12 h-12 rounded-full";
 
     return (

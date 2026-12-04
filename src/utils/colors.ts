@@ -2,42 +2,42 @@
 export type ColorName = "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "dark";
 
 export const solidColors: Record<ColorName, string> = {
-    primary: "bg-[#155fb5] text-white border-[#155fb5]",
-    secondary: "bg-[#5c6f82] text-white border-[#5c6f82]",
-    success: "bg-[#18803a] text-white border-[#18803a]",
-    warning: "bg-[#f5c518] text-[#3d2f00] border-[#f5c518]",
-    danger: "bg-[#c5202b] text-white border-[#c5202b]",
-    info: "bg-[#0e7490] text-white border-[#0e7490]",
-    dark: "bg-[#1f2d3d] text-white border-[#1f2d3d]",
+    primary: "bg-primary text-white border-primary",
+    secondary: "bg-secondary text-white border-secondary",
+    success: "bg-success text-white border-success",
+    warning: "bg-warning text-warning-on-solid border-warning",
+    danger: "bg-danger text-white border-danger",
+    info: "bg-info text-white border-info",
+    dark: "bg-surface-dark text-white border-surface-dark",
 };
 
 export const softColors: Record<ColorName, string> = {
-    primary: "bg-[#e8f1fb] text-[#155fb5] border-[#b9d3f0]",
-    secondary: "bg-[#eef3f8] text-[#516375] border-[#c3cfda]",
-    success: "bg-[#e7f6ec] text-[#17753a] border-[#b9dfc5]",
-    warning: "bg-[#fdf6e3] text-[#8a5e00] border-[#ecd9a8]",
-    danger: "bg-[#fdeeee] text-[#b51d27] border-[#f0c4c7]",
-    info: "bg-[#e3f5f9] text-[#0e7490] border-[#b5e0ea]",
-    dark: "bg-[#e4e8ec] text-[#1f2d3d] border-[#c3cbd3]",
+    primary: "bg-primary-soft text-primary border-primary-border",
+    secondary: "bg-surface-muted text-ink-secondary border-line",
+    success: "bg-success-soft text-success-text border-success-border",
+    warning: "bg-warning-soft text-warning-text border-warning-soft-border",
+    danger: "bg-danger-soft text-danger-text border-danger-border",
+    info: "bg-info-soft text-info border-info-border",
+    dark: "bg-surface-dark-soft text-ink border-line-dark",
 };
 
 export const outlineColors: Record<ColorName, string> = {
-    primary: "bg-white text-[#155fb5] border-[#155fb5]",
-    secondary: "bg-white text-[#5c6f82] border-[#5c6f82]",
-    success: "bg-white text-[#17753a] border-[#18803a]",
-    warning: "bg-white text-[#8a5e00] border-[#d9a906]",
-    danger: "bg-white text-[#b51d27] border-[#c5202b]",
-    info: "bg-white text-[#0e7490] border-[#0e7490]",
-    dark: "bg-white text-[#1f2d3d] border-[#1f2d3d]",
+    primary: "bg-white text-primary border-primary",
+    secondary: "bg-white text-ink-muted border-secondary",
+    success: "bg-white text-success-text border-success",
+    warning: "bg-white text-warning-text border-warning-border",
+    danger: "bg-white text-danger-text border-danger",
+    info: "bg-white text-info border-info",
+    dark: "bg-white text-ink border-surface-dark",
 };
 
 // Background only (switch, dot, line)
 export const fillColors: Record<ColorName, string> = {
-    primary: "bg-[#155fb5]",
-    secondary: "bg-[#5c6f82]",
-    success: "bg-[#18803a]",
-    warning: "bg-[#f5c518]",
-    danger: "bg-[#c5202b]",
-    info: "bg-[#0e7490]",
-    dark: "bg-[#1f2d3d]",
+    primary: "bg-primary",
+    secondary: "bg-secondary",
+    success: "bg-success",
+    warning: "bg-warning",
+    danger: "bg-danger",
+    info: "bg-info",
+    dark: "bg-surface-dark",
 };

@@ -23,16 +23,16 @@ export default function StarRating({
 }: StarRatingProps) {
     const colors = {
         yellow: "text-yellow-400 fill-yellow-400",
-        red: "text-[#c5202b] fill-[#c5202b]",
-        green: "text-[#18803a] fill-[#18803a]",
-        blue: "text-[#155fb5] fill-[#155fb5]",
+        red: "text-danger fill-danger",
+        green: "text-success fill-success",
+        blue: "text-primary fill-primary",
     };
 
     return (
         <div>
             {label && (
-                <label className="block text-[13px] font-semibold text-[#1f2d3d] mb-1">
-                    {label} {required && <span className="text-[#c5202b]">*</span>}
+                <label className="block text-[length:var(--font-size-base)] font-semibold text-ink mb-1">
+                    {label} {required && <span className="text-danger">*</span>}
                 </label>
             )}
             <div className="flex items-center gap-1.5">
@@ -49,12 +49,12 @@ export default function StarRating({
                             className={n <= value
                                 ? colors[color]
                                 : onChange
-                                    ? "text-[#c3cfda] hover:text-yellow-300"
-                                    : "text-[#c3cfda]"}
+                                    ? "text-line hover:text-yellow-300"
+                                    : "text-line"}
                         />
                     </button>
                 ))}
-                {showValue && <span className="text-[13px] font-semibold text-[#1f2d3d]">{value} / {max}</span>}
+                {showValue && <span className="text-[length:var(--font-size-base)] font-semibold text-ink">{value} / {max}</span>}
             </div>
         </div>
     );

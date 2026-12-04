@@ -325,7 +325,7 @@ export function DataTable<T extends { id: string | number }>({
       {!hideSearch && (
         <div className={cn(
             "flex flex-col lg:flex-row lg:items-center justify-between shrink-0",
-            minimalSearch ? "border-b border-[#c3cfda]" : "gap-3"
+            minimalSearch ? "border-b border-line" : "gap-3"
         )}>
           <div className="flex items-center gap-3 flex-1">
             <div className="flex-1 min-w-[200px] max-w-[300px]">
@@ -363,14 +363,14 @@ export function DataTable<T extends { id: string | number }>({
         className={cn(
           "bg-white flex flex-col flex-1 relative min-h-0",
           !noBorder &&
-            "border border-[#c3cfda] rounded overflow-hidden",
+            "border border-line rounded overflow-hidden",
         )}
       >
         {isLoading && (
           <div className="absolute inset-0 z-50 bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
             <div className="flex flex-col items-center gap-2">
-              <div className="w-8 h-8 border-2 border-[#155fb5] border-t-transparent rounded-full animate-spin"></div>
-              <span className="text-[12px] font-medium text-[#5c6f82]">
+              <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+              <span className="text-[length:var(--font-size-sm)] font-medium text-ink-muted">
                 Loading data...
               </span>
             </div>
@@ -382,7 +382,7 @@ export function DataTable<T extends { id: string | number }>({
             <thead className="sticky top-0 z-20">
               <tr>
                 {hasActions && (
-                  <th className="sticky left-0 z-30 bg-[#eef3f8] px-[5px] py-[5px] text-[13px] font-semibold text-[#3d5369] w-px text-center border-b border-r border-[#c3cfda] whitespace-nowrap"></th>
+                  <th className="sticky left-0 z-30 bg-surface-muted px-[5px] py-[5px] text-[length:var(--font-size-base)] font-semibold text-ink-table w-px text-center border-b border-r border-line whitespace-nowrap"></th>
                 )}
                 {columns.map((col, idx) => {
                   const canSort =
@@ -401,10 +401,10 @@ export function DataTable<T extends { id: string | number }>({
                       key={idx}
                       onClick={() => canSort && handleSort(col)}
                       className={cn(
-                        "bg-[#eef3f8] px-[10px] py-[5px] text-[13px] font-semibold text-[#3d5369] group select-none border-b border-[#c3cfda] transition-colors",
+                        "bg-surface-muted px-[10px] py-[5px] text-[length:var(--font-size-base)] font-semibold text-ink-table group select-none border-b border-line transition-colors",
                         !col.wrap && "whitespace-nowrap",
                         canSort
-                          ? "cursor-pointer hover:bg-[#e1e9f1]"
+                          ? "cursor-pointer hover:bg-surface-skeleton"
                           : "cursor-default",
                         col.numeric && "text-right",
                         col.centered && "text-center",
@@ -439,7 +439,7 @@ export function DataTable<T extends { id: string | number }>({
                               strokeWidth={3}
                               className={
                                 isSorted && sortConfig.direction === "asc"
-                                  ? "text-[#155fb5]"
+                                  ? "text-primary"
                                   : ""
                               }
                             />
@@ -448,7 +448,7 @@ export function DataTable<T extends { id: string | number }>({
                               strokeWidth={3}
                               className={
                                 isSorted && sortConfig.direction === "desc"
-                                  ? "text-[#155fb5]"
+                                  ? "text-primary"
                                   : ""
                               }
                             />
@@ -465,7 +465,7 @@ export function DataTable<T extends { id: string | number }>({
                 <tr>
                   <td
                     colSpan={columns.length + (hasActions ? 1 : 0)}
-                    className="px-[10px] py-12 text-center text-[#5c6f82] text-[13px] border-b border-[#c3cfda]"
+                    className="px-[10px] py-12 text-center text-ink-muted text-[length:var(--font-size-base)] border-b border-line"
                   >
                     No records found.
                   </td>
@@ -476,8 +476,8 @@ export function DataTable<T extends { id: string | number }>({
                     key={item.id}
                     onClick={() => onRowClick?.(item)}
                     className={cn(
-                      "hover:bg-[#f3f7fb] transition-colors group",
-                      striped && index % 2 === 1 && "bg-[#eef3f8]",
+                      "hover:bg-surface-page transition-colors group",
+                      striped && index % 2 === 1 && "bg-surface-muted",
                       onRowClick && "cursor-pointer",
                       getRowClassName?.(item)
                     )}
@@ -485,7 +485,7 @@ export function DataTable<T extends { id: string | number }>({
                     {hasActions && (
                       <td
                         className={cn(
-                          "sticky left-0 bg-white group-hover:bg-[#f3f7fb] transition-colors px-[4px] py-[2px] whitespace-nowrap border-b border-r border-[#d8e1e9] w-px",
+                          "sticky left-0 bg-white group-hover:bg-surface-page transition-colors px-[4px] py-[2px] whitespace-nowrap border-b border-r border-line-subtle w-px",
                           openDropdownId === item.id ? "z-30" : "z-10",
                           actionsClassName,
                         )}
@@ -498,8 +498,8 @@ export function DataTable<T extends { id: string | number }>({
                         >
                           <div
                             className={cn(
-                              "inline-flex items-center overflow-hidden bg-white divide-x divide-[#c3cfda]",
-                              "border border-[#c3cfda] rounded",
+                              "inline-flex items-center overflow-hidden bg-white divide-x divide-line",
+                              "border border-line rounded",
                             )}
                           >
                             {resolvedActions.filter(act => !act.showInMoreMenu).map((act, actIdx) => {
@@ -515,7 +515,7 @@ export function DataTable<T extends { id: string | number }>({
                                   disabled={isDisabled}
                                   className={cn(
                                     "px-[6px] py-[5px] transition-colors disabled:opacity-30 disabled:hover:bg-transparent",
-                                    act.className || "text-[#516375] hover:bg-[#eef3f8]"
+                                    act.className || "text-ink-secondary hover:bg-surface-muted"
                                   )}
                                   title={act.title || act.label}
                                 >
@@ -530,7 +530,7 @@ export function DataTable<T extends { id: string | number }>({
                                   e.stopPropagation();
                                   setOpenDropdownId(openDropdownId === item.id ? null : item.id);
                                 }}
-                                className="px-[6px] py-[5px] text-[#516375] hover:bg-[#eef3f8] transition-colors flex items-center justify-center"
+                                className="px-[6px] py-[5px] text-ink-secondary hover:bg-surface-muted transition-colors flex items-center justify-center"
                                 title="More actions"
                               >
                                 <MoreVertical size={13} />
@@ -553,7 +553,7 @@ export function DataTable<T extends { id: string | number }>({
                               />
                               <div
                                 className={cn(
-                                  "absolute left-0 top-full bg-white border border-[#c3cfda] rounded shadow-sm z-50 flex flex-col w-auto overflow-hidden divide-y divide-[#d8e1e9] origin-top transition-all duration-150 ease-out transform select-none",
+                                  "absolute left-0 top-full bg-white border border-line rounded shadow-sm z-50 flex flex-col w-auto overflow-hidden divide-y divide-line-subtle origin-top transition-all duration-150 ease-out transform select-none",
                                   dropdownActive
                                     ? "opacity-100 scale-100 translate-y-0"
                                     : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
@@ -575,8 +575,8 @@ export function DataTable<T extends { id: string | number }>({
                                       }}
                                       disabled={isDisabled}
                                       className={cn(
-                                        "flex items-center gap-2 p-2.5 text-[13px] w-full text-left font-medium transition-colors whitespace-nowrap disabled:opacity-30 disabled:hover:bg-transparent",
-                                        act.className || "text-[#516375] hover:bg-[#f6f9fb]"
+                                        "flex items-center gap-2 p-2.5 text-[length:var(--font-size-base)] w-full text-left font-medium transition-colors whitespace-nowrap disabled:opacity-30 disabled:hover:bg-transparent",
+                                        act.className || "text-ink-secondary hover:bg-surface-subtle"
                                       )}
                                     >
                                       <act.icon size={14} />
@@ -600,13 +600,13 @@ export function DataTable<T extends { id: string | number }>({
                           }
                         }}
                         className={cn(
-                          "px-[10px] text-[13px] border-b border-[#d8e1e9]",
+                          "px-[10px] text-[length:var(--font-size-base)] border-b border-line-subtle",
                           compact ? "py-[2px]" : "py-[6px]",
                           bordered && "border-r last:border-r-0",
                           !col.wrap && "whitespace-nowrap",
                           col.primary
-                            ? "text-[#155fb5] font-medium w-full hover:underline cursor-pointer"
-                            : cn("text-[#1f2d3d]", !col.width && "w-px"),
+                            ? "text-primary font-medium w-full hover:underline cursor-pointer"
+                            : cn("text-ink", !col.width && "w-px"),
                           col.numeric && "text-right font-numeric",
                           col.centered && "text-center",
                           col.className,
@@ -633,22 +633,22 @@ export function DataTable<T extends { id: string | number }>({
         </div>
 
         {!hidePagination && (
-          <div className="px-2 py-1 sm:py-0 sm:h-[30px] flex flex-col sm:flex-row items-center justify-between gap-2 bg-[#f6f9fb] border-t border-[#c3cfda] shrink-0 z-20">
-            <span className="text-[13px] text-[#5c6f82]">
+          <div className="px-2 py-1 sm:py-0 sm:h-[30px] flex flex-col sm:flex-row items-center justify-between gap-2 bg-surface-subtle border-t border-line shrink-0 z-20">
+            <span className="text-[length:var(--font-size-base)] text-ink-muted">
               Showing{" "}
-              <span className="font-bold text-[#1f2d3d]">
+              <span className="font-bold text-ink">
                 {serverSide 
                   ? (data.length === 0 ? 0 : startIndex + 1) 
                   : (sortedData.length === 0 ? 0 : (hidePagination ? 1 : startIndex + 1))}
               </span>{" "}
               to{" "}
-              <span className="font-bold text-[#1f2d3d]">
+              <span className="font-bold text-ink">
                 {serverSide 
                   ? Math.min(startIndex + data.length, totalCount ?? 0)
                   : (hidePagination ? sortedData.length : Math.min(startIndex + pageSize, sortedData.length))}
               </span>{" "}
               of{" "}
-              <span className="font-bold text-[#1f2d3d]">
+              <span className="font-bold text-ink">
                 {serverSide ? totalCount : sortedData.length}
               </span>{" "}
               entries
@@ -658,7 +658,7 @@ export function DataTable<T extends { id: string | number }>({
                 type="button"
                 onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1 || isLoading}
-                className="px-2 h-6 text-[11px] font-medium text-[#5c6f82] bg-white hover:bg-[#f6f9fb] border border-[#c3cfda] rounded-l disabled:opacity-30 disabled:hover:bg-transparent flex items-center gap-1 transition-colors"
+                className="px-2 h-6 text-[length:var(--font-size-xs)] font-medium text-ink-muted bg-white hover:bg-surface-subtle border border-line rounded-l disabled:opacity-30 disabled:hover:bg-transparent flex items-center gap-1 transition-colors"
               >
                 <ChevronLeft size={12} /> Prev
               </button>
@@ -668,7 +668,7 @@ export function DataTable<T extends { id: string | number }>({
                   page === "..." ? (
                     <span
                       key={idx}
-                      className="w-8 h-6 flex items-center justify-center text-[11px] text-[#5c6f82] border border-[#c3cfda] bg-white"
+                      className="w-8 h-6 flex items-center justify-center text-[length:var(--font-size-xs)] text-ink-muted border border-line bg-white"
                     >
                       ...
                     </span>
@@ -678,10 +678,10 @@ export function DataTable<T extends { id: string | number }>({
                       key={idx}
                       onClick={() => handlePageChange(Number(page))}
                       className={cn(
-                        "w-8 h-6 flex items-center justify-center text-[11px] font-numeric border border-[#c3cfda] transition-colors",
+                        "w-8 h-6 flex items-center justify-center text-[length:var(--font-size-xs)] font-numeric border border-line transition-colors",
                         currentPage === page
-                          ? "bg-[#155fb5] text-white border-[#155fb5] font-bold z-10"
-                          : "bg-white text-[#1f2d3d] hover:bg-[#f6f9fb] font-medium",
+                          ? "bg-primary text-white border-primary font-bold z-10"
+                          : "bg-white text-ink hover:bg-surface-subtle font-medium",
                       )}
                     >
                       {page}
@@ -698,7 +698,7 @@ export function DataTable<T extends { id: string | number }>({
                 disabled={
                   currentPage === totalPages || totalPages === 0 || isLoading
                 }
-                className="px-2 h-6 text-[11px] font-medium text-[#5c6f82] bg-white hover:bg-[#f6f9fb] border border-[#c3cfda] rounded-r disabled:opacity-30 disabled:hover:bg-transparent flex items-center gap-1 transition-colors"
+                className="px-2 h-6 text-[length:var(--font-size-xs)] font-medium text-ink-muted bg-white hover:bg-surface-subtle border border-line rounded-r disabled:opacity-30 disabled:hover:bg-transparent flex items-center gap-1 transition-colors"
               >
                 Next <ChevronRight size={12} />
               </button>

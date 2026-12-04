@@ -65,17 +65,17 @@ export function ComponentsPage() {
 
     return (
         <div className="flex h-screen flex-col overflow-hidden bg-white md:flex-row">
-            <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-[#c3cfda] p-2 md:w-[220px] md:flex-col md:gap-0 md:overflow-x-hidden md:overflow-y-auto md:border-r md:border-b-0 md:px-0">
+            <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line p-2 md:w-[220px] md:flex-col md:gap-0 md:overflow-x-hidden md:overflow-y-auto md:border-r md:border-b-0 md:px-0">
                 {menu.map(({ title }) => (
                     <button
                         key={title}
                         type="button"
                         onClick={() => setActiveTitle(title)}
                         className={cn(
-                            "shrink-0 cursor-pointer rounded px-3 py-1.5 text-left text-[13px] whitespace-nowrap transition-colors md:rounded-none md:border-l-4 md:px-4",
+                            "shrink-0 cursor-pointer rounded px-3 py-1.5 text-left text-[length:var(--font-size-base)] whitespace-nowrap transition-colors md:rounded-none md:border-l-4 md:px-4",
                             activeTitle === title
-                                ? "border-[#155fb5] bg-[#e8f1fb] font-semibold text-[#155fb5]"
-                                : "border-transparent text-[#5c6f82] hover:bg-[#f6f9fb] hover:text-[#1f2d3d]"
+                                ? "border-primary bg-primary-soft font-semibold text-primary"
+                                : "border-transparent text-ink-muted hover:bg-surface-subtle hover:text-ink"
                         )}
                     >
                         {title}
