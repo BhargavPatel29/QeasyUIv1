@@ -25,8 +25,8 @@ interface MultiSelectProps {
     labelKey?: string;
 }
 
-const MultiSelect: React.FC<MultiSelectProps> = ({ 
-    options, value, onChange, label, className = "", placeholder = "Select items...", 
+const MultiSelect: React.FC<MultiSelectProps> = ({
+    options, value, onChange, label, className = "", placeholder = "Select items...",
     icon: Icon, required, disabled = false, allowCustom = false, limit = 20,
     asyncUrl, valueKey, labelKey
 }) => {
@@ -53,15 +53,15 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
         if (option === null || option === undefined) return "";
         if (typeof option === "string" || typeof option === "number") return String(option);
         if (labelKey && option[labelKey] !== undefined) return String(option[labelKey]);
-        
+
         const lbl = option.label !== undefined ? option.label :
-                    (option.partyName !== undefined ? option.partyName :
-                    (option.empName !== undefined ? option.empName :
+            (option.partyName !== undefined ? option.partyName :
+                (option.empName !== undefined ? option.empName :
                     (option.prdName !== undefined ? option.prdName :
-                    (option.leadBusiness !== undefined ? option.leadBusiness :
-                    (option.lmdBusiness !== undefined ? option.lmdBusiness :
-                    (option.mName !== undefined ? option.mName :
-                    option.label))))));
+                        (option.leadBusiness !== undefined ? option.leadBusiness :
+                            (option.lmdBusiness !== undefined ? option.lmdBusiness :
+                                (option.mName !== undefined ? option.mName :
+                                    option.label))))));
         return lbl ? String(lbl) : "";
     };
 
@@ -155,10 +155,10 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
         ? activeOptions
         : activeOptions.filter((option) =>
             getOptionLabel(option).toLowerCase().includes(searchTerm.toLowerCase())
-          );
+        );
 
     const visibleOptions = limit && !asyncUrl ? filteredOptions.slice(0, limit) : filteredOptions;
-    
+
     const hasMoreOptions = asyncUrl
         ? filteredOptions.length >= (limit || 0)
         : filteredOptions.length > (limit || 0);
@@ -174,14 +174,14 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
     const toggleOption = (id: number | string) => {
         const strId = String(id);
         const exists = value.some(v => String(v) === strId);
-        
+
         let nextValues: Array<number | string>;
         if (exists) {
             nextValues = value.filter((v) => String(v) !== strId);
         } else {
             nextValues = [...value, id];
         }
-        
+
         const nextOpts = nextValues.map(val => {
             const opt = activeOptions.find(o => String(getOptionValue(o)) === String(val));
             return opt || { id: val, label: initialMultiLabels[String(val)] || String(val) };
@@ -265,9 +265,8 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
             )}
 
             <div
-                className={`relative w-full min-h-[30px] border rounded transition-all focus-within:ring-2 focus-within:ring-primary/15 focus-within:border-primary ${
-                    disabled ? "bg-surface-muted border-line-input cursor-not-allowed" : "bg-white border-line-input hover:border-line-input-hover"
-                } ${Icon ? "pl-[31px]" : "pl-3"} pr-[6px] py-[3px] flex flex-wrap gap-1.5 items-center cursor-text`}
+                className={`relative w-full min-h-[30px] border rounded transition-all focus-within:ring-2 focus-within:ring-primary/15 focus-within:border-primary ${disabled ? "bg-surface-muted border-line-input cursor-not-allowed" : "bg-white border-line-input hover:border-line-input-hover"
+                    } ${Icon ? "pl-[31px]" : "pl-3"} pr-[6px] py-[3px] flex flex-wrap gap-1.5 items-center cursor-text`}
                 onClick={() => inputRef.current?.focus()}
             >
                 {Icon && (
@@ -323,11 +322,10 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
             </div>
 
             {mounted && !disabled && (
-                <div className={`absolute top-full left-0 mt-1 w-full bg-white border border-line rounded-dropdown shadow-sm z-[1001] overflow-hidden origin-top transition-all duration-150 ease-out transform ${
-                    active
-                        ? "opacity-100 scale-100 translate-y-0"
-                        : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
-                }`}>
+                <div className={`absolute top-full left-0 mt-1 w-full bg-white border border-line rounded-dropdown shadow-sm z-[1001] overflow-hidden origin-top transition-all duration-150 ease-out transform ${active
+                    ? "opacity-100 scale-100 translate-y-0"
+                    : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
+                    }`}>
                     <div className="max-h-60 overflow-y-auto py-1">
                         {searchTerm.trim() && allowCustom && !activeOptions.some((opt) => getOptionLabel(opt).toLowerCase() === searchTerm.trim().toLowerCase()) && (
                             <button
@@ -361,14 +359,12 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                                             type="button"
                                             tabIndex={-1}
                                             onClick={() => toggleOption(optVal)}
-                                            className={`w-full flex items-center gap-2 p-2.5 text-[length:var(--font-size-base)] text-left transition-colors border-b border-line/50 last:border-b-0 ${
-                                                isSelected ? "bg-surface-subtle text-primary font-medium" : "text-ink"
-                                            } ${isHighlighted ? "bg-surface-page" : isSelected ? "" : "hover:bg-surface-page"}`}
+                                            className={`w-full flex items-center gap-2 p-2.5 text-[length:var(--font-size-base)] text-left transition-colors border-b border-line/50 last:border-b-0 ${isSelected ? "bg-surface-subtle text-primary font-medium" : "text-ink"
+                                                } ${isHighlighted ? "bg-surface-page" : isSelected ? "" : "hover:bg-surface-page"}`}
                                         >
                                             <div
-                                                className={`w-4 h-4 border rounded flex items-center justify-center shrink-0 transition-all ${
-                                                    isSelected ? "bg-primary border-primary" : "border-line bg-white"
-                                                }`}
+                                                className={`w-4 h-4 border rounded-checkbox flex items-center justify-center shrink-0 transition-all ${isSelected ? "bg-primary border-primary" : "border-line bg-white"
+                                                    }`}
                                             >
                                                 {isSelected && (
                                                     <svg width="10" height="8" viewBox="0 0 10 8" fill="none">

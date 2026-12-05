@@ -12,28 +12,88 @@ interface StatCardProps {
     isLoading?: boolean;
     variant?: ColorName; // Used by soft, solid and accent
     appearance?: "default" | "soft" | "solid" | "accent";
-    vertical?: boolean; // Icon above the text
     trend?: string; // e.g. "+12%"
+    size?: "sm" | "md" | "lg";
+    roundIcon?: boolean;
+    pill?: boolean;
 }
 
-const StatCard: React.FC<StatCardProps> = ({ label, value, icon: Icon, color = "text-primary", bg = "bg-primary-soft", className = "", isLoading = false, variant = "primary", appearance = "default", vertical = false, trend }) => {
+const sizeConfigs = {
+    sm: {
+        card: "p-2 gap-2",
+        accentPad: "pl-3",
+        label: "text-[length:var(--font-size-xs)] leading-4",
+        value: "text-[length:var(--font-size-lg)] leading-5",
+        skeleton: "h-[18px] mt-0.5",
+        trend: "text-[length:var(--font-size-2xs)] leading-3.5",
+        iconBox: "w-9 h-9",
+        iconBoxTrend: "w-[50px] h-[50px]",
+        iconSize: 17,
+        iconSizeTrend: 21,
+    },
+    md: {
+        card: "p-2.5 gap-2.5",
+        accentPad: "pl-3.5",
+        label: "text-[length:var(--font-size-sm)] leading-[18px]",
+        value: "text-[length:var(--font-size-h4)] leading-6",
+        skeleton: "h-[22px] mt-0.5",
+        trend: "text-[length:var(--font-size-xs)] leading-4",
+        iconBox: "w-[42px] h-[42px]",
+        iconBoxTrend: "w-[58px] h-[58px]",
+        iconSize: 20,
+        iconSizeTrend: 24,
+    },
+    lg: {
+        card: "p-3.5 gap-3.5",
+        accentPad: "pl-[18px]",
+        label: "text-[length:var(--font-size-base)] leading-5",
+        value: "text-[length:var(--font-size-h3)] leading-7",
+        skeleton: "h-[26px] mt-0.5",
+        trend: "text-[length:var(--font-size-sm)] leading-4",
+        iconBox: "w-12 h-12",
+        iconBoxTrend: "w-16 h-16",
+        iconSize: 22,
+        iconSizeTrend: 26,
+    },
+};
+
+const StatCard: React.FC<StatCardProps> = ({
+    label,
+    value,
+    icon: Icon,
+    color = "text-primary",
+    bg = "bg-primary-soft",
+    className = "",
+    isLoading = false,
+    variant = "primary",
+    appearance = "default",
+    trend,
+    size = "md",
+    roundIcon = false,
+    pill = false,
+}) => {
     const isColored = appearance === "soft" || appearance === "solid";
     const plainClass = "bg-white border-line hover:border-line-input-hover";
     const boxClass = { default: plainClass, accent: plainClass, soft: softColors[variant], solid: solidColors[variant] }[appearance];
 
+    const s = sizeConfigs[size];
+    const hasTrend = Boolean(trend);
+    const iconBoxSize = hasTrend ? s.iconBoxTrend : s.iconBox;
+    const iconSize = hasTrend ? s.iconSizeTrend : s.iconSize;
+
     return (
-        <div className={`relative overflow-hidden p-3.5 rounded border ${boxClass} shadow-[0_1px_2px_rgba(31,45,61,0.06)] flex ${vertical ? "flex-col items-start" : "items-center"} gap-3 transition-colors cursor-default group ${className}`}>
+        <div className={`relative overflow-hidden ${s.card} ${appearance === "accent" ? s.accentPad : ""} ${pill ? "rounded-full" : "rounded"} border ${boxClass} shadow-xs flex items-center transition-colors cursor-default group ${className}`}>
             {appearance === "accent" && <span className={`absolute inset-y-0 left-0 w-1 ${fillColors[variant]}`} />}
             {Icon && (
-                <div className={`w-10 h-10 rounded ${isColored ? "bg-white/25" : `${bg} ${color}`} flex items-center justify-center shrink-0`}>
-                    <Icon size={20} />
+                <div className={`${iconBoxSize} ${roundIcon || pill ? "rounded-full" : "rounded"} ${isColored ? "bg-white/25" : `${bg} ${color}`} flex items-center justify-center shrink-0`}>
+                    <Icon size={iconSize} />
                 </div>
             )}
-            <div className="flex flex-col flex-1">
-                <span className={`text-[length:var(--font-size-sm)] font-medium ${isColored ? "" : "text-ink-muted"}`}>{label}</span>
-                {isLoading ? <div className="h-6 w-16 bg-surface-tint animate-pulse rounded mt-1"></div> : <span className={`text-[length:var(--font-size-h4)] leading-6 font-bold ${isColored ? "" : "text-ink"}`}>{value}</span>}
+            <div className="flex flex-col flex-1 min-w-0">
+                <span className={`${s.label} font-medium truncate ${isColored ? "" : "text-ink-muted"}`}>{label}</span>
+                {isLoading ? <div className={`${s.skeleton} w-16 bg-surface-tint animate-pulse rounded`}></div> : <span className={`${s.value} font-bold truncate ${isColored ? "" : "text-ink"}`}>{value}</span>}
                 {trend && (
-                    <span className={`text-[length:var(--font-size-xs)] font-semibold ${isColored ? "" : trend.startsWith("-") ? "text-danger-text" : "text-success-text"}`}>
+                    <span className={`${s.trend} font-semibold ${isColored ? "" : trend.startsWith("-") ? "text-danger-text" : "text-success-text"}`}>
                         {trend}
                     </span>
                 )}

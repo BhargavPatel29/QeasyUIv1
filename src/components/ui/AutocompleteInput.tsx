@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useMountTransition } from "@/hooks/useMountTransition";
 import { createPortal } from "react-dom";
 import { Input } from "./Input";
-import { type LucideIcon, ChevronRight } from "lucide-react";
+import { type LucideIcon, Check, ChevronRight } from "lucide-react";
 
 interface AutocompleteInputProps {
     label?: string;
@@ -35,7 +35,7 @@ const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [highlightedIndex, setHighlightedIndex] = useState(-1);
-    const [dropdownPos, setDropdownPos] = useState<{ top: number; left: number; width: number } | null>(null);
+    const [dropdownPos, setDropdownPos] = useState<{ top: number; left: number; width: number; isUpwards?: boolean } | null>(null);
     
     const containerRef = useRef<HTMLDivElement>(null);
     const suggestionsRef = useRef<HTMLDivElement>(null);
@@ -48,11 +48,16 @@ const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
 
     const updatePosition = () => {
         if (containerRef.current) {
-            const rect = containerRef.current.querySelector('input')?.getBoundingClientRect() || containerRef.current.getBoundingClientRect();
+            const rect = containerRef.current.querySelector('input, textarea')?.getBoundingClientRect() || containerRef.current.getBoundingClientRect();
+            const spaceBelow = window.innerHeight - rect.bottom;
+            const dropdownHeight = 240;
+            const openUpwards = spaceBelow < dropdownHeight && rect.top > dropdownHeight;
+
             setDropdownPos({
-                top: rect.bottom + window.scrollY,
-                left: rect.left + window.scrollX,
-                width: rect.width
+                top: openUpwards ? rect.top : rect.bottom,
+                left: rect.left,
+                width: rect.width,
+                isUpwards: openUpwards,
             });
         }
     };
@@ -159,40 +164,48 @@ const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
             {mounted && value.length >= minLength && filteredSuggestions.length > 0 && dropdownPos && createPortal(
                 <div 
                     id="autocomplete-portal"
-                    ref={suggestionsRef}
-                    className={`fixed bg-white border border-line rounded-dropdown shadow-sm z-[99999] overflow-hidden origin-top flex flex-col transition-all duration-150 ease-out transform ${
+                    className={`fixed bg-white border border-line rounded-dropdown shadow-sm z-[99999] overflow-hidden flex flex-col transition-all duration-150 ease-out transform ${
+                        dropdownPos.isUpwards ? "origin-bottom" : "origin-top"
+                    } ${
                         active
                             ? "opacity-100 scale-100 translate-y-0"
-                            : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
+                            : `opacity-0 scale-95 ${dropdownPos.isUpwards ? "-translate-y-1" : "translate-y-1"} pointer-events-none`
                     }`}
                     style={{
-                        top: `${dropdownPos.top + 2}px`,
+                        top: dropdownPos.isUpwards ? "auto" : `${dropdownPos.top}px`,
+                        bottom: dropdownPos.isUpwards ? `${window.innerHeight - dropdownPos.top}px` : "auto",
                         left: `${dropdownPos.left}px`,
                         width: `${dropdownPos.width}px`
                     }}
                 >
-                    <div className="max-h-[200px] overflow-y-auto custom-scrollbar flex-1">
-                        {filteredSuggestions.map((suggestion, idx) => (
-                            <button
-                                key={idx}
-                                type="button"
-                                tabIndex={-1}
-                                className={`w-full text-left p-2.5 text-[length:var(--font-size-base)] transition-colors flex items-center justify-between group/item
-                                    ${idx === highlightedIndex ? "bg-primary-soft text-primary" : "hover:bg-surface-subtle text-ink"}
-                                `}
-                                onMouseDown={(e) => {
-                                    e.preventDefault();
-                                    onChange(suggestion);
-                                    setIsOpen(false);
-                                }}
-                                onMouseEnter={() => setHighlightedIndex(idx)}
-                            >
-                                <div className="flex items-center gap-2 min-w-0">
-                                    <ChevronRight size={14} className={`shrink-0 transition-colors ${idx === highlightedIndex ? "text-primary" : "text-ink-light"}`} />
-                                    <span className="truncate">{suggestion}</span>
-                                </div>
-                            </button>
-                        ))}
+                    <div className="max-h-[240px] overflow-y-auto custom-scrollbar flex-1" ref={suggestionsRef}>
+                        {filteredSuggestions.map((suggestion, idx) => {
+                            const isSelected = value === suggestion;
+                            const isHighlighted = idx === highlightedIndex;
+                            return (
+                                <button
+                                    key={idx}
+                                    type="button"
+                                    tabIndex={-1}
+                                    className={`w-full text-left p-2 text-[length:var(--font-size-base)] flex items-center justify-between gap-2 transition-colors border-b border-line/70 last:border-b-0
+                                        ${isHighlighted ? "bg-dropdown-hover text-primary" : "text-ink hover:bg-surface-subtle"}
+                                        ${isSelected ? "font-semibold text-primary bg-primary-soft" : ""}
+                                    `}
+                                    onMouseDown={(e) => {
+                                        e.preventDefault();
+                                        onChange(suggestion);
+                                        setIsOpen(false);
+                                    }}
+                                    onMouseEnter={() => setHighlightedIndex(idx)}
+                                >
+                                    <div className="flex items-center gap-2 min-w-0">
+                                        <ChevronRight size={14} className="text-ink-light shrink-0" />
+                                        <span className="break-words leading-tight">{suggestion}</span>
+                                    </div>
+                                    {isSelected && <Check size={14} className="text-primary shrink-0" />}
+                                </button>
+                            );
+                        })}
                     </div>
                 </div>,
                 document.body

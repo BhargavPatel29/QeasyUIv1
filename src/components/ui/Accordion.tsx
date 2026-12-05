@@ -74,7 +74,7 @@ const Accordion: React.FC<AccordionProps> = ({
                         key={item.id}
                         className={cn(
                             isSeparated && "overflow-hidden rounded border",
-                            appearance === "separated" && "border-line shadow-[0_1px_2px_rgba(31,45,61,0.06)]",
+                            appearance === "separated" && "border-line shadow-xs",
                             appearance === "primary" && (isOpen ? "border-primary" : "border-line")
                         )}
                     >

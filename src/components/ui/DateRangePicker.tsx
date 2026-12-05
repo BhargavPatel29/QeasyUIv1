@@ -224,7 +224,7 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                 type="button"
                 disabled={disabled}
                 onClick={() => setIsOpen(!isOpen)}
-                className={`flex items-center gap-2 pl-[6px] pr-[7px] h-[30px] border border-line-input rounded text-[length:var(--font-size-base)] transition-all focus:outline-none focus:ring-2 focus:ring-primary/20 w-full ${
+                className={`flex items-center gap-2 pl-[6px] pr-[7px] h-[30px] border border-line-input rounded text-[length:var(--font-size-base)] transition-all focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-line-focus w-full ${
                     disabled ? "bg-surface-muted text-ink-light cursor-not-allowed" : "bg-white text-ink hover:border-line-input-hover cursor-pointer"
                 }`}
             >

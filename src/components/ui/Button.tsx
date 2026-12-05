@@ -104,7 +104,7 @@ const Button: React.FC<ButtonProps> = ({
 
     const isPlain = variant === "ghost" || variant === "link";
     const colorStyle = isPlain ? plainStyles[variant] : colorStyles[appearance][variant];
-    const shadowStyle = !isPlain && raisedAppearances.includes(appearance) ? "shadow-[0_1px_1px_rgba(31,45,61,0.08)]" : "";
+    const shadowStyle = !isPlain && raisedAppearances.includes(appearance) ? "shadow-2xs" : "";
 
     const sizes = {
         xs: "h-6 px-2 text-[length:var(--font-size-xs)] gap-1",

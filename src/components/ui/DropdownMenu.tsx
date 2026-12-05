@@ -67,7 +67,7 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ trigger, items, align = "ri
                                 disabled={item.disabled}
                                 className={`w-full flex items-center gap-2 p-2.5 text-[length:var(--font-size-base)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed
                                     ${item.divider ? "border-t border-line-subtle" : ""}
-                                    ${item.variant === 'success' ? 'text-success-text hover:bg-success-soft' : item.variant === 'danger' ? 'text-danger hover:bg-danger-soft' : 'text-ink hover:bg-primary-soft'}
+                                    ${item.variant === 'success' ? 'text-success-text hover:bg-success-soft' : item.variant === 'danger' ? 'text-danger hover:bg-danger-soft' : 'text-ink hover:bg-dropdown-hover'}
                                 `}
                                 onClick={(e) => {
                                     e.stopPropagation();

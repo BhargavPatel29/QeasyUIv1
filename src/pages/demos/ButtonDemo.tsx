@@ -1,7 +1,6 @@
 import type { ComponentProps } from "react";
 import { Pencil, Plus } from "lucide-react";
 import Button from "../../components/ui/Button";
-import FloatingButton from "../../components/ui/FloatingButton";
 import IconButton from "../../components/ui/IconButton";
 import OutlineButton from "../../components/ui/OutlineButton";
 import { colorNames, rowClass, sizeNames } from "./data";
@@ -9,7 +8,7 @@ import { DemoList } from "./DemoList";
 
 const buttonColors = [...colorNames, { color: "light", label: "Light" }] as const;
 
-const buttonSizes = ["xs", "sm", "md", "lg", "xl"] as const;
+const buttonSizes = ["xs", "sm", "md"] as const;
 
 // The same props on a button of every color
 const colorRow = (props: ComponentProps<typeof Button>) => (
@@ -33,23 +32,9 @@ const iconRow = (props: Partial<ComponentProps<typeof IconButton>>) => (
 const outlineRow = (props: ComponentProps<typeof OutlineButton>) => (
     <div className={rowClass}>
         {colorNames.map(({ color, label }) => (
-            <OutlineButton key={color} variant={color} fullWidth={false} {...props}>
+            <OutlineButton key={color} variant={color} {...props}>
                 {label}
             </OutlineButton>
-        ))}
-    </div>
-);
-
-const floatingRow = (withText: boolean) => (
-    <div className="flex flex-wrap gap-2">
-        {colorNames.map(({ color, label }) => (
-            <FloatingButton
-                key={color}
-                variant={color}
-                title={label}
-                text={withText ? label : ""}
-                className="static!"
-            />
         ))}
     </div>
 );
@@ -97,14 +82,6 @@ export function ButtonDemo() {
                 },
                 { title: "Loading", content: colorRow({ loading: true }) },
                 { title: "Disabled", content: colorRow({ disabled: true }) },
-                {
-                    title: "Full Width",
-                    content: (
-                        <div className="max-w-[456px]">
-                            <Button fullWidth>Full Width</Button>
-                        </div>
-                    ),
-                },
                 { title: "Icon Button Soft", content: iconRow({}) },
                 { title: "Icon Button Solid", content: iconRow({ appearance: "solid" }) },
                 { title: "Icon Button Outline", content: iconRow({ appearance: "outline" }) },
@@ -126,10 +103,10 @@ export function ButtonDemo() {
                     title: "Outline Button",
                     content: (
                         <div className={rowClass}>
-                            <OutlineButton icon={Plus} fullWidth={false}>
+                            <OutlineButton icon={Plus}>
                                 Add Item
                             </OutlineButton>
-                            <OutlineButton fullWidth={false}>Outline</OutlineButton>
+                            <OutlineButton>Outline</OutlineButton>
                         </div>
                     ),
                 },
@@ -141,28 +118,10 @@ export function ButtonDemo() {
                     content: (
                         <div className={rowClass}>
                             {sizeNames.map((size) => (
-                                <OutlineButton key={size} size={size} variant="primary" fullWidth={false}>
+                                <OutlineButton key={size} size={size} variant="primary">
                                     Size {size}
                                 </OutlineButton>
                             ))}
-                        </div>
-                    ),
-                },
-                {
-                    title: "Outline Button Full Width",
-                    content: (
-                        <div className="max-w-[456px]">
-                            <OutlineButton icon={Plus}>Add Item</OutlineButton>
-                        </div>
-                    ),
-                },
-                { title: "Floating Button", content: floatingRow(false) },
-                { title: "Floating Button With Text", content: floatingRow(true) },
-                {
-                    title: "Floating Button In Corner",
-                    content: (
-                        <div className="relative h-28 max-w-[456px] rounded border border-line bg-surface-subtle">
-                            <FloatingButton text="Add New" />
                         </div>
                     ),
                 },

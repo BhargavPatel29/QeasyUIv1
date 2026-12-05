@@ -13,7 +13,7 @@ export const colorNames = [
     { color: "dark", label: "Dark" },
 ] as const;
 
-export const sizeNames = ["sm", "md", "lg"] as const;
+export const sizeNames = ["sm", "md"] as const;
 
 export const rowClass = "flex flex-wrap items-center gap-2";
 

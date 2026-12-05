@@ -554,13 +554,13 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                     onMouseDown={(e) => e.stopPropagation()}
                 >
                     {searchable && (
-                        <div className={`p-2.5 bg-surface-subtle ${dropdownPos.isUpwards ? "border-t" : "border-b"} border-line`}>
+                        <div className={`${size === "sm" ? "p-1.5" : "p-2.5"} bg-surface-subtle ${dropdownPos.isUpwards ? "border-t" : "border-b"} border-line`}>
                             <div className="relative">
-                                <Search className="absolute left-2 top-1/2 -translate-y-1/2 text-ink-light" size={14} />
+                                <Search className={`absolute ${size === "sm" ? "left-1.5" : "left-2"} top-1/2 -translate-y-1/2 text-ink-light`} size={size === "sm" ? 12 : 14} />
                                 <input
                                     ref={searchInputRef}
                                     type="text"
-                                    className="w-full bg-white border border-line-input rounded h-[30px] pl-8 pr-2 text-[length:var(--font-size-base)] focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                                    className={`w-full bg-white border border-line-input rounded ${size === "sm" ? "h-6 pl-6 pr-1.5 text-[length:var(--font-size-sm)]" : "h-[30px] pl-8 pr-2 text-[length:var(--font-size-base)]"} focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-line-focus`}
                                     placeholder="Search options..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -577,7 +577,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                     )}
                     <div className="max-h-[240px] overflow-y-auto custom-scrollbar flex-1" ref={optionsListRef}>
                         {minSearchLength > 0 && searchTerm.length < minSearchLength ? (
-                            <div className="px-3 py-2 text-center text-[length:var(--font-size-base)] text-ink-muted">
+                            <div className={`${size === "sm" ? "px-2 py-1.5 text-[length:var(--font-size-sm)]" : "px-3 py-2 text-[length:var(--font-size-base)]"} text-center text-ink-muted`}>
                                 Type atleast {minSearchLength} characters to search...
                             </div>
                         ) : visibleOptions.length > 0 ? (
@@ -594,8 +594,8 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                             key={index}
                                             type="button"
                                             tabIndex={-1}
-                                            className={`w-full text-left p-2 text-[length:var(--font-size-base)] flex items-center justify-between gap-2 transition-colors border-b border-line/70 last:border-b-0
-                                                ${isHighlighted ? "bg-primary-soft text-primary" : "text-ink hover:bg-surface-subtle"}
+                                            className={`w-full text-left ${size === "sm" ? "px-2 py-1.5 text-[length:var(--font-size-sm)] gap-1.5" : "p-2 text-[length:var(--font-size-base)] gap-2"} flex items-center justify-between transition-colors border-b border-line/70 last:border-b-0
+                                                ${isHighlighted ? "bg-dropdown-hover text-primary" : "text-ink hover:bg-surface-subtle"}
                                                 ${isOptSelected ? "font-semibold text-primary bg-primary-soft" : ""}
                                             `}
                                             onClick={(e) => {
@@ -604,29 +604,29 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                             }}
                                             onMouseEnter={() => setHighlightedIndex(index)}
                                         >
-                                            <div className="flex items-center gap-2 min-w-0">
-                                                {showOptionIcon && (OptIcon ? <OptIcon size={14} className="text-ink-muted shrink-0" /> : <ChevronRight size={14} className="text-ink-light shrink-0" />)}
+                                            <div className={`flex items-center ${size === "sm" ? "gap-1.5" : "gap-2"} min-w-0`}>
+                                                {showOptionIcon && (OptIcon ? <OptIcon size={size === "sm" ? 12 : 14} className="text-ink-muted shrink-0" /> : <ChevronRight size={size === "sm" ? 12 : 14} className="text-ink-light shrink-0" />)}
                                                 <div className="flex flex-col min-w-0">
                                                     <span className="break-words leading-tight">{optLabel}</span>
                                                     {getOptionDescription(option) && (
-                                                        <span className="text-[length:var(--font-size-sm)] text-ink-muted font-normal truncate opacity-80 leading-tight mt-0.5">
+                                                        <span className={`${size === "sm" ? "text-[length:var(--font-size-xs)]" : "text-[length:var(--font-size-sm)]"} text-ink-muted font-normal truncate opacity-80 leading-tight mt-0.5`}>
                                                             {getOptionDescription(option)}
                                                         </span>
                                                     )}
                                                 </div>
                                             </div>
-                                            {isOptSelected && <Check size={14} className="text-primary shrink-0" />}
+                                            {isOptSelected && <Check size={size === "sm" ? 12 : 14} className="text-primary shrink-0" />}
                                         </button>
                                     );
                                 })}
                                 {hasMoreOptions && (
-                                    <div className="px-3 py-1 text-center text-[length:var(--font-size-xs)] text-ink-muted bg-surface-subtle border-t border-line font-medium sticky bottom-0">
+                                    <div className={`${size === "sm" ? "px-2 py-0.5 text-[length:var(--font-size-2xs)]" : "px-3 py-1 text-[length:var(--font-size-xs)]"} text-center text-ink-muted bg-surface-subtle border-t border-line font-medium sticky bottom-0`}>
                                         Search for more options...
                                     </div>
                                 )}
                             </>
                         ) : (
-                            <div className="px-1 py-2 text-center text-[length:var(--font-size-base)] text-ink-muted">No results found</div>
+                            <div className={`${size === "sm" ? "px-1 py-1.5 text-[length:var(--font-size-sm)]" : "px-1 py-2 text-[length:var(--font-size-base)]"} text-center text-ink-muted`}>No results found</div>
                         )}
                     </div>
                 </div>,

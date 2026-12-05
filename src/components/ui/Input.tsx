@@ -1,5 +1,5 @@
 import React from "react";
-import { type LucideIcon, X } from "lucide-react";
+import { type LucideIcon, Eye, EyeOff, X } from "lucide-react";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement | HTMLTextAreaElement> {
     label?: string;
@@ -24,6 +24,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement | HTMLTe
 const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(
     ({ label, error, required, multiline = false, className = "", inputClassName = "", rows = 3, icon: Icon, rightElement, allowEnterSubmit = false, clearable, onClear, inputMode, appearance = "outline", inputSize = "md", pill = false, prefixText, suffixText, success, hint, ...props }, ref) => {
         const [isFocused, setIsFocused] = React.useState(false);
+        const [showPassword, setShowPassword] = React.useState(false);
         const isNumeric = props.type === "number" || props.type === "date" || props.type === "time" || props.type === "tel";
         const fontClass = isNumeric ? "font-numeric" : "";
         const stateClass = (props.disabled || props.readOnly)
@@ -35,31 +36,58 @@ const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProp
         const boxClass = appearance === "underline" ? "border-b" : `border ${pill ? "rounded-full" : "rounded"}`;
         const joinClass = `${prefixText ? "rounded-l-none" : ""} ${suffixText ? "rounded-r-none" : ""}`;
         const textClass = { sm: "text-[length:var(--font-size-sm)]", md: "text-[length:var(--font-size-base)]", lg: "text-[length:var(--font-size-md)]" }[inputSize];
-        const addonClass = "flex items-center px-2.5 border border-line-input bg-surface-muted text-[length:var(--font-size-base)] text-ink-secondary whitespace-nowrap self-stretch";
+        const addonClass = `flex items-center px-2.5 border border-line-input bg-surface-muted ${textClass} text-ink-secondary whitespace-nowrap self-stretch`;
         const inputBaseClass =
-            `w-full min-w-0 ${boxClass} ${borderColor} ${joinClass} ${stateClass} ${textClass} focus:outline-none focus:ring-2 focus:ring-primary/15 focus:border-primary transition-all placeholder:text-ink-light ${fontClass} ${inputClassName}`;
+            `w-full min-w-0 ${boxClass} ${borderColor} ${joinClass} ${stateClass} ${textClass} focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-line-focus transition-all placeholder:text-ink-light ${fontClass} ${inputClassName}`;
 
         const isDateTime = props.type === "date" || props.type === "time";
+        const isPassword = !multiline && props.type === "password";
         const hasValue = props.value !== undefined && props.value !== null && String(props.value).length > 0;
-        const effectiveType = (isDateTime && !hasValue && !isFocused) ? "text" : props.type;
+        const effectiveType = isPassword
+            ? (showPassword ? "text" : "password")
+            : (isDateTime && !hasValue && !isFocused) ? "text" : props.type;
         const effectivePlaceholder = props.placeholder || (props.type === "date" ? "Select date" : props.type === "time" ? "Select time" : undefined);
 
         const showClear = clearable && hasValue && !props.disabled && !props.readOnly;
-        const effectiveRightElement = rightElement || (showClear ? (
+        const clearButton = showClear ? (
             <button
                 type="button"
                 onClick={onClear}
-                className="p-1 text-ink-light hover:text-ink transition-colors rounded focus:outline-none"
+                className="p-1 text-ink-light hover:text-ink transition-colors rounded focus:outline-none cursor-pointer"
                 tabIndex={-1}
             >
                 <X size={14} />
             </button>
-        ) : null);
+        ) : null;
+        const passwordButton = isPassword ? (
+            <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setShowPassword((prev) => !prev)}
+                disabled={props.disabled}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                title={showPassword ? "Hide password" : "Show password"}
+                className="p-1 text-ink-light hover:text-ink transition-colors rounded focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                tabIndex={-1}
+            >
+                {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+            </button>
+        ) : null;
+        const effectiveRightElement = rightElement || (
+            (clearButton || passwordButton) ? (
+                <div className="flex items-center gap-0.5">
+                    {clearButton}
+                    {passwordButton}
+                </div>
+            ) : null
+        );
 
         const iconLeft = multiline ? "left-3" : { sm: "left-1", md: "left-[7px]", lg: "left-3" }[inputSize];
         const iconPadding = multiline ? "pl-9" : { sm: "pl-[26px]", md: "pl-[31px]", lg: "pl-9" }[inputSize];
         const paddingLeft = Icon ? iconPadding : isDateTime ? "px-2.5" : "px-3";
-        const paddingRight = effectiveRightElement ? "pr-9" : isDateTime ? "px-2.5" : "px-3";
+        const paddingRight = effectiveRightElement
+            ? (!rightElement && clearButton && passwordButton ? "pr-14" : "pr-9")
+            : isDateTime ? "px-2.5" : "px-3";
         const heightClass = multiline ? "py-2" : { sm: "h-6", md: "h-[30px]", lg: "h-10" }[inputSize];
 
         // Auto inputMode for mobile keyboard
@@ -79,7 +107,7 @@ const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProp
             }
         };
 
-        const { value, ...inputProps } = props;
+        const { value, type: _type, ...inputProps } = props;
         const normalizedValue = value === null ? "" : value;
 
         return (

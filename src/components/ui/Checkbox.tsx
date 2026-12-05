@@ -41,7 +41,7 @@ const Checkbox: React.FC<CheckboxProps> = ({
                     {...props}
                 />
                 <div 
-                    className={`${boxSizes[boxSize]} ${round ? "rounded-full" : "rounded"} border transition-all duration-150 flex items-center justify-center ${
+                    className={`${boxSizes[boxSize]} ${round ? "rounded-full" : "rounded-checkbox"} border transition-all duration-150 flex items-center justify-center ${
                         isFilled
                             ? `${solidColors[color]} shadow-sm`
                             : "bg-white border-line-input group-hover:border-primary"

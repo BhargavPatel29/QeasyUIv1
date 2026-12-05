@@ -13,8 +13,7 @@ import { DemoList } from "./DemoList";
 type ModalName =
     | "form"
     | "sm"
-    | "lg"
-    | "xl"
+    | "md"
     | "top"
     | "bottom"
     | "noFooter"
@@ -30,7 +29,7 @@ type ModalName =
     | "cameraMask"
     | "cameraLocked";
 
-const modalSizes = { sm: "max-w-sm", lg: "max-w-2xl", xl: "max-w-5xl" };
+const modalSizes = { sm: "max-w-sm", md: "max-w-md" };
 
 export function ModalDemo() {
     const [open, setOpen] = useState<ModalName | null>(null);
@@ -66,8 +65,7 @@ export function ModalDemo() {
                         content: (
                             <div className={rowClass}>
                                 {button("sm", "Small")}
-                                {button("lg", "Large")}
-                                {button("xl", "Extra Large")}
+                                {button("md", "Medium")}
                             </div>
                         ),
                     },
@@ -128,7 +126,7 @@ export function ModalDemo() {
                     <Input label="Date" type="date" className="w-[150px]" value={date} onChange={(e) => setDate(e.target.value)} />
                 </div>
             </Modal>
-            {(["sm", "lg", "xl"] as const).map((size) => (
+            {(["sm", "md"] as const).map((size) => (
                 <Modal key={size} isOpen={open === size} onClose={close} title="Popup Size" maxWidth={modalSizes[size]} footer={footer}>
                     Popup content
                 </Modal>

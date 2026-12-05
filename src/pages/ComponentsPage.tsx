@@ -22,16 +22,17 @@ import {
 } from "./demos/FieldDemos";
 import { BottomSheetDemo, ModalDemo, TooltipDemo } from "./demos/OverlayDemos";
 import { DetailModalDemo } from "./demos/DetailModalDemo";
+import { FileUploadDemo } from "./demos/FileUploadDemo";
 import { AccordionDemo, BreadcrumbsDemo, IconDemo, PaginationDemo, ProgressDemo, SpinnerDemo } from "./demos/MoreDemos";
 import { ToastDemo } from "./demos/ToastDemo";
 import { TypographyDemo } from "./demos/TypographyDemo";
-import { sectionTitleClass } from "./styles";
 
 const menu = [
     { title: "Button", Demo: ButtonDemo },
     { title: "Input", Demo: InputDemo },
     { title: "Textarea", Demo: TextareaDemo },
     { title: "Select", Demo: SelectDemo },
+    { title: "File Upload", Demo: FileUploadDemo },
     { title: "Checkbox", Demo: CheckboxDemo },
     { title: "Switch", Demo: SwitchDemo },
     { title: "Segmented Control", Demo: SegmentedControlDemo },
@@ -89,7 +90,6 @@ export function ComponentsPage() {
                     key={title}
                     className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto p-4", activeTitle !== title && "hidden")}
                 >
-                    <h2 className={sectionTitleClass}>{title}</h2>
                     <Demo />
                 </main>
             ))}

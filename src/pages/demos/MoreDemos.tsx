@@ -89,7 +89,7 @@ export function AccordionDemo() {
                     title: "Sizes",
                     content: (
                         <div className="flex flex-col gap-3">
-                            {(["sm", "md", "lg"] as const).map((size) => (
+                            {(["sm", "md"] as const).map((size) => (
                                 <div key={size}>{accordion({ size, defaultOpen: [] })}</div>
                             ))}
                         </div>
@@ -134,7 +134,7 @@ export function PaginationDemo() {
                     title: "Sizes",
                     content: (
                         <div className="flex flex-col gap-2">
-                            {(["sm", "md", "lg"] as const).map((size) => (
+                            {(["sm", "md"] as const).map((size) => (
                                 <Pagination key={size} size={size} {...common} />
                             ))}
                         </div>
@@ -192,7 +192,7 @@ export function BreadcrumbsDemo() {
                     title: "Sizes",
                     content: (
                         <div className="flex flex-col gap-2">
-                            {(["sm", "md", "lg"] as const).map((size) => (
+                            {(["sm", "md"] as const).map((size) => (
                                 <Breadcrumbs key={size} size={size} items={crumbs} />
                             ))}
                         </div>
@@ -239,7 +239,7 @@ export function ProgressDemo() {
                     title: "Sizes",
                     content: (
                         <div className={`${boxClass} flex flex-col gap-2.5`}>
-                            {(["xs", "sm", "md", "lg"] as const).map((size) => (
+                            {(["xs", "sm", "md"] as const).map((size) => (
                                 <Progress key={size} size={size} value={value} />
                             ))}
                         </div>
@@ -259,19 +259,18 @@ export function ProgressDemo() {
                     title: "Striped & Moving",
                     content: (
                         <div className={`${boxClass} flex flex-col gap-2.5`}>
-                            <Progress value={value} size="lg" striped />
-                            <Progress value={value} size="lg" striped animated color="success" />
+                            <Progress value={value} striped />
+                            <Progress value={value} striped animated color="success" />
                         </div>
                     ),
                 },
-                { title: "Square Ends", content: <div className={boxClass}><Progress value={value} pill={false} size="lg" /></div> },
+                { title: "Square Ends", content: <div className={boxClass}><Progress value={value} pill={false} /></div> },
                 { title: "Unknown Time", content: <div className={boxClass}><Progress indeterminate /></div> },
                 {
                     title: "Several Parts",
                     content: (
                         <div className={boxClass}>
                             <Progress
-                                size="lg"
                                 segments={[
                                     { value: 45, color: "success", label: "Paid" },
                                     { value: 25, color: "warning", label: "Pending" },
@@ -297,7 +296,6 @@ export function ProgressDemo() {
                         <div className="flex flex-wrap items-center gap-4">
                             <CircleProgress value={value} size={40} thickness={4} />
                             <CircleProgress value={value} size={64} />
-                            <CircleProgress value={value} size={96} thickness={8} label="Done" />
                             <CircleProgress value={value} size={64} showValue={false} />
                             <CircleProgress size={40} thickness={4} indeterminate />
                         </div>
@@ -340,7 +338,7 @@ export function SpinnerDemo() {
                     title: "Sizes",
                     content: (
                         <div className="flex flex-wrap items-center gap-6">
-                            {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+                            {(["xs", "sm", "md"] as const).map((size) => (
                                 <Spinner key={size} size={size} />
                             ))}
                         </div>
@@ -383,7 +381,7 @@ export function SpinnerDemo() {
                     title: "Full Box",
                     content: (
                         <div className="flex h-32 max-w-[456px] items-center justify-center rounded border border-line bg-surface-subtle">
-                            <Spinner size="lg" label="Loading data..." labelPosition="bottom" />
+                            <Spinner size="md" label="Loading data..." labelPosition="bottom" />
                         </div>
                     ),
                 },
@@ -431,10 +429,10 @@ export function IconDemo() {
                     title: "Sizes",
                     content: (
                         <div className="flex flex-wrap items-end gap-4">
-                            {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+                            {(["xs", "sm", "md"] as const).map((size) => (
                                 <Icon key={size} icon={Package} size={size} appearance="soft" />
                             ))}
-                            {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+                            {(["xs", "sm", "md"] as const).map((size) => (
                                 <Icon key={`plain-${size}`} icon={Package} size={size} />
                             ))}
                         </div>
@@ -445,7 +443,7 @@ export function IconDemo() {
                     content: (
                         <div className="flex flex-wrap items-center gap-4">
                             {[1, 1.5, 2, 2.5, 3].map((width) => (
-                                <Icon key={width} icon={Star} size="lg" color="dark" strokeWidth={width} title={`${width}`} />
+                                <Icon key={width} icon={Star} size="md" color="dark" strokeWidth={width} title={`${width}`} />
                             ))}
                         </div>
                     ),
@@ -454,9 +452,9 @@ export function IconDemo() {
                     title: "With Count",
                     content: (
                         <div className="flex flex-wrap items-center gap-6">
-                            <Icon icon={Bell} color="dark" size="lg" badge={5} />
-                            <Icon icon={Mail} appearance="soft" size="lg" badge={12} />
-                            <Icon icon={ShoppingCart} appearance="soft" shape="circle" size="lg" badge />
+                            <Icon icon={Bell} color="dark" size="md" badge={5} />
+                            <Icon icon={Mail} appearance="soft" size="md" badge={12} />
+                            <Icon icon={ShoppingCart} appearance="soft" shape="circle" size="md" badge />
                         </div>
                     ),
                 },

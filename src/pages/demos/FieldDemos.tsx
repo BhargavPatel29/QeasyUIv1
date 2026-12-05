@@ -166,14 +166,14 @@ export function TextareaDemo() {
         <DemoList
             items={[
                 { title: "Outline", content: <div className={gridClass}><Textarea label="Notes" required {...common} /></div> },
-                { title: "Filled", content: <div className={gridClass}><Textarea appearance="filled" {...common} /></div> },
-                { title: "Underline", content: <div className={gridClass}><Textarea appearance="underline" {...common} /></div> },
-                { title: "With Icon", content: <div className={gridClass}><Textarea icon={Mail} {...common} /></div> },
+                { title: "Filled", content: <div className={gridClass}><Textarea appearance="filled" label="Notes" {...common} /></div> },
+                { title: "Underline", content: <div className={gridClass}><Textarea appearance="underline" label="Notes" {...common} /></div> },
+                { title: "With Icon", content: <div className={gridClass}><Textarea icon={Mail} label="Notes" {...common} /></div> },
                 {
                     title: "Letter Count",
-                    content: <div className={gridClass}><Textarea showCount maxLength={100} {...common} /></div>,
+                    content: <div className={gridClass}><Textarea label="Notes" showCount maxLength={100} {...common} /></div>,
                 },
-                { title: "Fixed Size", content: <div className={gridClass}><Textarea resizable={false} {...common} /></div> },
+                { title: "Fixed Size", content: <div className={gridClass}><Textarea label="Notes" resizable={false} {...common} /></div> },
                 {
                     title: "States",
                     content: (
@@ -438,11 +438,29 @@ const starColors = ["yellow", "red", "green", "blue"] as const;
 
 export function StarRatingDemo() {
     const [rating, setRating] = useState(3);
+    const [halfRating, setHalfRating] = useState(3.5);
+    const [smileyRating, setSmileyRating] = useState(4);
 
     return (
         <DemoList
             items={[
                 { title: "With Label", content: <StarRating label="Rating" required value={rating} onChange={setRating} /> },
+                {
+                    title: "Half Star",
+                    content: <StarRating allowHalf showValue value={halfRating} onChange={setHalfRating} />,
+                },
+                {
+                    title: "With Rating Label",
+                    content: <StarRating showLabel showValue value={rating} onChange={setRating} />,
+                },
+                {
+                    title: "Half Star With Label",
+                    content: <StarRating allowHalf showLabel showValue value={halfRating} onChange={setHalfRating} />,
+                },
+                {
+                    title: "Smiley Rating",
+                    content: <StarRating variant="smiley" showLabel size={24} value={smileyRating} onChange={setSmileyRating} />,
+                },
                 {
                     title: "Colors",
                     content: (
@@ -457,7 +475,7 @@ export function StarRatingDemo() {
                     title: "Sizes",
                     content: (
                         <div className={rowClass}>
-                            {[14, 22, 32].map((size) => (
+                            {[14, 22].map((size) => (
                                 <StarRating key={size} size={size} value={rating} onChange={setRating} />
                             ))}
                         </div>

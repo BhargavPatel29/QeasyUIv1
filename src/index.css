@@ -8,6 +8,7 @@
     /* 1. Corner Radius (Khuna) */
     --radius: 6px;
     --radius-dropdown: calc(var(--radius) + 1px);
+    --radius-checkbox: min(var(--radius), 4px);
     --radius-xs: 2px;
     --radius-sm: 4px;
 
@@ -62,6 +63,7 @@
     --color-primary-active: #0d3f7a;
     --color-primary-soft: #e8f1fb;
     --color-primary-soft-hover: #d6e6f8;
+    --color-dropdown-hover: color-mix(in srgb, var(--color-primary-soft) 65%, white);
     --color-primary-border: #b9d3f0;
     --color-primary-gradient-to: #3d8be0;
 
@@ -91,6 +93,7 @@
     --color-line-subtle: #d8e1e9;
     --color-line-input: #adbdcc;
     --color-line-input-hover: #8fa5ba;
+    --color-line-focus: color-mix(in srgb, var(--color-primary) 85%, black);
     --color-line-dark: #c3cbd3;
     --color-switch-off: #a4b3c2;
     --color-scrollbar-thumb: #e2e8f0;
@@ -132,7 +135,16 @@
     --color-info-border: #b5e0ea;
     --color-info-gradient-to: #22a7c9;
 
-    /* 8. Transition Defaults */
+    /* 8. Shadows */
+    --shadow-2xs: 0 1px 1px rgba(31, 45, 61, 0.08);
+    --shadow-xs: 0 1px 2px rgba(31, 45, 61, 0.06);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 3px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+    /* 9. Transition Defaults */
     --default-transition-duration: 150ms;
     --default-transition-timing-function: var(--ease-out);
 }
@@ -271,6 +283,11 @@ input[type="time"]::-webkit-clear-button {
     background: transparent !important;
     background-image: none !important;
     pointer-events: none !important;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none !important;
 }
 @keyframes float {
     0% { transform: translate(0, 0) scale(1); }

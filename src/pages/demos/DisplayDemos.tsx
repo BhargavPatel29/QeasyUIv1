@@ -136,8 +136,32 @@ export function StatCardDemo() {
                     ),
                 },
                 {
-                    title: "Icon Above",
-                    content: <StatCard vertical className="w-[220px]" label="Customers" value="1,240" icon={Users} />,
+                    title: "Round Icon",
+                    content: (
+                        <div className="flex flex-wrap gap-4">
+                            <StatCard className="w-[220px]" roundIcon label="Customers" value="1,240" icon={Users} />
+                            <StatCard className="w-[220px]" roundIcon appearance="soft" variant="success" label="Collection" value="₹ 5,40,000" icon={Wallet} />
+                            <StatCard className="w-[220px]" roundIcon appearance="solid" variant="primary" label="Active" value="320" icon={Users} />
+                        </div>
+                    ),
+                },
+                {
+                    title: "Rounded Card",
+                    content: (
+                        <div className="flex flex-wrap gap-4">
+                            <StatCard className="w-[220px]" pill label="Customers" value="1,240" icon={Users} />
+                            <StatCard className="w-[220px]" pill appearance="soft" variant="primary" label="Collection" value="₹ 5,40,000" icon={Wallet} />
+                        </div>
+                    ),
+                },
+                {
+                    title: "Sizes",
+                    content: (
+                        <div className="flex flex-wrap items-center gap-4">
+                            <StatCard className="w-[200px]" size="sm" label="Small" value="1,240" icon={Users} />
+                            <StatCard className="w-[220px]" size="md" label="Medium" value="1,240" icon={Users} />
+                        </div>
+                    ),
                 },
                 {
                     title: "Loading",
@@ -152,8 +176,8 @@ const listBoxClass = "max-w-[456px] overflow-hidden rounded border border-line";
 
 const listText = (title: string, text?: string) => (
     <>
-        <div className="text-[length:var(--font-size-base)] font-semibold text-ink">{title}</div>
-        {text && <div className="text-[length:var(--font-size-sm)] text-ink-muted">{text}</div>}
+        <div className="text-[length:var(--font-size-base)] leading-[18px] font-semibold text-ink">{title}</div>
+        {text && <div className="text-[length:var(--font-size-sm)] leading-4 text-ink-muted">{text}</div>}
     </>
 );
 
@@ -176,6 +200,25 @@ export function ListItemDemo() {
                 { title: "With Letter", content: list((city) => ({ avatarChar: city[0] })) },
                 { title: "Round Letter", content: list((city) => ({ avatarChar: city[0], roundAvatar: true })) },
                 { title: "Text Only", content: list(() => ({})) },
+                {
+                    title: "Side Accent Bar",
+                    content: (
+                        <div className={listBoxClass}>
+                            <ListItem accent variant="primary">
+                                {listText("Customer 1", "Ahmedabad")}
+                            </ListItem>
+                            <ListItem accent variant="success">
+                                {listText("Customer 2", "Rajkot")}
+                            </ListItem>
+                            <ListItem accent variant="warning">
+                                {listText("Customer 3", "Surat")}
+                            </ListItem>
+                            <ListItem accent variant="danger">
+                                {listText("Customer 4", "Vadodara")}
+                            </ListItem>
+                        </div>
+                    ),
+                },
                 {
                     title: "Right Side Icon",
                     content: list((city) => ({

@@ -199,7 +199,7 @@ export function DetailModal({
                                 key={section.title ?? index}
                                 className={cn(
                                     "overflow-hidden",
-                                    !isPlain && "rounded border border-line shadow-[0_1px_2px_rgba(31,45,61,0.06)]"
+                                    !isPlain && "rounded border border-line shadow-xs"
                                 )}
                             >
                                 {section.title && (
