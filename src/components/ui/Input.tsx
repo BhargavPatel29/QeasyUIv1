@@ -21,10 +21,11 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement | HTMLTe
     success?: string;
     hint?: string;
     openPickerOnClick?: boolean; // date/time: open the native picker when the field is clicked (default true)
+    showDateFormat?: boolean; // date/time: always show the dd-mm-yyyy format instead of the "Select date" text, so a click can type straight away
 }
 
 const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(
-    ({ label, error, required, multiline = false, className = "", inputClassName = "", rows = 3, icon: Icon, rightElement, allowEnterSubmit = false, clearable, onClear, inputMode, appearance = "outline", inputSize = "md", pill = false, prefixText, suffixText, success, hint, openPickerOnClick = true, ...props }, ref) => {
+    ({ label, error, required, multiline = false, className = "", inputClassName = "", rows = 3, icon: Icon, rightElement, allowEnterSubmit = false, clearable, onClear, inputMode, appearance = "outline", inputSize = "md", pill = false, prefixText, suffixText, success, hint, openPickerOnClick = true, showDateFormat = false, ...props }, ref) => {
         const [isFocused, setIsFocused] = React.useState(false);
         const [showPassword, setShowPassword] = React.useState(false);
         const inputElRef = React.useRef<HTMLInputElement | null>(null);
@@ -54,7 +55,7 @@ const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProp
         const hasValue = props.value !== undefined && props.value !== null && String(props.value).length > 0;
         const effectiveType = isPassword
             ? (showPassword ? "text" : "password")
-            : (isDateTime && !hasValue && !isFocused) ? "text" : props.type;
+            : (isDateTime && !hasValue && !isFocused && !showDateFormat) ? "text" : props.type;
         const effectivePlaceholder = props.placeholder || (props.type === "date" ? "Select date" : props.type === "time" ? "Select time" : undefined);
 
         const showClear = clearable && hasValue && !props.disabled && !props.readOnly;

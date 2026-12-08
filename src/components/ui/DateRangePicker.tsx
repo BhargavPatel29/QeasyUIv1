@@ -312,6 +312,7 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                                     label="From Date"
                                     type="date"
                                     openPickerOnClick={false}
+                                    showDateFormat
                                     min={minStr || undefined}
                                     max={maxStr || undefined}
                                     value={tempRange.from}
@@ -325,6 +326,7 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                                     label="To Date"
                                     type="date"
                                     openPickerOnClick={false}
+                                    showDateFormat
                                     min={minStr || undefined}
                                     max={maxStr || undefined}
                                     value={tempRange.to}
