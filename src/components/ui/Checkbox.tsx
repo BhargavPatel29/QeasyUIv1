@@ -29,11 +29,18 @@ const Checkbox: React.FC<CheckboxProps> = ({
     const boxSizes = { sm: "w-3.5 h-3.5", md: "w-4 h-4", lg: "w-5 h-5" };
     const iconSizes = { sm: 10, md: 12, lg: 15 };
     const MarkIcon = indeterminate ? Minus : Check;
+    const inputRef = React.useRef<HTMLInputElement>(null);
+
+    // Native "mixed" state, so screen readers announce it as partly checked
+    React.useEffect(() => {
+        if (inputRef.current) inputRef.current.indeterminate = indeterminate;
+    }, [indeterminate]);
 
     return (
         <label className={`flex items-center gap-2 select-none group ${props.disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"} ${className}`}>
             <div className="relative flex items-center justify-center">
                 <input
+                    ref={inputRef}
                     type="checkbox"
                     className="sr-only"
                     checked={checked}

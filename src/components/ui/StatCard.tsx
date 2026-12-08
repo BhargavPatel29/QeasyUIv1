@@ -20,8 +20,8 @@ interface StatCardProps {
 
 const sizeConfigs = {
     sm: {
-        card: "p-2 gap-2",
-        accentPad: "pl-3",
+        card: "p-1.5 gap-1.5",
+        accentPad: "pl-2.5",
         label: "text-[length:var(--font-size-xs)] leading-4",
         value: "text-[length:var(--font-size-lg)] leading-5",
         skeleton: "h-[18px] mt-0.5",
@@ -32,8 +32,8 @@ const sizeConfigs = {
         iconSizeTrend: 21,
     },
     md: {
-        card: "p-2.5 gap-2.5",
-        accentPad: "pl-3.5",
+        card: "p-2 gap-2",
+        accentPad: "pl-3",
         label: "text-[length:var(--font-size-sm)] leading-[18px]",
         value: "text-[length:var(--font-size-h4)] leading-6",
         skeleton: "h-[22px] mt-0.5",
@@ -44,8 +44,8 @@ const sizeConfigs = {
         iconSizeTrend: 24,
     },
     lg: {
-        card: "p-3.5 gap-3.5",
-        accentPad: "pl-[18px]",
+        card: "p-3 gap-3",
+        accentPad: "pl-4",
         label: "text-[length:var(--font-size-base)] leading-5",
         value: "text-[length:var(--font-size-h3)] leading-7",
         skeleton: "h-[26px] mt-0.5",

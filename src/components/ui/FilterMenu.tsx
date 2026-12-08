@@ -84,7 +84,7 @@ const FilterMenu: React.FC<FilterMenuProps> = ({ children, activeCount = 0, alig
                         onClick={() => setIsOpen(false)}
                     />
                     <div
-                        className={`absolute ${effectiveAlign === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left"} mt-2 w-72 max-w-[calc(100vw-1.5rem)] bg-white border border-line rounded-dropdown shadow-sm z-[100] p-4 flex flex-col gap-4 transition-all duration-150 ease-out transform select-none ${
+                        className={`absolute ${effectiveAlign === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left"} mt-1 w-72 max-w-[calc(100vw-1.5rem)] bg-white border border-line rounded-dropdown shadow-sm z-[100] p-3 flex flex-col gap-4 transition-all duration-150 ease-out transform select-none ${
                             active
                                 ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                                 : "opacity-0 scale-95 -translate-y-1 pointer-events-none"

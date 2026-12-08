@@ -272,6 +272,10 @@ export function SelectDemo() {
 export function CheckboxDemo() {
     const [checked, setChecked] = useState(true);
     const common = { checked, onChange: setChecked };
+    const fruits = ["Apple", "Mango", "Banana"];
+    const [picked, setPicked] = useState<string[]>(["Apple"]);
+    const allPicked = picked.length === fruits.length;
+    const somePicked = picked.length > 0 && !allPicked;
 
     return (
         <DemoList
@@ -307,6 +311,29 @@ export function CheckboxDemo() {
                     ),
                 },
                 { title: "Some Selected", content: <Checkbox indeterminate label="Some Selected" {...common} /> },
+                {
+                    title: "Indeterminate",
+                    content: (
+                        <div className="flex flex-col gap-2">
+                            <Checkbox
+                                label="Select All"
+                                checked={allPicked}
+                                indeterminate={somePicked}
+                                onChange={(on) => setPicked(on ? fruits : [])}
+                            />
+                            <div className="flex flex-col gap-2 pl-6">
+                                {fruits.map((fruit) => (
+                                    <Checkbox
+                                        key={fruit}
+                                        label={fruit}
+                                        checked={picked.includes(fruit)}
+                                        onChange={(on) => setPicked((prev) => (on ? [...prev, fruit] : prev.filter((f) => f !== fruit)))}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    ),
+                },
                 {
                     title: "With Description",
                     content: <Checkbox label="Send Message" description="Customer gets a message" {...common} />,

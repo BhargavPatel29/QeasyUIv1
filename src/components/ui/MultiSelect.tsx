@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useMountTransition } from "@/hooks/useMountTransition";
-import { ChevronDown, X, type LucideIcon, Plus } from "lucide-react";
+import { Check, ChevronDown, X, type LucideIcon, Plus } from "lucide-react";
 import api from "@/service";
 
 interface MultiSelectOption {
@@ -278,7 +278,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                 {selectedOptions.map((opt) => (
                     <span
                         key={opt.id}
-                        className="inline-flex items-center gap-1 px-1.5 py-px bg-primary-soft text-primary rounded text-[length:var(--font-size-sm)] font-medium border border-primary/20 animate-in zoom-in-95 duration-150 ease-out"
+                        className="inline-flex items-center gap-1 px-1.5 py-px bg-primary-soft text-primary rounded text-[length:var(--font-size-sm)] font-medium border border-primary/20 animate-chip-in"
                     >
                         {opt.label}
                         {!disabled && (
@@ -359,18 +359,14 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                                             type="button"
                                             tabIndex={-1}
                                             onClick={() => toggleOption(optVal)}
-                                            className={`w-full flex items-center gap-2 p-2.5 text-[length:var(--font-size-base)] text-left transition-colors border-b border-line/50 last:border-b-0 ${isSelected ? "bg-surface-subtle text-primary font-medium" : "text-ink"
+                                            className={`group w-full flex items-center gap-2 p-2 text-[length:var(--font-size-base)] font-medium text-left transition-colors border-b border-line/70 last:border-b-0 ${isSelected ? "bg-surface-subtle text-primary" : "text-ink"
                                                 } ${isHighlighted ? "bg-surface-page" : isSelected ? "" : "hover:bg-surface-page"}`}
                                         >
                                             <div
-                                                className={`w-4 h-4 border rounded-checkbox flex items-center justify-center shrink-0 transition-all ${isSelected ? "bg-primary border-primary" : "border-line bg-white"
+                                                className={`w-4 h-4 border rounded-checkbox flex items-center justify-center shrink-0 transition-all duration-150 ${isSelected ? "bg-primary text-white border-primary shadow-sm" : "bg-white border-line-input group-hover:border-primary"
                                                     }`}
                                             >
-                                                {isSelected && (
-                                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                                                        <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                                    </svg>
-                                                )}
+                                                {isSelected && <Check size={12} strokeWidth={4} />}
                                             </div>
                                             <div className="flex flex-col min-w-0">
                                                 <span className="break-words leading-tight">{optLabel}</span>

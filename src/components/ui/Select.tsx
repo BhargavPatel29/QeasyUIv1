@@ -532,7 +532,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                     </div>
                 </button>
             </div>
-            {error && <p className="mt-1 text-[length:var(--font-size-sm)] text-danger animate-in fade-in slide-in-from-top-1 duration-150 ease-out">{error}</p>}
+            {error && <p className="mt-1 text-[length:var(--font-size-sm)] text-danger animate-message-in">{error}</p>}
 
             {mounted && dropdownPos && createPortal(
                 <div
@@ -542,7 +542,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                         : "flex flex-col origin-top"
                         } ${active
                             ? "opacity-100 scale-100 translate-y-0"
-                            : `opacity-0 scale-95 ${dropdownPos.isUpwards ? "-translate-y-1" : "translate-y-1"} pointer-events-none`
+                            : `opacity-0 scale-95 ${dropdownPos.isUpwards ? "translate-y-1" : "-translate-y-1"} pointer-events-none`
                         }`}
                     style={{
                         top: dropdownPos.isUpwards ? 'auto' : `${dropdownPos.top}px`,
@@ -554,7 +554,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                     onMouseDown={(e) => e.stopPropagation()}
                 >
                     {searchable && (
-                        <div className={`${size === "sm" ? "p-1.5" : "p-2.5"} bg-surface-subtle ${dropdownPos.isUpwards ? "border-t" : "border-b"} border-line`}>
+                        <div className={`${size === "sm" ? "p-1" : "p-1.5"} bg-surface-subtle ${dropdownPos.isUpwards ? "border-t" : "border-b"} border-line`}>
                             <div className="relative">
                                 <Search className={`absolute ${size === "sm" ? "left-1.5" : "left-2"} top-1/2 -translate-y-1/2 text-ink-light`} size={size === "sm" ? 12 : 14} />
                                 <input
@@ -594,9 +594,9 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                             key={index}
                                             type="button"
                                             tabIndex={-1}
-                                            className={`w-full text-left ${size === "sm" ? "px-2 py-1.5 text-[length:var(--font-size-sm)] gap-1.5" : "p-2 text-[length:var(--font-size-base)] gap-2"} flex items-center justify-between transition-colors border-b border-line/70 last:border-b-0
+                                            className={`w-full text-left ${size === "sm" ? "px-2 py-1.5 text-[length:var(--font-size-sm)] gap-1.5" : "p-2 text-[length:var(--font-size-base)] gap-2"} flex items-center justify-between font-medium transition-colors border-b border-line/70 last:border-b-0
                                                 ${isHighlighted ? "bg-dropdown-hover text-primary" : "text-ink hover:bg-surface-subtle"}
-                                                ${isOptSelected ? "font-semibold text-primary bg-primary-soft" : ""}
+                                                ${isOptSelected ? "text-primary bg-primary-soft" : ""}
                                             `}
                                             onClick={(e) => {
                                                 e.stopPropagation();

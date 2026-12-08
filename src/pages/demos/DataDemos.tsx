@@ -35,6 +35,7 @@ export function DateDemo() {
                                 onChange={setRange}
                             />
                             <DateRangePicker className="w-[230px]" label="Disabled" disabled value={range} onChange={setRange} />
+                            <DateRangePicker className="w-[230px]" label="Up To Today" maxDate={today} value={range} onChange={setRange} />
                         </div>
                     ),
                 },
@@ -215,21 +216,6 @@ export function MenuDemo() {
                                 align="left"
                                 trigger={<IconButton icon={MoreVertical} title="More" />}
                                 items={actionItems}
-                            />
-                        </div>
-                    ),
-                },
-                {
-                    title: "Dropdown Menu Right Side",
-                    content: (
-                        <div className="flex w-[300px] justify-end">
-                            <DropdownMenu
-                                trigger={
-                                    <Button variant="secondary" icon={ChevronDown} iconPosition="right">
-                                        Right
-                                    </Button>
-                                }
-                                items={menuItems}
                             />
                         </div>
                     ),

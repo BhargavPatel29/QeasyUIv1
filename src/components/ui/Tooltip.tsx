@@ -103,6 +103,14 @@ export const Tooltip: React.FC<TooltipProps> = ({
     right: "right-full top-1/2 translate-x-1/2 -translate-y-1/2",
   };
 
+  // Same popup animation as dropdowns: grows from the trigger side and slides 4px away from it
+  const motionClasses = {
+    top: { origin: "origin-bottom", from: "translate-y-1" },
+    bottom: { origin: "origin-top", from: "-translate-y-1" },
+    left: { origin: "origin-right", from: "translate-x-1" },
+    right: { origin: "origin-left", from: "-translate-x-1" },
+  };
+
   const handleMouseEnter = () => {
     updateCoords();
     setIsVisible(true);
@@ -124,7 +132,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
           className="fixed z-[9999] pointer-events-none"
           style={getPositionStyles()}
         >
-          <div className={`relative px-2.5 py-1.5 text-[length:var(--font-size-tooltip)] font-medium ${colors[color]} rounded shadow-sm whitespace-pre-line text-left backdrop-blur-sm transition-all duration-150 ease-out ${active ? "opacity-100 scale-100" : "opacity-0 scale-95"} ${tooltipClassName}`}>
+          <div className={`relative px-2.5 py-[5px] text-[length:var(--font-size-tooltip)] font-medium ${colors[color]} rounded shadow-sm whitespace-pre-line text-left backdrop-blur-sm transition-all duration-150 ease-out ${motionClasses[position].origin} ${active ? "opacity-100 scale-100 translate-x-0 translate-y-0" : `opacity-0 scale-95 ${motionClasses[position].from}`} ${tooltipClassName}`}>
             {content}
             {/* Arrow */}
             <div className={`absolute w-1.5 h-1.5 ${arrowColors[color]} rotate-45 ${arrowClasses[position]}`} />

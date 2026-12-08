@@ -14,9 +14,9 @@ interface SwitchProps {
 
 const Switch: React.FC<SwitchProps> = ({ checked, onChange, label, disabled, description, color = "primary", size = "md", labelPosition = "right" }) => {
     const sizes = {
-        sm: { track: "w-5 h-3", knob: "w-2 h-2", on: "translate-x-2" },
-        md: { track: "w-7 h-4", knob: "w-3 h-3", on: "translate-x-3" },
-        lg: { track: "w-9 h-5", knob: "w-4 h-4", on: "translate-x-4" },
+        sm: { track: "w-5 h-3", knob: "w-2 h-2", on: "translate-x-2", label: "text-[length:var(--font-size-sm)]", description: "text-[length:var(--font-size-2xs)]" },
+        md: { track: "w-7 h-4", knob: "w-3 h-3", on: "translate-x-3", label: "text-[length:var(--font-size-base)]", description: "text-[length:var(--font-size-xs)]" },
+        lg: { track: "w-9 h-5", knob: "w-4 h-4", on: "translate-x-4", label: "text-[length:var(--font-size-base)]", description: "text-[length:var(--font-size-xs)]" },
     }[size];
 
     return (
@@ -28,8 +28,8 @@ const Switch: React.FC<SwitchProps> = ({ checked, onChange, label, disabled, des
             </div>
             {label && (
                 <span className="flex flex-col">
-                    <span className="text-[length:var(--font-size-base)] font-medium text-ink">{label}</span>
-                    {description && <span className="text-[length:var(--font-size-xs)] text-ink-muted">{description}</span>}
+                    <span className={`${sizes.label} font-medium text-ink`}>{label}</span>
+                    {description && <span className={`${sizes.description} text-ink-muted`}>{description}</span>}
                 </span>
             )}
         </label>

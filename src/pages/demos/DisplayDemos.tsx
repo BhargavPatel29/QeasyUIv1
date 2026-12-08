@@ -7,7 +7,7 @@ import ListItem from "../../components/ui/ListItem";
 import { CardSkeleton, DetailSkeleton, ListSkeleton, Skeleton } from "../../components/ui/Skeleton";
 import StatCard from "../../components/ui/StatCard";
 import { Tabs } from "../../components/ui/Tabs";
-import { cities, colorNames, gridClass, rowClass, sizeNames } from "./data";
+import { cities, colorNames, gridClass, rowClass } from "./data";
 import { DemoList } from "./DemoList";
 
 const iconTabs = [
@@ -68,7 +68,7 @@ export function BadgeDemo() {
                     title: "Sizes",
                     content: (
                         <div className={rowClass}>
-                            {sizeNames.map((size) => (
+                            {(["md", "lg"] as const).map((size) => (
                                 <Badge key={size} size={size} variant="primary">
                                     Size {size}
                                 </Badge>

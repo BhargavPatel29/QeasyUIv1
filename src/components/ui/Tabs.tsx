@@ -38,7 +38,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
                         disabled={tab.disabled}
                         onClick={() => onChange(tab.id)}
                         className={cn(
-                            "px-2.5 py-2 text-[length:var(--font-size-base)] font-medium transition-colors relative outline-none hover:bg-surface-page/40 cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed",
+                            "h-[30px] px-2.5 text-[length:var(--font-size-base)] font-medium transition-colors relative outline-none hover:bg-surface-page/40 cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed",
                             appearance === "pills" && "rounded",
                             appearance === "pills" && isActive && "bg-primary-soft",
                             appearance === "boxed" && "rounded-t border border-b-0 border-transparent",

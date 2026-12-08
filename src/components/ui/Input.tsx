@@ -1,5 +1,6 @@
 import React from "react";
-import { type LucideIcon, Eye, EyeOff, X } from "lucide-react";
+import { flushSync } from "react-dom";
+import { type LucideIcon, Calendar, Eye, EyeOff, X } from "lucide-react";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement | HTMLTextAreaElement> {
     label?: string;
@@ -19,12 +20,20 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement | HTMLTe
     suffixText?: string;
     success?: string;
     hint?: string;
+    openPickerOnClick?: boolean; // date/time: open the native picker when the field is clicked (default true)
 }
 
 const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(
-    ({ label, error, required, multiline = false, className = "", inputClassName = "", rows = 3, icon: Icon, rightElement, allowEnterSubmit = false, clearable, onClear, inputMode, appearance = "outline", inputSize = "md", pill = false, prefixText, suffixText, success, hint, ...props }, ref) => {
+    ({ label, error, required, multiline = false, className = "", inputClassName = "", rows = 3, icon: Icon, rightElement, allowEnterSubmit = false, clearable, onClear, inputMode, appearance = "outline", inputSize = "md", pill = false, prefixText, suffixText, success, hint, openPickerOnClick = true, ...props }, ref) => {
         const [isFocused, setIsFocused] = React.useState(false);
         const [showPassword, setShowPassword] = React.useState(false);
+        const inputElRef = React.useRef<HTMLInputElement | null>(null);
+        const pickerOpenRef = React.useRef(false); // calendar was opened from the icon
+        const setInputRef = React.useCallback((el: HTMLInputElement | null) => {
+            inputElRef.current = el;
+            if (typeof ref === "function") ref(el);
+            else if (ref) (ref as React.MutableRefObject<HTMLInputElement | HTMLTextAreaElement | null>).current = el;
+        }, [ref]);
         const isNumeric = props.type === "number" || props.type === "date" || props.type === "time" || props.type === "tel";
         const fontClass = isNumeric ? "font-numeric" : "";
         const stateClass = (props.disabled || props.readOnly)
@@ -73,11 +82,40 @@ const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProp
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
             </button>
         ) : null;
+        // Date: calendar icon toggles the native picker. Open = focus first (switches an empty input
+        // from "text" to "date"), then showPicker; the next click closes it by blurring the input.
+        const toggleDatePicker = () => {
+            const input = inputElRef.current;
+            if (!input) return;
+            if (pickerOpenRef.current) {
+                pickerOpenRef.current = false;
+                input.blur();
+                return;
+            }
+            flushSync(() => input.focus());
+            try { (input as any).showPicker?.(); } catch {}
+            pickerOpenRef.current = true;
+        };
+        const calendarButton = !multiline && props.type === "date" ? (
+            <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={toggleDatePicker}
+                disabled={props.disabled || props.readOnly}
+                aria-label="Open calendar"
+                className="p-1 text-ink-muted hover:text-ink transition-colors rounded focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                tabIndex={-1}
+            >
+                <Calendar size={16} />
+            </button>
+        ) : null;
+        const builtInButtonCount = [clearButton, passwordButton, calendarButton].filter(Boolean).length;
         const effectiveRightElement = rightElement || (
-            (clearButton || passwordButton) ? (
+            builtInButtonCount > 0 ? (
                 <div className="flex items-center gap-0.5">
                     {clearButton}
                     {passwordButton}
+                    {calendarButton}
                 </div>
             ) : null
         );
@@ -86,7 +124,7 @@ const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProp
         const iconPadding = multiline ? "pl-9" : { sm: "pl-[26px]", md: "pl-[31px]", lg: "pl-9" }[inputSize];
         const paddingLeft = Icon ? iconPadding : isDateTime ? "px-2.5" : "px-3";
         const paddingRight = effectiveRightElement
-            ? (!rightElement && clearButton && passwordButton ? "pr-14" : "pr-9")
+            ? (!rightElement && builtInButtonCount > 1 ? "pr-14" : "pr-9")
             : isDateTime ? "px-2.5" : "px-3";
         const heightClass = multiline ? "py-2" : { sm: "h-6", md: "h-[30px]", lg: "h-10" }[inputSize];
 
@@ -135,7 +173,7 @@ const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProp
                         />
                     ) : (
                         <input
-                            ref={ref as React.Ref<HTMLInputElement>}
+                            ref={setInputRef}
                             inputMode={computedInputMode}
                             type={effectiveType}
                             placeholder={effectivePlaceholder}
@@ -143,6 +181,19 @@ const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProp
                             {...(inputProps as React.InputHTMLAttributes<HTMLInputElement>)}
                             value={normalizedValue as string | number | string[]}
                             onKeyDown={handleKeyDown}
+                            onChange={props.onChange ? (e) => {
+                                pickerOpenRef.current = false;
+                                props.onChange!(e);
+                            } : undefined}
+                            onMouseDown={(e) => {
+                                pickerOpenRef.current = false;
+                                // Switch from the "text" placeholder to the real date/time type before focus,
+                                // so the first click opens the picker instead of needing a double click
+                                if (isDateTime && !hasValue && !isFocused) {
+                                    setIsFocused(true);
+                                }
+                                if (props.onMouseDown) props.onMouseDown(e);
+                            }}
                             onFocus={(e) => {
                                 if (isDateTime) {
                                     setIsFocused(true);
@@ -150,13 +201,14 @@ const Input = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProp
                                 if (props.onFocus) props.onFocus(e);
                             }}
                             onBlur={(e) => {
+                                pickerOpenRef.current = false;
                                 if (isDateTime) {
                                     setIsFocused(false);
                                 }
                                 if (props.onBlur) props.onBlur(e);
                             }}
                             onClick={(e) => {
-                                if (isDateTime && (e.currentTarget as any).showPicker) {
+                                if (isDateTime && openPickerOnClick && (e.currentTarget as any).showPicker) {
                                     try { (e.currentTarget as any).showPicker(); } catch {}
                                 }
                                 if (props.onClick) props.onClick(e);

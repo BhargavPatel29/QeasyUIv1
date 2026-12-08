@@ -169,7 +169,7 @@ const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
                     } ${
                         active
                             ? "opacity-100 scale-100 translate-y-0"
-                            : `opacity-0 scale-95 ${dropdownPos.isUpwards ? "-translate-y-1" : "translate-y-1"} pointer-events-none`
+                            : `opacity-0 scale-95 ${dropdownPos.isUpwards ? "translate-y-1" : "-translate-y-1"} pointer-events-none`
                     }`}
                     style={{
                         top: dropdownPos.isUpwards ? "auto" : `${dropdownPos.top}px`,

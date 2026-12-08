@@ -360,3 +360,29 @@ html, body {
     0%, 100% { transform: scaleY(0.4); }
     50% { transform: scaleY(1); }
 }
+
+/* Small items that appear (chips, field messages): same 150ms ease-out as popups */
+@keyframes chip-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes message-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-chip-in {
+    animation: chip-in 150ms ease-out both;
+}
+
+.animate-message-in {
+    animation: message-in 150ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-chip-in,
+    .animate-message-in {
+        animation: none;
+    }
+}

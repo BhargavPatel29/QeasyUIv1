@@ -8,7 +8,7 @@ export interface DropdownMenuItem {
     onClick: () => void;
     variant?: "default" | "danger" | "success";
     disabled?: boolean;
-    divider?: boolean; // Line above this item
+    divider?: boolean; // Kept for old usages; every item already has a line between rows
 }
 
 interface DropdownMenuProps {
@@ -54,7 +54,7 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ trigger, items, align = "ri
                         }}
                     />
                     <div
-                        className={`absolute ${align === 'right' ? 'right-0 origin-top-right' : 'left-0 origin-top-left'} mt-1 w-fit min-w-36 max-w-48 bg-white border border-line rounded-dropdown shadow-sm z-50 py-1 overflow-hidden transition-all duration-150 ease-out transform select-none ${
+                        className={`absolute ${align === 'right' ? 'right-0 origin-top-right' : 'left-0 origin-top-left'} mt-1 w-fit min-w-36 max-w-48 bg-white border border-line rounded-dropdown shadow-sm z-50 overflow-hidden transition-all duration-150 ease-out transform select-none ${
                             active
                                 ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
                                 : 'opacity-0 scale-95 -translate-y-1 pointer-events-none'
@@ -65,9 +65,8 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ trigger, items, align = "ri
                                 key={index}
                                 type="button"
                                 disabled={item.disabled}
-                                className={`w-full flex items-center gap-2 p-2.5 text-[length:var(--font-size-base)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed
-                                    ${item.divider ? "border-t border-line-subtle" : ""}
-                                    ${item.variant === 'success' ? 'text-success-text hover:bg-success-soft' : item.variant === 'danger' ? 'text-danger hover:bg-danger-soft' : 'text-ink hover:bg-dropdown-hover'}
+                                className={`w-full flex items-center gap-2 p-2 text-left text-[length:var(--font-size-base)] font-medium transition-colors border-b border-line/70 last:border-b-0 disabled:opacity-50 disabled:cursor-not-allowed
+                                    ${item.variant === 'success' ? 'text-success-text hover:bg-dropdown-hover' : item.variant === 'danger' ? 'text-danger hover:bg-dropdown-hover' : 'text-ink hover:bg-dropdown-hover hover:text-primary'}
                                 `}
                                 onClick={(e) => {
                                     e.stopPropagation();
@@ -75,8 +74,8 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ trigger, items, align = "ri
                                     setIsOpen(false);
                                 }}
                             >
-                                {item.icon && <item.icon size={16} className={item.variant === 'danger' ? 'text-danger' : 'text-ink-muted'} />}
-                                <span className="truncate">{item.label}</span>
+                                {item.icon && <item.icon size={14} className={`shrink-0 ${item.variant === 'danger' ? 'text-danger' : 'text-ink-muted'}`} />}
+                                <span className="truncate leading-tight">{item.label}</span>
                             </button>
                         ))}
                     </div>

@@ -489,7 +489,8 @@ export const FileUpload: React.FC<FileUploadProps> = ({
                                   ? files[0].name
                                   : `${files.length} files selected`}
                         </span>
-                        <span className="flex h-full shrink-0 items-center border-l border-line-input bg-surface-muted px-2.5 font-medium text-ink-secondary">
+                        <span className="flex h-full shrink-0 items-center gap-1.5 border-l border-line-input bg-surface-muted px-2.5 font-medium text-ink-secondary">
+                            <Upload size={size === "sm" ? 12 : size === "lg" ? 16 : 14} className="shrink-0" />
                             Browse
                         </span>
                     </div>

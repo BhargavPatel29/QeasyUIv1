@@ -19,11 +19,25 @@ interface DateRangePickerProps {
     label?: string;
     placeholder?: string;
     disabled?: boolean;
+    minDate?: Date; // Earliest date that can be picked
+    maxDate?: Date; // Latest date that can be picked
 }
 
 type Preset = "Today" | "Yesterday" | "Last 7 Days" | "Last 30 Days" | "This Month" | "Last Month" | "Custom";
 
-const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, className = "", label, placeholder = "Select Date Range", disabled = false }) => {
+const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, className = "", label, placeholder = "Select Date Range", disabled = false, minDate, maxDate }) => {
+    // Limits as "YYYY-MM-DD", the same format as the input values, so they compare as strings
+    const minStr = minDate ? formatDateToYYYYMMDD(minDate) : "";
+    const maxStr = maxDate ? formatDateToYYYYMMDD(maxDate) : "";
+    const clampDate = (dateStr: string) => {
+        if (!dateStr) return dateStr;
+        if (minStr && dateStr < minStr) return minStr;
+        if (maxStr && dateStr > maxStr) return maxStr;
+        return dateStr;
+    };
+    const isRangeAllowed = (range: DateRange) =>
+        (!minStr || range.from >= minStr) && (!maxStr || range.to <= maxStr);
+
     const [isOpen, setIsOpen] = useState(false);
     const [activePreset, setActivePreset] = useState<Preset>("Custom");
     const [tempRange, setTempRange] = useState<DateRange>(value);
@@ -175,12 +189,7 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
 
     const formatDateLabel = (dateStr: string) => formatDateDisplay(dateStr);
 
-    const handlePresetClick = (preset: Preset) => {
-        setActivePreset(preset);
-        if (preset === "Custom") {
-            return;
-        }
-
+    const getPresetRange = (preset: Exclude<Preset, "Custom">): DateRange => {
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         let from = new Date(today);
@@ -209,7 +218,20 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                 break;
         }
 
-        const newRange = { from: formatDateToYYYYMMDD(from), to: formatDateToYYYYMMDD(to) };
+        return { from: formatDateToYYYYMMDD(from), to: formatDateToYYYYMMDD(to) };
+    };
+
+    // A preset that goes outside minDate/maxDate can't be picked
+    const isPresetDisabled = (preset: Preset) => preset !== "Custom" && !isRangeAllowed(getPresetRange(preset));
+
+    const handlePresetClick = (preset: Preset) => {
+        if (isPresetDisabled(preset)) return;
+        setActivePreset(preset);
+        if (preset === "Custom") {
+            return;
+        }
+
+        const newRange = getPresetRange(preset);
         setTempRange(newRange);
         onChange(newRange);
         setIsOpen(false);
@@ -260,25 +282,26 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                             dropdownPos.isUpwards ? "origin-bottom" : "origin-top",
                             active
                                 ? "opacity-100 scale-100 translate-y-0"
-                                : `opacity-0 scale-95 ${dropdownPos.isUpwards ? "-translate-y-1" : "translate-y-1"} pointer-events-none`
+                                : `opacity-0 scale-95 ${dropdownPos.isUpwards ? "translate-y-1" : "-translate-y-1"} pointer-events-none`
                         )}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="w-full md:w-[155px] border-b md:border-b-0 md:border-r border-line bg-surface-subtle p-2 flex flex-col gap-1 shrink-0">
+                        <div className="w-full md:w-[155px] border-b md:border-b-0 md:border-r border-line bg-white flex flex-col shrink-0">
                             {presets.map((preset) => (
                                 <button
                                     key={preset}
                                     type="button"
+                                    disabled={isPresetDisabled(preset)}
                                     onClick={() => handlePresetClick(preset)}
                                     className={cn(
-                                        "flex items-center justify-between px-3 py-1.5 text-[length:var(--font-size-sm)] font-semibold rounded transition-all cursor-pointer",
+                                        "w-full flex items-center justify-between gap-2 p-2 text-left text-[length:var(--font-size-base)] font-medium transition-colors border-b border-line/70 last:border-b-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-ink",
                                         activePreset === preset
-                                            ? "bg-primary-soft text-primary border border-primary/20 shadow-sm"
-                                            : "text-ink-muted hover:bg-surface-skeleton border border-transparent"
+                                            ? "text-primary bg-primary-soft"
+                                            : "text-ink hover:bg-dropdown-hover hover:text-primary"
                                     )}
                                 >
-                                    {preset}
-                                    {activePreset === preset && <Check size={12} className="text-primary" />}
+                                    <span className="break-words leading-tight">{preset}</span>
+                                    {activePreset === preset && <Check size={14} className="text-primary shrink-0" />}
                                 </button>
                             ))}
                         </div>
@@ -288,28 +311,34 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ value, onChange, clas
                                 <Input
                                     label="From Date"
                                     type="date"
-                                    icon={Calendar}
+                                    openPickerOnClick={false}
+                                    min={minStr || undefined}
+                                    max={maxStr || undefined}
                                     value={tempRange.from}
                                     onChange={(e) => {
                                         setTempRange({ ...tempRange, from: e.target.value });
                                         setActivePreset("Custom");
                                     }}
+                                    onBlur={() => setTempRange((prev) => ({ ...prev, from: clampDate(prev.from) }))}
                                 />
                                 <Input
                                     label="To Date"
                                     type="date"
-                                    icon={Calendar}
+                                    openPickerOnClick={false}
+                                    min={minStr || undefined}
+                                    max={maxStr || undefined}
                                     value={tempRange.to}
                                     onChange={(e) => {
                                         setTempRange({ ...tempRange, to: e.target.value });
                                         setActivePreset("Custom");
                                     }}
+                                    onBlur={() => setTempRange((prev) => ({ ...prev, to: clampDate(prev.to) }))}
                                 />
                             </div>
                             <div className="pt-2">
                                 <Button
                                     onClick={() => {
-                                        onChange(tempRange);
+                                        onChange({ from: clampDate(tempRange.from), to: clampDate(tempRange.to) });
                                         setIsOpen(false);
                                     }}
                                     className="w-full"

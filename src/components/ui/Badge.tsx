@@ -38,7 +38,7 @@ export interface BadgeProps {
     getOptionDisabled?: (opt: any) => boolean;
     statusMap?: Record<string, BadgeVariant>;
     appearance?: "soft" | "solid" | "outline";
-    size?: "sm" | "md" | "lg";
+    size?: "md" | "lg";
     pill?: boolean;
     dot?: boolean; // Small color dot before the text
 }
@@ -68,8 +68,7 @@ const dotColors: Record<BadgeVariant, string> = {
 };
 
 const badgeSizes = {
-    sm: "px-1.5 text-[length:var(--font-size-2xs)] leading-[15px]",
-    md: "px-2 text-[length:var(--font-size-xs)] leading-[18px]",
+    md: "px-2 text-[length:var(--font-size-2xs)] leading-[17px]",
     lg: "px-2.5 text-[length:var(--font-size-base)] leading-[22px]",
 };
 
@@ -147,7 +146,8 @@ const Badge: React.FC<BadgeProps> = ({
 
         if (!isOpen && badgeRef.current) {
             const rect = badgeRef.current.getBoundingClientRect();
-            const estHeight = (resolvedOptions?.length || 4) * 36 + 10;
+            const itemHeight = 32;
+            const estHeight = (resolvedOptions?.length || 4) * itemHeight + 2;
             const spaceBelow = window.innerHeight - rect.bottom;
             const showAbove = spaceBelow < estHeight && rect.top > estHeight;
 
@@ -239,7 +239,7 @@ const Badge: React.FC<BadgeProps> = ({
             {mounted && dropdownPos && createPortal(
                 <div
                     ref={dropdownRef}
-                    className={`fixed z-[9999] bg-white border border-line rounded-dropdown shadow-sm py-1 ${dropdownWidth} flex flex-col overflow-hidden divide-y divide-line-subtle normal-case transition-all duration-150 ease-out transform ${
+                    className={`fixed z-[9999] bg-white border border-line rounded-dropdown shadow-sm ${dropdownWidth} flex flex-col overflow-hidden normal-case transition-all duration-150 ease-out transform ${
                         dropdownPos.showAbove ? "origin-bottom" : "origin-top"
                     } ${
                         active
@@ -294,15 +294,15 @@ const Badge: React.FC<BadgeProps> = ({
                                         onSelect(optVal, rawOpt);
                                     }
                                 }}
-                                className={`w-full text-left p-2.5 text-[length:var(--font-size-base)] flex items-center justify-between gap-3 font-medium whitespace-nowrap transition-colors hover:bg-surface-subtle disabled:opacity-40 disabled:hover:bg-transparent ${
-                                    isSelected ? "text-primary bg-primary-soft" : "text-ink"
+                                className={`w-full text-left p-2 text-[length:var(--font-size-sm)] flex items-center justify-between gap-2 whitespace-nowrap transition-colors border-b border-line/70 last:border-b-0 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer ${
+                                    isSelected ? "font-semibold text-primary bg-primary-soft" : "text-ink hover:bg-dropdown-hover hover:text-primary"
                                 }`}
                             >
-                                <span className="flex items-center gap-2 whitespace-nowrap">
+                                <span className="flex items-center gap-2 whitespace-nowrap leading-tight">
                                     <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColors[optVariant] || "bg-secondary"}`} />
                                     <span>{optLabel}</span>
                                 </span>
-                                {isSelected && <Check size={13} className="text-primary shrink-0 ml-1" />}
+                                {isSelected && <Check size={14} className="text-primary shrink-0 ml-1" />}
                             </button>
                         );
                     })}

@@ -23,7 +23,7 @@ import {
 import { BottomSheetDemo, ModalDemo, TooltipDemo } from "./demos/OverlayDemos";
 import { DetailModalDemo } from "./demos/DetailModalDemo";
 import { FileUploadDemo } from "./demos/FileUploadDemo";
-import { AccordionDemo, BreadcrumbsDemo, IconDemo, PaginationDemo, ProgressDemo, SpinnerDemo } from "./demos/MoreDemos";
+import { AccordionDemo, BreadcrumbsDemo, PaginationDemo, ProgressDemo, SpinnerDemo } from "./demos/MoreDemos";
 import { ToastDemo } from "./demos/ToastDemo";
 import { TypographyDemo } from "./demos/TypographyDemo";
 
@@ -48,7 +48,6 @@ const menu = [
     { title: "Breadcrumbs", Demo: BreadcrumbsDemo },
     { title: "Progress", Demo: ProgressDemo },
     { title: "Spinner", Demo: SpinnerDemo },
-    { title: "Icon", Demo: IconDemo },
     { title: "Tabs", Demo: TabsDemo },
     { title: "Tooltip", Demo: TooltipDemo },
     { title: "Toast", Demo: ToastDemo },
