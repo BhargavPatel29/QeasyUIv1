@@ -24,7 +24,7 @@ export default defineConfig({
             cssFileName: 'styles',
         },
         rolldownOptions: {
-            // Not bundled: installed automatically as dependencies (or peer React) of qeasy-ui
+            // Not bundled: installed automatically as dependencies (or peer React) of @qeasysoftwares/qeasy-ui
             external: [/^react($|\/)/, /^react-dom($|\/)/, 'lucide-react', 'react-hot-toast', 'clsx', 'tailwind-merge'],
         },
     },

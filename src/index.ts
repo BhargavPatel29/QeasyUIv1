@@ -1,5 +1,5 @@
-// qeasy-ui — library entry. Everything another project can import:
-//   import { DataTable, Alert, Button } from "qeasy-ui";
+// @qeasysoftwares/qeasy-ui — library entry. Everything another project can import:
+//   import { DataTable, Alert, Button } from "@qeasysoftwares/qeasy-ui";
 // The demo app (main.tsx, App.tsx, pages/) is not part of the library.
 
 // Components that have a named export (the default export, if any, is the same thing)
