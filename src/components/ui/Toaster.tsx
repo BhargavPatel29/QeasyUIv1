@@ -1,7 +1,7 @@
 import React from "react";
 import { Toaster as HotToaster, type Toast } from "react-hot-toast";
 import { AlertTriangle, CheckCircle2, Info, Loader2, XCircle, X, type LucideIcon } from "lucide-react";
-import { fillColors, softColors, solidColors, type ColorName } from "@/utils/colors";
+import { accentBorderColors, softColors, solidColors, type ColorName } from "@/utils/colors";
 
 export type ToastType = "default" | "success" | "error" | "warning" | "info" | "loading";
 export type ToastAppearance = "light" | "soft" | "solid" | "accent" | "dark" | "header";
@@ -17,6 +17,9 @@ export interface ToastCardProps {
     onClose?: () => void;
     time?: string; // e.g. "Just now", shown in the header
 }
+
+// Toast corners (--radius-toast-alert in index.css)
+const TOAST_RADIUS = "var(--radius-toast-alert)";
 
 const typeColors: Record<ToastType, ColorName> = {
     default: "secondary",
@@ -71,10 +74,11 @@ export const ToastCard: React.FC<ToastCardProps> = ({
         const showClose = closable && type !== "loading";
         return (
             <div
-                className={`w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded border border-line bg-white text-[length:var(--font-size-base)] shadow-sm ${animationClass}`}
+                className={`w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden border border-line bg-white text-[length:var(--font-size-base)] shadow-sm ${animationClass}`}
+                style={{ borderRadius: TOAST_RADIUS }}
                 role="status"
             >
-                <div className={`flex items-center gap-2 border-b px-3 py-2 ${solidColors[color]}`}>
+                <div className={`flex items-center gap-2 border-b px-3 py-1.5 ${solidColors[color]}`}>
                     {Icon && <Icon size={16} className={`shrink-0 ${type === "loading" ? "animate-spin" : ""}`} />}
                     <span className="min-w-0 flex-1 truncate font-semibold">{title}</span>
                     {time && <span className="shrink-0 text-[length:var(--font-size-xs)] opacity-85">{time}</span>}
@@ -111,16 +115,17 @@ export const ToastCard: React.FC<ToastCardProps> = ({
         light: "bg-white text-ink border-line",
         soft: softColors[color],
         solid: solidColors[color],
-        accent: "bg-white text-ink border-line pl-4",
+        // Color line = left border (4px line + px-3 padding keeps the text where it was)
+        accent: `bg-white text-ink border-line border-l-4 transition-colors ${accentBorderColors[color]}`,
         dark: "bg-surface-dark text-white border-surface-dark",
     }[appearance as Exclude<ToastAppearance, "header">];
 
     return (
         <div
-            className={`relative flex w-[340px] max-w-[calc(100vw-2rem)] items-start gap-2.5 overflow-hidden rounded border px-3 py-2.5 text-[length:var(--font-size-base)] shadow-sm ${animationClass} ${boxClass}`}
+            className={`relative flex w-[340px] max-w-[calc(100vw-2rem)] items-start gap-2.5 overflow-hidden border px-3 py-2.5 text-[length:var(--font-size-base)] shadow-sm ${animationClass} ${boxClass}`}
+            style={{ borderRadius: TOAST_RADIUS }}
             role="status"
         >
-            {appearance === "accent" && <span className={`absolute inset-y-0 left-0 w-1 ${fillColors[color]}`} />}
             {Icon && (
                 <Icon
                     size={18}

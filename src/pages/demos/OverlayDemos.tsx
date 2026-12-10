@@ -14,8 +14,6 @@ type ModalName =
     | "form"
     | "sm"
     | "md"
-    | "top"
-    | "bottom"
     | "noFooter"
     | "noPadding"
     | "long"
@@ -66,15 +64,6 @@ export function ModalDemo() {
                             <div className={rowClass}>
                                 {button("sm", "Small")}
                                 {button("md", "Medium")}
-                            </div>
-                        ),
-                    },
-                    {
-                        title: "Modal Position",
-                        content: (
-                            <div className={rowClass}>
-                                {button("top", "Top")}
-                                {button("bottom", "Bottom")}
                             </div>
                         ),
                     },
@@ -131,11 +120,6 @@ export function ModalDemo() {
                     Popup content
                 </Modal>
             ))}
-            {(["top", "bottom"] as const).map((position) => (
-                <Modal key={position} isOpen={open === position} onClose={close} title="Popup Position" position={position} footer={footer}>
-                    Popup content
-                </Modal>
-            ))}
             <Modal isOpen={open === "noFooter"} onClose={close} title="Without Footer">
                 Popup content
             </Modal>
@@ -173,7 +157,20 @@ export function ModalDemo() {
     );
 }
 
-type SheetName = "simple" | "footer" | "noTitle" | "short" | "full";
+type SheetName =
+    | "simple"
+    | "footer"
+    | "noTitle"
+    | "short"
+    | "full"
+    | "top"
+    | "topFull"
+    | "left"
+    | "right"
+    | "leftFull"
+    | "rightFull"
+    | "crossOnly"
+    | "fullWidth";
 
 export function BottomSheetDemo() {
     const [open, setOpen] = useState<SheetName | null>(null);
@@ -194,6 +191,28 @@ export function BottomSheetDemo() {
                     { title: "Without Title", content: button("noTitle", "Without Title") },
                     { title: "Fixed Height", content: button("short", "Short Sheet") },
                     { title: "Full Screen", content: button("full", "Full Screen") },
+                    { title: "Full Width", content: button("fullWidth", "Full Width") },
+                    { title: "Close Only With Cross", content: button("crossOnly", "Close Only With Cross") },
+                    {
+                        title: "From Top",
+                        content: (
+                            <div className="flex flex-wrap gap-2">
+                                {button("top", "Top")}
+                                {button("topFull", "Top Full Screen")}
+                            </div>
+                        ),
+                    },
+                    {
+                        title: "From Side",
+                        content: (
+                            <div className="flex flex-wrap gap-2">
+                                {button("left", "Left")}
+                                {button("right", "Right")}
+                                {button("leftFull", "Left Full Screen")}
+                                {button("rightFull", "Right Full Screen")}
+                            </div>
+                        ),
+                    },
                 ]}
             />
             <BottomSheet isOpen={open === "simple"} onClose={close} title="Bottom Sheet">
@@ -213,6 +232,30 @@ export function BottomSheetDemo() {
                 ))}
             </BottomSheet>
             <BottomSheet isOpen={open === "full"} onClose={close} title="Full Screen" fullScreen>
+                {content}
+            </BottomSheet>
+            <BottomSheet isOpen={open === "fullWidth"} onClose={close} title="Full Width" fullWidth footer={<Button onClick={close}>Save</Button>}>
+                {content}
+            </BottomSheet>
+            <BottomSheet isOpen={open === "crossOnly"} onClose={close} title="Close Only With Cross" closeOnBackdropClick={false}>
+                <p className="text-[length:var(--font-size-base)] text-ink">Clicking outside will not close this sheet. Use the cross icon.</p>
+            </BottomSheet>
+            <BottomSheet isOpen={open === "top"} onClose={close} title="From Top" placement="top">
+                {content}
+            </BottomSheet>
+            <BottomSheet isOpen={open === "topFull"} onClose={close} title="Top Full Screen" placement="top" fullScreen>
+                {content}
+            </BottomSheet>
+            <BottomSheet isOpen={open === "left"} onClose={close} title="From Left" placement="left" footer={<Button onClick={close}>Save</Button>}>
+                {content}
+            </BottomSheet>
+            <BottomSheet isOpen={open === "right"} onClose={close} title="From Right" placement="right" footer={<Button onClick={close}>Save</Button>}>
+                {content}
+            </BottomSheet>
+            <BottomSheet isOpen={open === "leftFull"} onClose={close} title="Left Full Screen" placement="left" fullScreen>
+                {content}
+            </BottomSheet>
+            <BottomSheet isOpen={open === "rightFull"} onClose={close} title="Right Full Screen" placement="right" fullScreen>
                 {content}
             </BottomSheet>
         </>

@@ -31,6 +31,18 @@ export const outlineColors: Record<ColorName, string> = {
     dark: "bg-white text-ink border-surface-dark",
 };
 
+// Accent (color line) boxes — Alert, Toast, StatCard: the line is the left border itself
+// (so it follows the round corners), and on hover the whole border takes the same color
+export const accentBorderColors: Record<ColorName, string> = {
+    primary: "border-l-primary hover:border-primary",
+    secondary: "border-l-secondary hover:border-secondary",
+    success: "border-l-success hover:border-success",
+    warning: "border-l-warning hover:border-warning",
+    danger: "border-l-danger hover:border-danger",
+    info: "border-l-info hover:border-info",
+    dark: "border-l-surface-dark hover:border-surface-dark",
+};
+
 // Background only (switch, dot, line)
 export const fillColors: Record<ColorName, string> = {
     primary: "bg-primary",

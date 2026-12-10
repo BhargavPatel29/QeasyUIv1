@@ -83,23 +83,22 @@ function ItemsTable({ items, columns = 1, appearance }: { items: DetailItem[]; c
                 <div
                     key={label}
                     className={cn(
-                        "flex min-w-0",
-                        appearance !== "plain" && "border-b border-line-subtle",
+                        "detail-section-row flex min-w-0",
+                        appearance !== "plain" && "border-b",
                         appearance === "striped" && "even:bg-surface-subtle",
-                        twoColumns && !fullWidth && "sm:odd:border-r sm:odd:border-r-line-subtle",
+                        twoColumns && !fullWidth && "sm:odd:border-r",
                         fullWidth && "sm:col-span-2"
                     )}
                 >
                     <dt
                         className={cn(
-                            "w-28 shrink-0 px-2.5 py-1.5 font-medium text-ink-muted sm:w-36",
-                            appearance === "bordered" && "border-r border-line-subtle bg-surface-subtle",
-                            twoColumns && "sm:w-28"
+                            "detail-section-label shrink-0 font-medium",
+                            appearance === "bordered" && "detail-section-label-bg border-r"
                         )}
                     >
                         {label}
                     </dt>
-                    <dd className="min-w-0 flex-1 px-2.5 py-1.5 break-words text-ink">{showValue(value)}</dd>
+                    <dd className="detail-section-value min-w-0 flex-1 break-words">{showValue(value)}</dd>
                 </div>
             ))}
         </dl>
@@ -185,10 +184,10 @@ export function DetailModal({
     const isPlain = appearance === "plain";
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth={maxWidth} footer={footer} position={position}>
-            <div className="flex flex-col gap-3.5 select-text">
+        <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth={maxWidth} footer={footer} position={position} className="detail-modal">
+            <div className="detail-sections flex flex-col select-text">
                 {isLoading ? (
-                    <section className="overflow-hidden rounded border border-line">
+                    <section className="detail-section-box overflow-hidden">
                         <LoadingRows />
                     </section>
                 ) : (
@@ -199,14 +198,14 @@ export function DetailModal({
                                 key={section.title ?? index}
                                 className={cn(
                                     "overflow-hidden",
-                                    !isPlain && "rounded border border-line shadow-xs"
+                                    !isPlain && "detail-section-box shadow-xs"
                                 )}
                             >
                                 {section.title && (
                                     <h3
                                         className={cn(
-                                            "flex items-center gap-2 px-2.5 py-1.5 font-semibold text-ink-heading",
-                                            isPlain ? "border-b border-line px-0" : "border-b border-line bg-surface-muted"
+                                            "detail-section-header flex items-center gap-2 font-semibold",
+                                            isPlain ? "border-b border-line px-0" : "border-b border-line"
                                         )}
                                     >
                                         {Icon && <Icon size={15} className="shrink-0 text-ink-muted" />}

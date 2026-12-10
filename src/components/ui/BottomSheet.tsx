@@ -12,7 +12,11 @@ interface BottomSheetProps {
     maxHeight?: string;
     closeOnBackdropClick?: boolean;
     fullScreen?: boolean;
+    placement?: SheetPlacement; // Side it opens from (default "bottom")
+    fullWidth?: boolean; // Top/bottom sheet takes the whole screen width (no 400px limit on desktop)
 }
+
+export type SheetPlacement = "bottom" | "top" | "left" | "right";
 
 let pushedHistoryCount = 0;
 let programmaticBackCount = 0;
@@ -103,6 +107,51 @@ const SHEET_PANEL_CLASSES: Record<OverlayPhase, string> = {
     closing: "transition-transform duration-150 ease-out motion-reduce:transition-none translate-y-full pointer-events-none",
 };
 
+// Same slide, from the other sides
+const SHEET_PANEL_CLASSES_BY_PLACEMENT: Record<SheetPlacement, Record<OverlayPhase, string>> = {
+    bottom: SHEET_PANEL_CLASSES,
+    top: {
+        from: "-translate-y-full",
+        open: "transition-transform duration-150 ease-out motion-reduce:transition-none translate-y-0",
+        closing: "transition-transform duration-150 ease-out motion-reduce:transition-none -translate-y-full pointer-events-none",
+    },
+    left: {
+        from: "-translate-x-full",
+        open: "transition-transform duration-150 ease-out motion-reduce:transition-none translate-x-0",
+        closing: "transition-transform duration-150 ease-out motion-reduce:transition-none -translate-x-full pointer-events-none",
+    },
+    right: {
+        from: "translate-x-full",
+        open: "transition-transform duration-150 ease-out motion-reduce:transition-none translate-x-0",
+        closing: "transition-transform duration-150 ease-out motion-reduce:transition-none translate-x-full pointer-events-none",
+    },
+};
+
+const SHEET_CONTAINER_CLASSES: Record<SheetPlacement, string> = {
+    bottom: "items-end justify-center",
+    top: "items-start justify-center",
+    left: "items-stretch justify-start",
+    right: "items-stretch justify-end",
+};
+
+// Same corners as Detail Modal (--radius-detail-modal in index.css). Side sheets keep straight corners.
+const SHEET_RADIUS = "var(--radius-detail-modal)";
+const TOP_CORNERS: React.CSSProperties = { borderTopLeftRadius: SHEET_RADIUS, borderTopRightRadius: SHEET_RADIUS };
+const BOTTOM_CORNERS: React.CSSProperties = { borderBottomLeftRadius: SHEET_RADIUS, borderBottomRightRadius: SHEET_RADIUS };
+const SHEET_CORNERS: Record<SheetPlacement, React.CSSProperties | undefined> = {
+    bottom: TOP_CORNERS,
+    top: BOTTOM_CORNERS,
+    left: undefined,
+    right: undefined,
+};
+
+const SHEET_BORDER_CLASSES: Record<SheetPlacement, string> = {
+    bottom: "border-t border-x border-line",
+    top: "border-b border-x border-line",
+    left: "border-r border-line",
+    right: "border-l border-line",
+};
+
 const BottomSheet: React.FC<BottomSheetProps> = ({
     isOpen,
     onClose,
@@ -112,6 +161,8 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
     maxHeight = "90vh",
     closeOnBackdropClick = true,
     fullScreen = false,
+    placement = "bottom",
+    fullWidth = false,
 }) => {
     const sheetIdRef = useRef<string>("");
     if (!sheetIdRef.current) {
@@ -168,12 +219,18 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
     if (!portalTarget) return null;
 
-    const heightStyle = fullScreen ? { height: "100%" } : { maxHeight };
-    const roundedClass = fullScreen ? "rounded-t-none" : "rounded-t";
-    const borderClass = fullScreen ? "border-x border-line" : "border-t border-x border-line";
+    const isSide = placement === "left" || placement === "right";
+    // Handle only when there is no title, so a titled sheet starts with the header like Detail Modal
+    const showHandle = placement === "bottom" && !fullScreen && title === undefined;
+    const roundHeaderTop = placement === "bottom" && !fullScreen && !fullWidth;
+
+    const heightStyle = isSide ? undefined : fullScreen ? { height: "100%" } : { maxHeight };
+    const cornerStyle = fullScreen || fullWidth ? undefined : SHEET_CORNERS[placement];
+    const borderClass = fullScreen ? (isSide ? "" : "border-x border-line") : SHEET_BORDER_CLASSES[placement];
+    const sizeClass = isSide ? (fullScreen ? "h-full w-full" : "h-full w-[85%] max-w-[360px]") : fullWidth ? "w-full" : "w-full md:max-w-[400px]";
 
     return createPortal(
-        <div className={`fixed inset-0 z-[3000] flex items-end justify-center overflow-hidden ${phase === "closing" ? "pointer-events-none" : "pointer-events-auto"}`}>
+        <div className={`fixed inset-0 z-[3000] flex ${SHEET_CONTAINER_CLASSES[placement]} overflow-hidden ${phase === "closing" ? "pointer-events-none" : "pointer-events-auto"}`}>
             {/* Backdrop */}
             <div
                 className={`absolute inset-0 bg-surface-dark/50 pointer-events-auto ${SHEET_BACKDROP_CLASSES[phase]}`}
@@ -184,11 +241,11 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
             <div
                 role="dialog"
                 aria-modal="true"
-                style={heightStyle}
-                className={`relative w-full md:max-w-[400px] bg-white ${roundedClass} ${borderClass} shadow-sm flex flex-col pointer-events-auto ${SHEET_PANEL_CLASSES[phase]}`}
+                style={{ ...heightStyle, ...cornerStyle }}
+                className={`relative ${sizeClass} bg-white ${borderClass} shadow-sm flex flex-col pointer-events-auto ${SHEET_PANEL_CLASSES_BY_PLACEMENT[placement][phase]}`}
             >
                 {/* Drag Handle */}
-                {!fullScreen && (
+                {showHandle && (
                     <div className="flex justify-center pt-3 pb-1 shrink-0">
                         <div className="w-10 h-1 rounded-full bg-line" />
                     </div>
@@ -196,11 +253,14 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
                 {/* Header */}
                 {title !== undefined && (
-                    <div className={`px-3 pb-1 border-b border-line flex items-center justify-between shrink-0 ${fullScreen ? "pt-3" : ""}`}>
-                        <h2 className="text-[length:var(--font-size-md)] font-semibold text-ink">{title}</h2>
+                    // Same header as Detail Modal (height from --detail-modal-header-height in index.css)
+                    <div className={`h-[var(--detail-modal-header-height)] pl-4 pr-2 border-b border-line flex items-center justify-between bg-surface-muted shrink-0`}
+                        style={roundHeaderTop ? TOP_CORNERS : undefined}
+                    >
+                        <h2 className="text-[length:var(--font-size-md)] font-semibold text-ink-heading">{title}</h2>
                         <button
                             onClick={handleClose}
-                            className="p-1.5 text-ink-muted hover:bg-surface-subtle rounded transition-colors cursor-pointer"
+                            className="p-1 text-ink-muted hover:bg-surface-tint hover:text-ink rounded cursor-pointer transition-colors"
                         >
                             <X size={18} />
                         </button>

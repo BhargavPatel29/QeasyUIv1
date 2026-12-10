@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useMountTransition } from "@/hooks/useMountTransition";
 import { createPortal } from "react-dom";
 import { ChevronDown, Check, Search, ChevronRight, X, type LucideIcon } from "lucide-react";
-import api from "@/service";
+import { api } from "@/utils/request";
 import { fmtDate8 } from "@/utils/dateUtils";
 
 interface SelectOption {
@@ -30,6 +30,8 @@ interface SelectProps {
     size?: "sm" | "md" | "lg";
     clearable?: boolean;
     minSearchLength?: number;
+    searchAfterChars?: number; // Async: full list shows on open, API search starts only after this many characters
+    loadMore?: boolean; // Async: shows only `limit` items, and "Search for more" text at the bottom when there are more
     limit?: number;
     asyncUrl?: string;
     valueKey?: string;
@@ -41,7 +43,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
     options, value, onChange, label, className = "", placeholder,
     searchable = true, isMulti = false, multiLine = false, icon: Icon,
     required, disabled = false, error, showOptionIcon = true,
-    size = "md", clearable = false, minSearchLength = 0, limit = 20,
+    size = "md", clearable = false, minSearchLength = 0, searchAfterChars = 0, loadMore = false, limit = 20,
     asyncUrl, valueKey, labelKey, descriptionKey
 }, ref) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -204,13 +206,20 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
     const [initialLabel, setInitialLabel] = useState<string>("");
     const [initialMultiLabels, setInitialMultiLabels] = useState<Record<string, string>>({});
 
+    // loadMore: are there more results than `limit`
+    const [hasNextPage, setHasNextPage] = useState(false);
+
+    // loadMore asks for 1 extra item: if it comes back there are more than `limit` results.
+    // Only `limit` items are shown; the extra one only decides if "Search for more" shows.
     const fetchAsyncOptions = async (query: string) => {
         if (!asyncUrl) return;
         try {
             const res = await api.get(asyncUrl, {
-                params: { search: query, limit }
+                params: { search: query, limit: loadMore ? limit + 1 : limit }
             });
-            setAsyncOptions(Array.isArray(res.data) ? res.data : []);
+            const received = Array.isArray(res.data) ? res.data : [];
+            setAsyncOptions(loadMore ? received.slice(0, limit) : received);
+            setHasNextPage(loadMore && received.length > limit);
         } catch (err) {
             console.error("Failed to fetch async options", err);
         }
@@ -284,27 +293,30 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
         }
     }, [value, asyncUrl, isMulti]);
 
+    // Below searchAfterChars the full list is kept (searched as "")
+    const asyncSearch = searchAfterChars > 0 && searchTerm.length < searchAfterChars ? "" : searchTerm;
+
     // Load options when opened or search term changes
     useEffect(() => {
         if (!isOpen || !asyncUrl) return;
 
-        if (minSearchLength > 0 && searchTerm.length < minSearchLength) {
+        if (minSearchLength > 0 && asyncSearch.length < minSearchLength) {
             setAsyncOptions([]);
             return;
         }
 
         // Fetch immediately when opened or search is cleared, debounce when typing
-        if (searchTerm === "") {
+        if (asyncSearch === "") {
             fetchAsyncOptions("");
             return;
         }
 
         const handler = setTimeout(() => {
-            fetchAsyncOptions(searchTerm);
+            fetchAsyncOptions(asyncSearch);
         }, 300);
 
         return () => clearTimeout(handler);
-    }, [isOpen, searchTerm, asyncUrl, minSearchLength]);
+    }, [isOpen, asyncSearch, asyncUrl, minSearchLength]);
 
     const activeOptions = asyncUrl ? asyncOptions : (options || []);
 
@@ -330,6 +342,11 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
             const newValues = currentValues.some(v => String(v) === String(optValue))
                 ? currentValues.filter(v => String(v) !== String(optValue))
                 : [...currentValues, optValue];
+            // Remember the picked item's name, so its chip keeps the name (not the id)
+            // after a new search replaces the list
+            if (option !== undefined) {
+                setInitialMultiLabels(prev => ({ ...prev, [String(optValue)]: getOptionLabel(option) }));
+            }
             onChange(newValues);
         } else {
             onChange(optValue, option);
@@ -619,10 +636,19 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(({
                                         </button>
                                     );
                                 })}
-                                {hasMoreOptions && (
-                                    <div className={`${size === "sm" ? "px-2 py-0.5 text-[length:var(--font-size-2xs)]" : "px-3 py-1 text-[length:var(--font-size-xs)]"} text-center text-ink-muted bg-surface-subtle border-t border-line font-medium sticky bottom-0`}>
-                                        Search for more options...
-                                    </div>
+                                {loadMore && asyncUrl ? (
+                                    // Text only (not clickable), shown only when there are more than `limit` results
+                                    hasNextPage && (
+                                        <div className={`${size === "sm" ? "px-2 py-0.5 text-[length:var(--font-size-2xs)]" : "px-3 py-1 text-[length:var(--font-size-xs)]"} text-center text-black bg-surface-subtle border-t border-line font-medium sticky bottom-0`}>
+                                            Search for more
+                                        </div>
+                                    )
+                                ) : (
+                                    hasMoreOptions && (
+                                        <div className={`${size === "sm" ? "px-2 py-0.5 text-[length:var(--font-size-2xs)]" : "px-3 py-1 text-[length:var(--font-size-xs)]"} text-center text-ink-muted bg-surface-subtle border-t border-line font-medium sticky bottom-0`}>
+                                            Search for more options...
+                                        </div>
+                                    )
                                 )}
                             </>
                         ) : (

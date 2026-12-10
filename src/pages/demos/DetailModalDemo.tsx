@@ -82,9 +82,7 @@ type DemoName =
     | "empty"
     | "loading"
     | "long"
-    | "sm"
-    | "top"
-    | "bottom";
+    | "sm";
 
 const demos: Record<DemoName, Omit<ComponentProps<typeof DetailModal>, "isOpen" | "onClose">> = {
     simple: { title: "Customer Details", sections: [{ items: customerItems }] },
@@ -113,8 +111,6 @@ const demos: Record<DemoName, Omit<ComponentProps<typeof DetailModal>, "isOpen" 
         sections: [customerSection, { title: "Address", icon: MapPin, items: [addressItem] }, orderList, billSection, remarksSection],
     },
     sm: { title: "Small", maxWidth: "max-w-sm", sections: [{ items: customerItems.slice(0, 3) }] },
-    top: { title: "Customer Details", position: "top", sections: [{ items: customerItems.slice(0, 4) }] },
-    bottom: { title: "Customer Details", position: "bottom", sections: [{ items: customerItems.slice(0, 4) }] },
 };
 
 export function DetailModalDemo() {
@@ -199,16 +195,6 @@ export function DetailModalDemo() {
                             <div className={rowClass}>
                                 {button("sm", "Small")}
                                 {button("simple", "Medium")}
-                            </div>
-                        ),
-                    },
-                    {
-                        title: "Position",
-                        content: (
-                            <div className={rowClass}>
-                                {button("top", "Top")}
-                                {button("simple", "Center")}
-                                {button("bottom", "Bottom")}
                             </div>
                         ),
                     },

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useMountTransition } from "@/hooks/useMountTransition";
 import { Check, ChevronDown, X, type LucideIcon, Plus } from "lucide-react";
-import api from "@/service";
+import { api } from "@/utils/request";
 
 interface MultiSelectOption {
     id: number | string;

@@ -1,16 +1,16 @@
-import React, { useState, useMemo, useRef, useEffect } from "react";
+import React, { useState, useMemo, useRef, useEffect, useLayoutEffect } from "react";
 import { useMountTransition } from "@/hooks/useMountTransition";
 import {
   Search,
   ChevronUp,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   MoreVertical,
   type LucideIcon,
 } from "lucide-react";
 import { Select } from "./Select";
 import { Input } from "./Input";
+import { Checkbox } from "./Checkbox";
+import { Pagination } from "./Pagination";
 import { cn } from "@/utils/cn";
 
 export interface Column<T> {
@@ -24,7 +24,21 @@ export interface Column<T> {
   sortable?: boolean;
   primary?: boolean;
   width?: string;
+  /** Column can't get narrower than this, e.g. "120px" */
+  minWidth?: string;
+  /** Column can't get wider than this, e.g. "250px" — longer text is cut with "..." (or wraps when `wrap` is on) */
+  maxWidth?: string;
+  /** Text alignment. Default: "center" for centered, "right" for numeric, otherwise "left" */
+  align?: "left" | "center" | "right";
   wrap?: boolean;
+  /** false = column is hidden (not rendered, not searched). Default: true */
+  visible?: boolean;
+  /** Keep this column fixed on the "left" or "right" side while the rest scroll sideways */
+  freeze?: "left" | "right";
+  /** Footer cell (shown when showFooter is on). A function gets all filtered rows, e.g. to calculate a total */
+  footer?: React.ReactNode | ((rows: T[]) => React.ReactNode);
+  /** Click on a cell of this column. Runs instead of onRowClick for this cell */
+  onClick?: (item: T) => void;
 }
 
 export interface RowAction<T> {
@@ -43,11 +57,15 @@ interface DataTableProps<T> {
   rowActions?: RowAction<T>[];
   onView?: (item: T) => void;
   onRowClick?: (item: T) => void;
+  /** Click on any data cell — gets the row and the column. onRowClick still runs after it */
+  onCellClick?: (item: T, column: Column<T>) => void;
   searchPlaceholder?: string;
   filterOptions?: string[];
   filterKey?: keyof T;
   onFilterChange?: (filter: string) => void;
   showFilter?: boolean;
+  /** Where the filter dropdown sits: next to search ("left") or in the right actions area ("right"). Default: "left" */
+  filterPosition?: "left" | "right";
   hideSearch?: boolean;
   hideActions?: boolean;
   rightActions?: React.ReactNode;
@@ -73,6 +91,14 @@ interface DataTableProps<T> {
   onPageChange?: (page: number) => void;
   onSortChange?: (sortKey: string | null, direction: "asc" | "desc") => void;
   onSearchChange?: (query: string) => void;
+  /** Show a footer strip at the bottom of the table (uses each column's `footer`). Default: false */
+  showFooter?: boolean;
+  /** Show a checkbox column for selecting rows. Default: false */
+  selectable?: boolean;
+  /** Selected row ids (optional — pass to control selection from the parent) */
+  selectedIds?: (string | number)[];
+  /** Called whenever the selection changes, with the selected ids and rows */
+  onSelectionChange?: (ids: (string | number)[], items: T[]) => void;
 }
 
 type SortConfig<T> = {
@@ -86,11 +112,13 @@ export function DataTable<T extends { id: string | number }>({
   rowActions,
   onView,
   onRowClick,
+  onCellClick,
   searchPlaceholder = "Search here...",
   filterOptions = ["All Items"],
   filterKey,
   onFilterChange,
   showFilter = false,
+  filterPosition = "left",
   hideSearch = false,
   hideActions = false,
   rightActions,
@@ -117,6 +145,10 @@ export function DataTable<T extends { id: string | number }>({
   onPageChange,
   onSortChange,
   onSearchChange,
+  showFooter = false,
+  selectable = false,
+  selectedIds: selectedIdsProp,
+  onSelectionChange,
 }: DataTableProps<T>) {
   const [selectedFilter, setSelectedFilter] = useState(filterOptions[0]);
   const [sortConfig, setSortConfig] = useState<SortConfig<T>>({
@@ -164,6 +196,85 @@ export function DataTable<T extends { id: string | number }>({
   const resolvedActions = rowActions || [];
   const hasActions = !hideActions && resolvedActions.length > 0;
 
+  // Only columns not marked visible: false are rendered and searched
+  const visibleColumns = useMemo(
+    () => columns.filter((col) => col.visible !== false),
+    [columns],
+  );
+
+  // Display order: left-frozen columns first, then normal, then right-frozen
+  const orderedColumns = useMemo(
+    () => [
+      ...visibleColumns.filter((col) => col.freeze === "left"),
+      ...visibleColumns.filter((col) => col.freeze !== "left" && col.freeze !== "right"),
+      ...visibleColumns.filter((col) => col.freeze === "right"),
+    ],
+    [visibleColumns],
+  );
+  const hasFrozen = orderedColumns.some((col) => col.freeze);
+  const lastLeftFrozenIdx = orderedColumns.map((col) => col.freeze).lastIndexOf("left");
+  const firstRightFrozenIdx = orderedColumns.findIndex((col) => col.freeze === "right");
+
+  // Measure header cell widths so frozen columns know how far from the edge to stick
+  const headerRowRef = useRef<HTMLTableRowElement>(null);
+  const [cellWidths, setCellWidths] = useState<number[]>([]);
+  useLayoutEffect(() => {
+    const row = headerRowRef.current;
+    if (!hasFrozen || !row) return;
+    const measure = () => {
+      const widths = Array.from(row.children).map((cell) => (cell as HTMLElement).offsetWidth);
+      setCellWidths((prev) =>
+        prev.length === widths.length && prev.every((w, i) => w === widths[i]) ? prev : widths,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    Array.from(row.children).forEach((cell) => observer.observe(cell));
+    return () => observer.disconnect();
+  }, [hasFrozen, orderedColumns, selectable, hasActions]);
+
+  // Sticky left/right offset for a frozen column (colIdx = position in orderedColumns)
+  const leadCellCount = (selectable ? 1 : 0) + (hasActions ? 1 : 0);
+  const getFreezeStyle = (col: Column<T>, colIdx: number): React.CSSProperties | undefined => {
+    if (!col.freeze) return undefined;
+    const cellIdx = leadCellCount + colIdx;
+    const sum = (list: number[]) => list.reduce((total, w) => total + w, 0);
+    return col.freeze === "left"
+      ? { left: sum(cellWidths.slice(0, cellIdx)) }
+      : { right: sum(cellWidths.slice(cellIdx + 1)) };
+  };
+
+  // Text alignment: `align` wins, otherwise centered → center, numeric → right, else left
+  // (centered before numeric keeps the old behaviour when a column has both)
+  const getAlign = (col: Column<T>) =>
+    col.align ?? (col.centered ? "center" : col.numeric ? "right" : "left");
+  const alignTextClass = { left: "", center: "text-center", right: "text-right" } as const;
+  const alignFlexClass = { left: "", center: "justify-center", right: "justify-end" } as const;
+
+  // width / minWidth / maxWidth and the freeze offset, shared by header, body and footer cells
+  const getCellStyle = (col: Column<T>, colIdx: number): React.CSSProperties | undefined => {
+    const style: React.CSSProperties = {
+      ...(col.width ? { width: col.width, minWidth: col.width } : {}),
+      ...(col.minWidth ? { minWidth: col.minWidth } : {}),
+      ...(col.maxWidth ? { maxWidth: col.maxWidth } : {}),
+      ...getFreezeStyle(col, colIdx),
+    };
+    return Object.keys(style).length ? style : undefined;
+  };
+
+  // Browsers ignore max-width on table cells, so the content itself is capped (minus the 10px + 10px cell padding)
+  const limitWidth = (col: Column<T>, content: React.ReactNode) =>
+    col.maxWidth ? (
+      <div
+        className={col.wrap ? "break-words" : "truncate"}
+        style={{ maxWidth: `calc(${col.maxWidth} - 20px)` }}
+      >
+        {content}
+      </div>
+    ) : (
+      content
+    );
+
   const handleSort = (column: Column<T>) => {
     if (column.sortable === false) return;
 
@@ -210,7 +321,7 @@ export function DataTable<T extends { id: string | number }>({
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase().trim();
       result = result.filter((item) => {
-        let match = columns.some((col) => {
+        return visibleColumns.some((col) => {
           let cellValue = "";
           if (col.searchKey) {
             cellValue = String(item[col.searchKey] ?? "");
@@ -229,15 +340,6 @@ export function DataTable<T extends { id: string | number }>({
 
           return cellValue.toLowerCase().includes(query);
         });
-
-        // If no match in columns, search all object keys for true global search
-        if (!match) {
-          match = Object.values(item as any).some((val) =>
-            String(val ?? "").toLowerCase().includes(query)
-          );
-        }
-
-        return match;
       });
     }
 
@@ -246,7 +348,7 @@ export function DataTable<T extends { id: string | number }>({
     data,
     searchQuery,
     selectedFilter,
-    columns,
+    visibleColumns,
     filterKey,
     showFilter,
     filterOptions,
@@ -288,31 +390,51 @@ export function DataTable<T extends { id: string | number }>({
     onPageChange?.(page);
   };
 
-  const getPageNumbers = () => {
-    const pages: (number | string)[] = [];
-    if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else {
-      if (currentPage <= 4) {
-        for (let i = 1; i <= 5; i++) pages.push(i);
-        pages.push("...");
-        pages.push(totalPages);
-      } else if (currentPage >= totalPages - 3) {
-        pages.push(1);
-        pages.push("...");
-        for (let i = totalPages - 4; i <= totalPages; i++) pages.push(i);
-      } else {
-        pages.push(1);
-        pages.push("...");
-        pages.push(currentPage - 1);
-        pages.push(currentPage);
-        pages.push(currentPage + 1);
-        pages.push("...");
-        pages.push(totalPages);
-      }
-    }
-    return pages;
+  // Row selection (controlled when selectedIds is passed, otherwise internal)
+  const [internalSelectedIds, setInternalSelectedIds] = useState<(string | number)[]>([]);
+  const selectedIds = selectedIdsProp ?? internalSelectedIds;
+  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+
+  const updateSelection = (ids: (string | number)[]) => {
+    if (selectedIdsProp === undefined) setInternalSelectedIds(ids);
+    const idSet = new Set(ids);
+    onSelectionChange?.(ids, (Array.isArray(data) ? data : []).filter((item) => idSet.has(item.id)));
   };
+
+  const toggleRow = (id: string | number) => {
+    updateSelection(
+      selectedSet.has(id) ? selectedIds.filter((x) => x !== id) : [...selectedIds, id],
+    );
+  };
+
+  // Header checkbox works on the rows shown on the current page
+  const pageIds = paginatedData.map((item) => item.id);
+  const selectedOnPage = pageIds.filter((id) => selectedSet.has(id)).length;
+  const allPageSelected = pageIds.length > 0 && selectedOnPage === pageIds.length;
+  const somePageSelected = selectedOnPage > 0 && !allPageSelected;
+
+  const toggleAllOnPage = () => {
+    if (allPageSelected) {
+      const pageSet = new Set(pageIds);
+      updateSelection(selectedIds.filter((id) => !pageSet.has(id)));
+    } else {
+      updateSelection([...selectedIds, ...pageIds.filter((id) => !selectedSet.has(id))]);
+    }
+  };
+
+  // Width of the sticky checkbox column, so the sticky actions column sits right after it
+  const selectColWidth = 34;
+  const actionsLeft = selectable ? selectColWidth : 0;
+
+  const filterSelect = (
+    <Select
+      options={filterOptions}
+      value={selectedFilter}
+      onChange={handleFilterChange}
+      className="min-w-[180px]"
+      icon={filterIcon}
+    />
+  );
 
   return (
     <div
@@ -332,6 +454,8 @@ export function DataTable<T extends { id: string | number }>({
               <Input
                 placeholder={searchPlaceholder}
                 icon={Search}
+                clearable
+                onClear={() => setSearchQuery("")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className={cn(
@@ -339,18 +463,11 @@ export function DataTable<T extends { id: string | number }>({
                 )}
               />
             </div>
-            {showFilter && (
-              <Select
-                options={filterOptions}
-                value={selectedFilter}
-                onChange={handleFilterChange}
-                className="min-w-[180px]"
-                icon={filterIcon}
-              />
-            )}
+            {showFilter && filterPosition === "left" && filterSelect}
           </div>
-          {rightActions && (
+          {(rightActions || (showFilter && filterPosition === "right")) && (
             <div className="flex items-center gap-3 lg:justify-end flex-wrap lg:flex-nowrap">
+              {showFilter && filterPosition === "right" && filterSelect}
               {rightActions}
             </div>
           )}
@@ -380,11 +497,28 @@ export function DataTable<T extends { id: string | number }>({
         <div ref={tableContainerRef} className="flex-1 overflow-auto min-h-0">
           <table className="w-full text-left border-separate border-spacing-0 table-auto min-w-full">
             <thead className="sticky top-0 z-20">
-              <tr>
-                {hasActions && (
-                  <th className="sticky left-0 z-30 bg-surface-muted px-[5px] py-[5px] text-[length:var(--font-size-base)] font-semibold text-ink-table w-px text-center border-b border-r border-line whitespace-nowrap"></th>
+              <tr ref={headerRowRef}>
+                {selectable && (
+                  <th
+                    className="sticky left-0 z-30 bg-surface-muted px-[8px] py-[5px] border-b border-r border-line"
+                    style={{ width: selectColWidth, minWidth: selectColWidth }}
+                  >
+                    <Checkbox
+                      checked={allPageSelected}
+                      indeterminate={somePageSelected}
+                      onChange={toggleAllOnPage}
+                      disabled={pageIds.length === 0}
+                      aria-label="Select all rows on this page"
+                    />
+                  </th>
                 )}
-                {columns.map((col, idx) => {
+                {hasActions && (
+                  <th
+                    className="sticky left-0 z-30 bg-surface-muted px-[5px] py-[5px] text-[length:var(--font-size-base)] font-semibold text-ink-table w-px text-center border-b border-r border-line whitespace-nowrap"
+                    style={selectable ? { left: actionsLeft } : undefined}
+                  ></th>
+                )}
+                {orderedColumns.map((col, idx) => {
                   const canSort =
                     col.sortable !== false &&
                     (typeof col.accessor !== "function" || !!col.sortKey);
@@ -406,25 +540,24 @@ export function DataTable<T extends { id: string | number }>({
                         canSort
                           ? "cursor-pointer hover:bg-surface-skeleton"
                           : "cursor-default",
-                        col.numeric && "text-right",
-                        col.centered && "text-center",
+                        alignTextClass[getAlign(col)],
                         col.primary ? "w-full" : !col.width && "w-px",
+                        bordered && "border-r last:border-r-0",
+                        col.freeze && "sticky z-30",
+                        idx === lastLeftFrozenIdx && "border-r",
+                        idx === firstRightFrozenIdx && "border-l",
                         col.className,
                       )}
-                      style={
-                        col.width
-                          ? { width: col.width, minWidth: col.width }
-                          : undefined
-                      }
+                      style={getCellStyle(col, idx)}
                     >
                       <div
                         className={cn(
                           "flex items-center gap-1.5",
-                          col.numeric && "justify-end",
-                          col.centered && "justify-center",
+                          alignFlexClass[getAlign(col)],
                         )}
+                        style={col.maxWidth ? { maxWidth: `calc(${col.maxWidth} - 20px)` } : undefined}
                       >
-                        {col.header}
+                        {col.maxWidth ? <span className="truncate">{col.header}</span> : col.header}
                         {canSort && (
                           <div
                             className={cn(
@@ -464,7 +597,7 @@ export function DataTable<T extends { id: string | number }>({
               {paginatedData.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={columns.length + (hasActions ? 1 : 0)}
+                    colSpan={visibleColumns.length + (hasActions ? 1 : 0) + (selectable ? 1 : 0)}
                     className="px-[10px] py-12 text-center text-ink-muted text-[length:var(--font-size-base)] border-b border-line"
                   >
                     No records found.
@@ -477,18 +610,39 @@ export function DataTable<T extends { id: string | number }>({
                     onClick={() => onRowClick?.(item)}
                     className={cn(
                       "hover:bg-surface-page transition-colors group",
+                      // Frozen cells inherit the row colour, so the row needs a solid background
+                      hasFrozen && "bg-white",
                       striped && index % 2 === 1 && "bg-surface-muted",
+                      selectable && selectedSet.has(item.id) && "bg-primary-soft",
                       onRowClick && "cursor-pointer",
                       getRowClassName?.(item)
                     )}
                   >
+                    {selectable && (
+                      <td
+                        onClick={(e) => e.stopPropagation()}
+                        className={cn(
+                          "sticky left-0 z-10 group-hover:bg-surface-page transition-colors px-[8px] py-[2px] border-b border-r border-line-subtle",
+                          selectedSet.has(item.id) ? "bg-primary-soft" : "bg-white",
+                        )}
+                        style={{ width: selectColWidth, minWidth: selectColWidth }}
+                      >
+                        <Checkbox
+                          checked={selectedSet.has(item.id)}
+                          onChange={() => toggleRow(item.id)}
+                          aria-label="Select row"
+                        />
+                      </td>
+                    )}
                     {hasActions && (
                       <td
                         className={cn(
                           "sticky left-0 bg-white group-hover:bg-surface-page transition-colors px-[4px] py-[2px] whitespace-nowrap border-b border-r border-line-subtle w-px",
+                          selectable && selectedSet.has(item.id) && "bg-primary-soft",
                           openDropdownId === item.id ? "z-30" : "z-10",
                           actionsClassName,
                         )}
+                        style={selectable ? { left: actionsLeft } : undefined}
                       >
                         <div
                           className={cn(
@@ -543,7 +697,7 @@ export function DataTable<T extends { id: string | number }>({
                             <>
                               <div
                                 className={cn(
-                                  "fixed inset-0 z-40 transition-opacity duration-150 ease-out",
+                                  "fixed inset-0 z-40 transition-opacity duration-100 ease-out",
                                   dropdownActive ? "opacity-100" : "opacity-0 pointer-events-none"
                                 )}
                                 onClick={(e) => {
@@ -553,7 +707,7 @@ export function DataTable<T extends { id: string | number }>({
                               />
                               <div
                                 className={cn(
-                                  "absolute left-0 top-full bg-white border border-line rounded-dropdown shadow-sm z-50 flex flex-col w-auto overflow-hidden divide-y divide-line-subtle origin-top transition-all duration-150 ease-out transform select-none",
+                                  "absolute left-0 top-full bg-white border border-line rounded-lg shadow-sm z-50 flex flex-col w-auto overflow-hidden divide-y divide-line-subtle origin-top transition-all duration-100 ease-out transform select-none",
                                   dropdownActive
                                     ? "opacity-100 scale-100 translate-y-0"
                                     : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
@@ -575,7 +729,7 @@ export function DataTable<T extends { id: string | number }>({
                                       }}
                                       disabled={isDisabled}
                                       className={cn(
-                                        "flex items-center gap-2 p-2.5 text-[length:var(--font-size-base)] w-full text-left font-medium transition-colors whitespace-nowrap disabled:opacity-30 disabled:hover:bg-transparent",
+                                        "flex items-center gap-2 px-3 py-1.5 text-[length:var(--font-size-base)] w-full text-left font-medium transition-colors whitespace-nowrap disabled:opacity-30 disabled:hover:bg-transparent",
                                         act.className || "text-ink-secondary hover:bg-surface-subtle"
                                       )}
                                     >
@@ -590,14 +744,23 @@ export function DataTable<T extends { id: string | number }>({
                         </div>
                       </td>
                     )}
-                    {columns.map((col, idx) => (
+                    {orderedColumns.map((col, idx) => (
                       <td
                         key={idx}
                         onClick={(e) => {
+                          // Column's own click wins, and the row click doesn't run
+                          if (col.onClick) {
+                            e.stopPropagation();
+                            col.onClick(item);
+                            return;
+                          }
                           if (col.primary && onView) {
                             e.stopPropagation();
                             onView(item);
+                            return;
                           }
+                          // General cell click; the row click still runs after it
+                          onCellClick?.(item, col);
                         }}
                         className={cn(
                           "px-[10px] text-[length:var(--font-size-base)] border-b border-line-subtle",
@@ -607,28 +770,70 @@ export function DataTable<T extends { id: string | number }>({
                           col.primary
                             ? "text-primary font-medium w-full hover:underline cursor-pointer"
                             : cn("text-ink", !col.width && "w-px"),
-                          col.numeric && "text-right font-numeric",
-                          col.centered && "text-center",
+                          alignTextClass[getAlign(col)],
+                          col.numeric && "font-numeric",
+                          (col.onClick || onCellClick) && "cursor-pointer",
+                          col.freeze && "sticky z-10 bg-inherit",
+                          idx === lastLeftFrozenIdx && "border-r",
+                          idx === firstRightFrozenIdx && "border-l",
                           col.className,
                         )}
-                        style={
-                          col.width
-                            ? { width: col.width, minWidth: col.width }
-                            : undefined
-                        }
+                        style={getCellStyle(col, idx)}
                       >
-                        {typeof col.accessor === "function"
-                          ? col.accessor(
-                              item,
-                              (currentPage - 1) * pageSize + index,
-                            )
-                          : (item[col.accessor] as React.ReactNode)}
+                        {limitWidth(
+                          col,
+                          typeof col.accessor === "function"
+                            ? col.accessor(
+                                item,
+                                (currentPage - 1) * pageSize + index,
+                              )
+                            : (item[col.accessor] as React.ReactNode),
+                        )}
                       </td>
                     ))}
                   </tr>
                 ))
               )}
             </tbody>
+            {showFooter && (
+              <tfoot className="sticky bottom-0 z-20">
+                <tr>
+                  {selectable && (
+                    <td
+                      className="sticky left-0 z-30 bg-surface-muted border-t border-r border-line"
+                      style={{ width: selectColWidth, minWidth: selectColWidth }}
+                    />
+                  )}
+                  {hasActions && (
+                    <td
+                      className="sticky left-0 z-30 bg-surface-muted border-t border-r border-line"
+                      style={selectable ? { left: actionsLeft } : undefined}
+                    />
+                  )}
+                  {orderedColumns.map((col, idx) => (
+                    <td
+                      key={idx}
+                      className={cn(
+                        "bg-surface-muted px-[10px] py-[5px] text-[length:var(--font-size-base)] font-semibold text-ink border-t border-line whitespace-nowrap",
+                        alignTextClass[getAlign(col)],
+                        col.numeric && "font-numeric",
+                        bordered && "border-r last:border-r-0",
+                        col.freeze && "sticky z-30",
+                        idx === lastLeftFrozenIdx && "border-r",
+                        idx === firstRightFrozenIdx && "border-l",
+                      )}
+                      style={getCellStyle(col, idx)}
+                    >
+                      {/* Totals use all filtered rows (every page), not just the current page */}
+                      {limitWidth(
+                        col,
+                        typeof col.footer === "function" ? col.footer(sortedData) : col.footer,
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              </tfoot>
+            )}
           </table>
         </div>
 
@@ -653,56 +858,15 @@ export function DataTable<T extends { id: string | number }>({
               </span>{" "}
               entries
             </span>
-            <div className="flex items-center -space-x-px">
-              <button
-                type="button"
-                onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
-                disabled={currentPage === 1 || isLoading}
-                className="px-2 h-6 text-[length:var(--font-size-xs)] font-medium text-ink-muted bg-white hover:bg-surface-subtle border border-line rounded-l disabled:opacity-30 disabled:hover:bg-transparent flex items-center gap-1 transition-colors"
-              >
-                <ChevronLeft size={12} /> Prev
-              </button>
-
-              <div className="flex">
-                {getPageNumbers().map((page, idx) =>
-                  page === "..." ? (
-                    <span
-                      key={idx}
-                      className="w-8 h-6 flex items-center justify-center text-[length:var(--font-size-xs)] text-ink-muted border border-line bg-white"
-                    >
-                      ...
-                    </span>
-                  ) : (
-                    <button
-                      type="button"
-                      key={idx}
-                      onClick={() => handlePageChange(Number(page))}
-                      className={cn(
-                        "w-8 h-6 flex items-center justify-center text-[length:var(--font-size-xs)] font-numeric border border-line transition-colors",
-                        currentPage === page
-                          ? "bg-primary text-white border-primary font-bold z-10"
-                          : "bg-white text-ink hover:bg-surface-subtle font-medium",
-                      )}
-                    >
-                      {page}
-                    </button>
-                  ),
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  handlePageChange(Math.min(totalPages, currentPage + 1))
-                }
-                disabled={
-                  currentPage === totalPages || totalPages === 0 || isLoading
-                }
-                className="px-2 h-6 text-[length:var(--font-size-xs)] font-medium text-ink-muted bg-white hover:bg-surface-subtle border border-line rounded-r disabled:opacity-30 disabled:hover:bg-transparent flex items-center gap-1 transition-colors"
-              >
-                Next <ChevronRight size={12} />
-              </button>
-            </div>
+            {/* Shared Pagination component; blocked while loading, like the old Prev/Next buttons */}
+            <Pagination
+              page={currentPage}
+              totalPages={Math.max(1, totalPages)}
+              onChange={handlePageChange}
+              size="sm"
+              showLabels
+              className={cn(isLoading && "pointer-events-none opacity-40")}
+            />
           </div>
         )}
       </div>

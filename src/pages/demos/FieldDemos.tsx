@@ -196,11 +196,25 @@ const iconOptions = [
     { label: "Office", value: "office", icon: MapPin, description: "Working hours only" },
 ];
 
+// Mock API from vite.config.ts (dev only). Full URL so it is not sent to VITE_API_URL.
+// For the real backend, change this to the backend path, e.g. "/select-options".
+const SELECT_OPTIONS_URL = `${window.location.origin}/mock-api/select-options`;
+const apiSelectKeys = { asyncUrl: SELECT_OPTIONS_URL, valueKey: "id", labelKey: "name", descriptionKey: "description" };
+// Big limit so the API sends every item: the whole list shows and no "Search for more options..." hint
+const ALL_ITEMS = 1000;
+
 export function SelectDemo() {
     const [city, setCity] = useState("");
     const [place, setPlace] = useState("home");
     const [many, setMany] = useState<string[]>(["Rajkot", "Surat"]);
     const [multi, setMulti] = useState<(number | string)[]>(["Rajkot"]);
+    const [apiValue, setApiValue] = useState<number | "">("");
+    const [apiData, setApiData] = useState<unknown>(null);
+    const [apiMany, setApiMany] = useState<number[]>([]);
+    const [moreValue, setMoreValue] = useState<number | "">("");
+    const [moreMany, setMoreMany] = useState<number[]>([]);
+    const [charsValue, setCharsValue] = useState<number | "">("");
+    const [charsMany, setCharsMany] = useState<number[]>([]);
     const common = { options: cities, value: city, onChange: setCity };
 
     return (
@@ -231,6 +245,95 @@ export function SelectDemo() {
                         <div className={gridClass}>
                             <Select label="One Line" isMulti options={cities} value={many} onChange={setMany} />
                             <Select label="Multi Line" isMulti multiLine options={cities} value={many} onChange={setMany} />
+                        </div>
+                    ),
+                },
+                {
+                    title: "Select From API",
+                    content: (
+                        <div className={`${gridClass} items-start`}>
+                            <div className="flex flex-col gap-2">
+                                <Select
+                                    label="Product"
+                                    placeholder="Select product"
+                                    clearable
+                                    {...apiSelectKeys}
+                                    limit={ALL_ITEMS}
+                                    value={apiValue}
+                                    onChange={(val, option) => {
+                                        setApiValue(val ?? "");
+                                        setApiData(option?.data ?? null);
+                                    }}
+                                />
+                                {apiData != null && (
+                                    <pre className="rounded border border-line bg-surface-subtle p-2 text-[length:var(--font-size-xs)] text-ink">
+                                        {JSON.stringify(apiData, null, 2)}
+                                    </pre>
+                                )}
+                            </div>
+                            <Select
+                                label="Products (Many)"
+                                placeholder="Select products"
+                                isMulti
+                                {...apiSelectKeys}
+                                limit={ALL_ITEMS}
+                                value={apiMany}
+                                onChange={setApiMany}
+                            />
+                        </div>
+                    ),
+                },
+                {
+                    // searchAfterChars: full list shows on open, search filter starts only after 3 characters
+                    title: "Select From API - Search After 3 Characters",
+                    content: (
+                        <div className={`${gridClass} items-start`}>
+                            <Select
+                                label="Product"
+                                placeholder="Select product"
+                                clearable
+                                searchAfterChars={3}
+                                {...apiSelectKeys}
+                                limit={ALL_ITEMS}
+                                value={charsValue}
+                                onChange={(val) => setCharsValue(val ?? "")}
+                            />
+                            <Select
+                                label="Products (Many)"
+                                placeholder="Select products"
+                                isMulti
+                                searchAfterChars={3}
+                                {...apiSelectKeys}
+                                limit={ALL_ITEMS}
+                                value={charsMany}
+                                onChange={setCharsMany}
+                            />
+                        </div>
+                    ),
+                },
+                {
+                    // loadMore: only 20 show, "Search for more" text at the bottom when there are more than 20 results
+                    title: "Select From API - Search For More",
+                    content: (
+                        <div className={`${gridClass} items-start`}>
+                            <Select
+                                label="Product"
+                                placeholder="Select product"
+                                clearable
+                                loadMore
+                                {...apiSelectKeys}
+                                value={moreValue}
+                                onChange={(val) => setMoreValue(val ?? "")}
+                            />
+                            <Select
+                                label="Products (Many)"
+                                placeholder="Select products"
+                                isMulti
+                                loadMore
+                                {...apiSelectKeys}
+                                value={moreMany}
+                                onChange={setMoreMany}
+                            />
                         </div>
                     ),
                 },

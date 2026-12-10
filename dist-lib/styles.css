@@ -1,0 +1,472 @@
+/* qeasy-ui theme — import after "tailwindcss" */
+
+/* ============================================================================
+   THEME CONFIG (Edit only here to change radius, fonts, sizes & colors app-wide)
+   ============================================================================ */
+@theme {
+    /* 1. Corner Radius (Khuna) */
+    --radius: 6px;
+    --radius-dropdown: calc(var(--radius) + 1px);
+    --radius-checkbox: min(var(--radius), 4px);
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-detail-modal: 12px; /* Detail Modal na khuna */
+    --radius-toast-alert: 10px; /* Toast ane Alert na khuna */
+    --detail-modal-header-height: 32px; /* Detail Modal uper ni patti ni height */
+    --detail-modal-footer-padding: 10px; /* Detail Modal footer (buttons) ni charey baju sarkhi space */
+
+    /* Detail Modal: Info Section (Customer, Bill Summary vagere box) */
+    --detail-section-gap: 14px; /* be section vachche ni space */
+    --detail-section-radius: 10px; /* section box na khuna */
+    --detail-section-border-color: var(--color-line); /* section box ni border */
+    --detail-section-header-bg: var(--color-surface-muted); /* section title patti no color */
+    --detail-section-header-color: var(--color-ink-heading); /* section title text color */
+    --detail-section-header-padding: 6px 10px; /* section title patti ni space */
+    --detail-section-row-border-color: var(--color-line-subtle); /* row vachche ni line */
+    --detail-section-label-bg: var(--color-surface-subtle); /* dabi baju label (Customer, Mobile...) no color */
+    --detail-section-label-color: var(--color-ink-muted); /* label text color */
+    --detail-section-label-width: 120px; /* label column ni width (badhi screen par ek j) */
+    --detail-section-cell-padding: 6px 10px; /* label ane value ni space */
+    --detail-section-value-color: var(--color-ink); /* jamni baju value text color */
+
+    /* 2. Font Family */
+    --font-sans:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Helvetica,
+        Arial,
+        sans-serif;
+    --font-numeric: "Roboto", sans-serif;
+    --font-google: "Google Sans", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    /* 3. Font Sizes */
+    --font-size-2xs: 10px;
+    --font-size-xs: 11px;
+    --font-size-tooltip: 11.5px;
+    --font-size-sm: 12px;
+    --font-size-base: 13px;
+    --font-size-md: 14px;
+    --font-size-lg: 15px;
+    --font-size-xl: 16px;
+    --font-size-h4: 18px;
+    --font-size-title: 20px;
+    --font-size-h3: 22px;
+    --font-size-h2: 26px;
+    --font-size-h1: 32px;
+    --font-size-display: 40px;
+
+    /* Standard Tailwind text-* aliases */
+    --text-xs: var(--font-size-xs);
+    --text-sm: var(--font-size-sm);
+    --text-base: var(--font-size-base);
+    --text-lg: var(--font-size-lg);
+    --text-xl: var(--font-size-xl);
+
+    /* 4. Font Colors (Text) */
+    --color-ink: #1f2d3d;
+    --color-ink-heading: #1f3a5c;
+    --color-ink-strong: #2b3d50;
+    --color-ink-table: #3d5369;
+    --color-ink-secondary: #516375;
+    --color-ink-muted: #5c6f82;
+    --color-ink-light: #8795a3;
+
+    /* 5. Brand & Surface Colors */
+    --color-primary: #155fb5;
+    --color-primary-hover: #104d94;
+    --color-primary-active: #0d3f7a;
+    --color-primary-soft: #e8f1fb;
+    --color-primary-soft-hover: #d6e6f8;
+    --color-dropdown-hover: color-mix(in srgb, var(--color-primary-soft) 65%, white);
+    --color-primary-border: #b9d3f0;
+    --color-primary-gradient-to: #3d8be0;
+
+    --color-secondary: #5c6f82;
+    --color-secondary-soft: #eef3f8;
+    --color-secondary-soft-hover: #dde6ee;
+    --color-secondary-border: #c3cfda;
+    --color-secondary-gradient-to: #8fa5ba;
+
+    --color-surface: #ffffff;
+    --color-surface-page: #f3f7fb;
+    --color-surface-subtle: #f6f9fb;
+    --color-surface-muted: #eef3f8;
+    --color-surface-hover: #e8eef4;
+    --color-surface-active: #e4ebf2;
+    --color-surface-skeleton: #e1e9f1;
+    --color-surface-tint: #dde6ee;
+    --color-surface-grad-light: #f1f5f9;
+    --color-surface-dark: #1f2d3d;
+    --color-surface-dark-hover: #131d28;
+    --color-surface-dark-soft: #e4e8ec;
+    --color-surface-dark-soft-hover: #d3d9df;
+    --color-surface-dark-gradient-to: #4a5b6c;
+
+    /* 6. Border, Divider & Scrollbar Colors */
+    --color-line: #c3cfda;
+    --color-line-subtle: #d8e1e9;
+    --color-line-input: #adbdcc;
+    --color-line-input-hover: #8fa5ba;
+    --color-line-focus: color-mix(in srgb, var(--color-primary) 85%, black);
+    --color-line-dark: #c3cbd3;
+    --color-switch-off: #a4b3c2;
+    --color-scrollbar-thumb: #e2e8f0;
+    --color-scrollbar-thumb-hover: #cbd5e1;
+    --color-scrollbar-ff: #e6ebf1;
+
+    /* 7. Status Colors (Success, Warning, Danger, Info) */
+    --color-success: #18803a;
+    --color-success-text: #17753a;
+    --color-success-soft: #e7f6ec;
+    --color-success-soft-hover: #d3eedc;
+    --color-success-border: #b9dfc5;
+    --color-success-gradient-to: #35b063;
+
+    --color-warning: #f5c518;
+    --color-warning-hover: #e3b40c;
+    --color-warning-border: #d9a906;
+    --color-warning-text: #8a5e00;
+    --color-warning-on-solid: #3d2f00;
+    --color-warning-soft: #fdf6e3;
+    --color-warning-soft-hover: #f9ebc3;
+    --color-warning-soft-border: #ecd9a8;
+    --color-warning-gradient-to: #f59e0b;
+
+    --color-danger: #c5202b;
+    --color-danger-hover: #a51a24;
+    --color-danger-text: #b51d27;
+    --color-danger-alt: #cf222e;
+    --color-danger-soft: #fdeeee;
+    --color-danger-soft-alt: #fff1f0;
+    --color-danger-soft-hover: #fadadc;
+    --color-danger-border: #f0c4c7;
+    --color-danger-gradient-to: #e8505b;
+
+    --color-info: #0e7490;
+    --color-info-hover: #0b5f76;
+    --color-info-soft: #e3f5f9;
+    --color-info-soft-hover: #cdecf3;
+    --color-info-border: #b5e0ea;
+    --color-info-gradient-to: #22a7c9;
+
+    /* 8. Shadows */
+    --shadow-2xs: 0 1px 1px rgba(31, 45, 61, 0.08);
+    --shadow-xs: 0 1px 2px rgba(31, 45, 61, 0.06);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 3px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+    /* 9. Transition Defaults */
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: var(--ease-out);
+}
+
+/* CSS Custom Properties for Theme Colors & Client Branding */
+:root {
+    --brand-primary: var(--color-primary);
+    --brand-secondary: var(--color-surface);
+
+    --bs-blue: #4b7bec;
+    --bs-indigo: #6610f2;
+    --bs-purple: #6f42c1;
+    --bs-pink: #e83e8c;
+    --bs-red: #e63946;
+    --bs-orange: #fd7e14;
+    --bs-yellow: #f59e0b;
+    --bs-green: #1a9956;
+    --bs-teal: #20c997;
+    --bs-cyan: #009eb3;
+    --bs-bhrgv: #654321;
+    --bs-primary: var(--color-primary);
+    --bs-secondary: #69809a;
+    --bs-success: #1a9956;
+    --bs-info: #4b7bec;
+    --bs-warning: #e68a00;
+    --bs-danger: #e63946;
+    --bs-light: #a3afbd;
+    --bs-dark: #394c62;
+    --bs-gray: rgba(38, 60, 85, 0.5);
+}
+
+/* Custom styles */
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-page);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.font-numeric {
+    font-family: var(--font-numeric);
+    font-variant-numeric: tabular-nums;
+}
+
+.font-google {
+    font-family: var(--font-google);
+}
+
+/* Detail Modal: rounded corners (change --radius-detail-modal in THEME CONFIG) */
+.detail-modal {
+    border-radius: var(--radius-detail-modal);
+}
+
+.detail-modal > :first-child {
+    border-top-left-radius: var(--radius-detail-modal);
+    border-top-right-radius: var(--radius-detail-modal);
+}
+
+.detail-modal > :last-child {
+    border-bottom-left-radius: var(--radius-detail-modal);
+    border-bottom-right-radius: var(--radius-detail-modal);
+}
+
+/* Detail Modal: header (uper ni patti) height */
+.detail-modal > :first-child {
+    height: var(--detail-modal-header-height);
+}
+
+/* Detail Modal: footer buttons - same space on top, bottom, left & right */
+.detail-modal > :nth-child(3) {
+    padding: var(--detail-modal-footer-padding);
+}
+
+/* Detail Modal: Info Section classes (values come from THEME CONFIG above).
+   In @layer components so small Tailwind utilities (e.g. "plain" look px-0) still win. */
+@layer components {
+    .detail-sections {
+        gap: var(--detail-section-gap);
+    }
+
+    .detail-section-box {
+        border: 1px solid var(--detail-section-border-color);
+        border-radius: var(--detail-section-radius);
+    }
+
+    .detail-section-header {
+        padding: var(--detail-section-header-padding);
+        color: var(--detail-section-header-color);
+    }
+
+    .detail-section-box > .detail-section-header {
+        background-color: var(--detail-section-header-bg);
+    }
+
+    .detail-section-row {
+        border-color: var(--detail-section-row-border-color);
+    }
+
+    .detail-section-label {
+        width: var(--detail-section-label-width);
+        padding: var(--detail-section-cell-padding);
+        color: var(--detail-section-label-color);
+    }
+
+    .detail-section-label-bg {
+        background-color: var(--detail-section-label-bg);
+        border-color: var(--detail-section-row-border-color);
+    }
+
+    .detail-section-value {
+        padding: var(--detail-section-cell-padding);
+        color: var(--detail-section-value-color);
+    }
+}
+
+/* Global Consistent Scrollbar Styling */
+html ::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html ::-webkit-scrollbar-thumb {
+    background-color: var(--color-scrollbar-thumb) !important;
+    border-radius: 20px !important;
+    border: 3px solid var(--color-surface-page) !important;
+}
+
+html ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-scrollbar-thumb-hover) !important;
+}
+
+/* Hide scrollbar arrows (buttons) */
+::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* For Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-ff) transparent;
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
+
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-image: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 30px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-inner-spin-button,
+input[type="time"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-clear-button,
+input[type="time"]::-webkit-clear-button {
+    display: none !important;
+    -webkit-appearance: none !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    pointer-events: none !important;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none !important;
+}
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-float {
+    animation: float 20s infinite ease-in-out;
+}
+
+.animate-float-delayed {
+    animation: float 25s infinite ease-in-out reverse;
+    animation-delay: -5s;
+}
+
+/* Prevent auto-zoom on iOS/iPhone when focusing input/select/textarea elements */
+/* @media screen and (max-width: 768px) {
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+} */
+
+html, body {
+    touch-action: manipulation;
+    overscroll-behavior: none;
+}
+
+@keyframes app-slide-from-right {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes app-slide-from-left {
+    from { transform: translateX(-30%); }
+    to   { transform: translateX(0); }
+}
+
+.app-page-enter-forward {
+    animation: app-slide-from-right 150ms ease-out both;
+}
+
+.app-page-enter-back {
+    animation: app-slide-from-left 150ms ease-out both;
+}
+
+@keyframes app-slide-to-right {
+    from { transform: translateX(0); }
+    to   { transform: translateX(100%); }
+}
+
+.app-page-exit-back {
+    animation: app-slide-to-right 150ms ease-out forwards;
+    pointer-events: none;
+}
+
+/* Progress and Spinner moving parts */
+@keyframes progress-stripes {
+    from { background-position: 16px 0; }
+    to { background-position: 0 0; }
+}
+
+@keyframes progress-slide {
+    from { left: -40%; }
+    to { left: 100%; }
+}
+
+@keyframes spinner-bar {
+    0%, 100% { transform: scaleY(0.4); }
+    50% { transform: scaleY(1); }
+}
+
+/* Small items that appear (chips, field messages): same 150ms ease-out as popups */
+@keyframes chip-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes message-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-chip-in {
+    animation: chip-in 150ms ease-out both;
+}
+
+.animate-message-in {
+    animation: message-in 150ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-chip-in,
+    .animate-message-in {
+        animation: none;
+    }
+}

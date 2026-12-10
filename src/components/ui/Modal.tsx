@@ -14,6 +14,8 @@ interface ModalProps {
     allowOverflow?: boolean;
     closeOnBackdropClick?: boolean;
     position?: "center" | "top" | "bottom";
+    compact?: boolean;
+    className?: string;
 }
 
 let pushedHistoryCount = 0;
@@ -107,6 +109,11 @@ const PANEL_CLASSES: Record<OverlayPhase, string> = {
     closing: "transition-[opacity,scale,translate] duration-150 ease-out motion-reduce:transition-none opacity-0 scale-95 translate-y-1 pointer-events-none",
 };
 
+// Same corners as Detail Modal (--radius-detail-modal in index.css)
+const POPUP_RADIUS = "var(--radius-detail-modal)";
+const POPUP_TOP_CORNERS: React.CSSProperties = { borderTopLeftRadius: POPUP_RADIUS, borderTopRightRadius: POPUP_RADIUS };
+const POPUP_BOTTOM_CORNERS: React.CSSProperties = { borderBottomLeftRadius: POPUP_RADIUS, borderBottomRightRadius: POPUP_RADIUS };
+
 const Modal: React.FC<ModalProps> = ({
     isOpen, 
     onClose, 
@@ -117,7 +124,9 @@ const Modal: React.FC<ModalProps> = ({
     noPadding = false,
     allowOverflow = false,
     closeOnBackdropClick = true,
-    position = "center"
+    position = "center",
+    compact = false,
+    className = ""
 }) => {
     const modalRef = useRef<HTMLDivElement>(null);
     const modalIdRef = useRef<string>("");
@@ -185,18 +194,35 @@ const Modal: React.FC<ModalProps> = ({
             <div className={`fixed inset-0 bg-surface-dark/40 ${BACKDROP_CLASSES[phase]}`} onClick={handleBackdropClick} />
             <div
                 ref={modalRef}
-                className={`relative w-full ${maxWidth} bg-white rounded shadow-sm border border-line-input flex flex-col max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-4rem)] ${PANEL_CLASSES[phase]}`}
+                className={`relative w-full ${maxWidth} bg-white shadow-sm border border-line-input flex flex-col max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-4rem)] ${PANEL_CLASSES[phase]} ${className}`}
+                style={{ borderRadius: POPUP_RADIUS }}
                 role="dialog"
                 aria-modal="true"
             >
-                <div className="h-10 pl-4 pr-2 border-b border-line flex items-center justify-between bg-surface-muted rounded-t shrink-0">
+                {/* Same header height as Detail Modal & Bottom Sheet (--detail-modal-header-height in index.css) */}
+                <div
+                    className={`${compact ? "pl-3 pr-2" : "pl-4 pr-2"} border-b border-line flex items-center justify-between bg-surface-muted shrink-0`}
+                    style={{ height: "var(--detail-modal-header-height)", ...POPUP_TOP_CORNERS }}
+                >
                     <h2 className="text-[length:var(--font-size-md)] font-semibold text-ink-heading">{title}</h2>
                     <button onClick={handleClose} className="p-1 text-ink-muted hover:bg-surface-tint hover:text-ink rounded cursor-pointer transition-colors">
                         <X size={18} />
                     </button>
                 </div>
-                <div className={`${noPadding ? "p-0" : "p-4"} text-[length:var(--font-size-base)] text-ink flex-1 relative ${allowOverflow ? "overflow-visible z-10" : "overflow-y-auto z-0"}`}>{children}</div>
-                {footer && <div className="px-4 py-2.5 border-t border-line bg-surface-subtle flex items-center justify-end gap-2 rounded-b shrink-0">{footer}</div>}
+                <div className={`${noPadding ? "p-0" : compact ? "px-3 py-2.5" : "p-4"} text-[length:var(--font-size-base)] text-ink flex-1 relative ${allowOverflow ? "overflow-visible z-10" : "overflow-y-auto z-0"}`}
+                    style={footer ? undefined : POPUP_BOTTOM_CORNERS}
+                >
+                    {children}
+                </div>
+                {/* Footer: same space on all sides as Detail Modal (--detail-modal-footer-padding in index.css) */}
+                {footer && (
+                    <div
+                        className="border-t border-line bg-surface-subtle flex items-center justify-end gap-2 shrink-0"
+                        style={{ padding: "var(--detail-modal-footer-padding)", ...POPUP_BOTTOM_CORNERS }}
+                    >
+                        {footer}
+                    </div>
+                )}
             </div>
         </div>,
         document.body,

@@ -149,7 +149,7 @@ export function CustomerTable() {
     const [deleting, setDeleting] = useState<Customer | null>(null);
 
     const rowActions: RowAction<Customer>[] = [
-        { label: "Edit", icon: Pencil, onClick: setEditing },
+        { label: "Edit", icon: Pencil, onClick: setEditing, className: "text-primary hover:bg-surface-muted" },
         { label: "Delete", icon: Trash2, onClick: setDeleting, className: "text-danger-alt hover:bg-danger-soft-alt" },
     ];
 
@@ -176,6 +176,7 @@ export function CustomerTable() {
                 onView={handleView}
                 rowActions={rowActions}
                 showFilter
+                filterPosition="right"
                 filterKey="city"
                 filterOptions={cityFilters}
                 pageSize={20}

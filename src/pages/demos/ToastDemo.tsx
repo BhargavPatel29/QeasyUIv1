@@ -56,45 +56,12 @@ export function ToastDemo() {
     return (
         <DemoList
             items={[
-                { title: "Light", content: typeRow("light") },
                 { title: "Soft", content: typeRow("soft") },
                 { title: "Solid", content: typeRow("solid") },
                 { title: "Color Line", content: typeRow("accent") },
-                { title: "Dark", content: typeRow("dark") },
                 { title: "Header", content: typeRow("header", true, "Just now") },
                 { title: "Header Without Message", content: typeRow("header", false, "11 mins ago") },
                 { title: "With Description", content: typeRow("light", true) },
-                {
-                    title: "With Button",
-                    content: (
-                        <div className={rowClass}>
-                            <Button
-                                variant="secondary"
-                                onClick={() =>
-                                    showToast("Record deleted", {
-                                        type: "success",
-                                        action: { label: "Undo", onClick: () => showToast("Record restored", { type: "info" }) },
-                                        duration: 6000,
-                                    })
-                                }
-                            >
-                                Undo Button
-                            </Button>
-                            <Button
-                                variant="secondary"
-                                onClick={() =>
-                                    showToast("Could not save", {
-                                        type: "error",
-                                        description: "Check the internet connection.",
-                                        action: { label: "Try Again", onClick: () => showToast("Saved successfully", { type: "success" }) },
-                                    })
-                                }
-                            >
-                                Try Again Button
-                            </Button>
-                        </div>
-                    ),
-                },
                 {
                     title: "Loading Then Result",
                     content: (

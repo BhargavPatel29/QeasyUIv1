@@ -1,0 +1,34 @@
+import React from "react";
+export type FileUploadVariant = "dropzone" | "compact" | "input" | "button" | "avatar" | "card";
+export type FileUploadAppearance = "dashed" | "solid" | "soft";
+export type FileUploadSize = "sm" | "md" | "lg";
+export interface FileUploadProps {
+    label?: string;
+    required?: boolean;
+    value?: File[];
+    onChange?: (files: File[]) => void;
+    variant?: FileUploadVariant;
+    appearance?: FileUploadAppearance;
+    size?: FileUploadSize;
+    accept?: string;
+    multiple?: boolean;
+    maxFiles?: number;
+    maxSizeMB?: number;
+    title?: string;
+    subtitle?: string;
+    buttonText?: string;
+    placeholder?: string;
+    hint?: string;
+    error?: string;
+    success?: string;
+    disabled?: boolean;
+    loading?: boolean;
+    progress?: number;
+    pill?: boolean;
+    showPreview?: boolean;
+    allowCamera?: boolean;
+    cameraTitle?: string;
+    className?: string;
+}
+export declare const FileUpload: React.FC<FileUploadProps>;
+export default FileUpload;

@@ -1,6 +1,6 @@
 import React from "react";
 import { type LucideIcon } from "lucide-react";
-import { type ColorName, fillColors, softColors, solidColors } from "@/utils/colors";
+import { type ColorName, accentBorderColors, softColors, solidColors } from "@/utils/colors";
 
 interface StatCardProps {
     label: string;
@@ -21,7 +21,7 @@ interface StatCardProps {
 const sizeConfigs = {
     sm: {
         card: "p-1.5 gap-1.5",
-        accentPad: "pl-2.5",
+        accentPad: "pl-1.5", // + 4px color line = 10px, same as before
         label: "text-[length:var(--font-size-xs)] leading-4",
         value: "text-[length:var(--font-size-lg)] leading-5",
         skeleton: "h-[18px] mt-0.5",
@@ -33,7 +33,7 @@ const sizeConfigs = {
     },
     md: {
         card: "p-2 gap-2",
-        accentPad: "pl-3",
+        accentPad: "pl-2", // + 4px color line = 12px, same as before
         label: "text-[length:var(--font-size-sm)] leading-[18px]",
         value: "text-[length:var(--font-size-h4)] leading-6",
         skeleton: "h-[22px] mt-0.5",
@@ -45,7 +45,7 @@ const sizeConfigs = {
     },
     lg: {
         card: "p-3 gap-3",
-        accentPad: "pl-4",
+        accentPad: "pl-3", // + 4px color line = 16px, same as before
         label: "text-[length:var(--font-size-base)] leading-5",
         value: "text-[length:var(--font-size-h3)] leading-7",
         skeleton: "h-[26px] mt-0.5",
@@ -74,7 +74,9 @@ const StatCard: React.FC<StatCardProps> = ({
 }) => {
     const isColored = appearance === "soft" || appearance === "solid";
     const plainClass = "bg-white border-line hover:border-line-input-hover";
-    const boxClass = { default: plainClass, accent: plainClass, soft: softColors[variant], solid: solidColors[variant] }[appearance];
+    // Accent: color line = left border, and on hover the whole border takes that color
+    const accentClass = `bg-white border-line border-l-4 ${accentBorderColors[variant]}`;
+    const boxClass = { default: plainClass, accent: accentClass, soft: softColors[variant], solid: solidColors[variant] }[appearance];
 
     const s = sizeConfigs[size];
     const hasTrend = Boolean(trend);
@@ -83,7 +85,6 @@ const StatCard: React.FC<StatCardProps> = ({
 
     return (
         <div className={`relative overflow-hidden ${s.card} ${appearance === "accent" ? s.accentPad : ""} ${pill ? "rounded-full" : "rounded"} border ${boxClass} shadow-xs flex items-center transition-colors cursor-default group ${className}`}>
-            {appearance === "accent" && <span className={`absolute inset-y-0 left-0 w-1 ${fillColors[variant]}`} />}
             {Icon && (
                 <div className={`${iconBoxSize} ${roundIcon || pill ? "rounded-full" : "rounded"} ${isColored ? "bg-white/25" : `${bg} ${color}`} flex items-center justify-center shrink-0`}>
                     <Icon size={iconSize} />

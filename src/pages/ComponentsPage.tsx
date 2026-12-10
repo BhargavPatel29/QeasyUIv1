@@ -25,6 +25,7 @@ import { DetailModalDemo } from "./demos/DetailModalDemo";
 import { FileUploadDemo } from "./demos/FileUploadDemo";
 import { AccordionDemo, BreadcrumbsDemo, PaginationDemo, ProgressDemo, SpinnerDemo } from "./demos/MoreDemos";
 import { ToastDemo } from "./demos/ToastDemo";
+import { AlertDemo } from "./demos/AlertDemo";
 import { TypographyDemo } from "./demos/TypographyDemo";
 
 const menu = [
@@ -42,7 +43,7 @@ const menu = [
     { title: "Menu", Demo: MenuDemo },
     { title: "Modal", Demo: ModalDemo },
     { title: "Detail Modal", Demo: DetailModalDemo },
-    { title: "Bottom Sheet", Demo: BottomSheetDemo },
+    { title: "Offcanvas", Demo: BottomSheetDemo },
     { title: "Accordion", Demo: AccordionDemo },
     { title: "Pagination", Demo: PaginationDemo },
     { title: "Breadcrumbs", Demo: BreadcrumbsDemo },
@@ -51,6 +52,7 @@ const menu = [
     { title: "Tabs", Demo: TabsDemo },
     { title: "Tooltip", Demo: TooltipDemo },
     { title: "Toast", Demo: ToastDemo },
+    { title: "Alert", Demo: AlertDemo },
     { title: "Typography", Demo: TypographyDemo },
     { title: "Badge", Demo: BadgeDemo },
     { title: "Stat Card", Demo: StatCardDemo },
