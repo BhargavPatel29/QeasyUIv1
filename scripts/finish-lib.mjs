@@ -1,6 +1,6 @@
 // Last step of `npm run build:lib` (runs after vite + tsc):
-// 1. dist-lib/styles.css  = src/index.css without its first two lines
-//    (`@import "tailwindcss"` and `@config`) — the project using the library supplies Tailwind itself.
+// 1. dist-lib/index.js: prepend `import "./styles.css"` so the CSS compiled by
+//    Vite + Tailwind loads automatically — projects using the library need no Tailwind setup.
 // 2. dist-lib/types/**/*.d.ts: turn "@/..." imports into relative paths,
 //    because other projects don't know the "@" alias.
 import fs from "node:fs";
@@ -10,13 +10,11 @@ const root = path.resolve(import.meta.dirname, "..");
 const outDir = path.join(root, "dist-lib");
 const typesDir = path.join(outDir, "types");
 
-// 1. Theme CSS
-const css = fs.readFileSync(path.join(root, "src", "index.css"), "utf8");
-const libCss = css
-    .split(/\r?\n/)
-    .filter((line) => !/^@import\s+["']tailwindcss["'];?\s*$/.test(line.trim()) && !/^@config\s/.test(line.trim()))
-    .join("\n");
-fs.writeFileSync(path.join(outDir, "styles.css"), `/* qeasy-ui theme — import after "tailwindcss" */\n${libCss}`);
+// 1. Make dist-lib/index.js load the Tailwind-compiled styles.css on import
+const jsFile = path.join(outDir, "index.js");
+const js = fs.readFileSync(jsFile, "utf8");
+if (!fs.existsSync(path.join(outDir, "styles.css"))) throw new Error("qeasy-ui: dist-lib/styles.css missing — Vite did not emit CSS");
+if (!js.startsWith('import "./styles.css";')) fs.writeFileSync(jsFile, `import "./styles.css";\n${js}`);
 
 // 2. "@/x" → relative path in .d.ts files
 const walk = (dir) =>
@@ -39,4 +37,4 @@ for (const file of walk(typesDir)) {
     }
 }
 
-console.log(`qeasy-ui: styles.css written, "@/" paths fixed in ${fixed} type files`);
+console.log(`qeasy-ui: styles.css import added, "@/" paths fixed in ${fixed} type files`);

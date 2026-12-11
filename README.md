@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# @qeasysoftwares/qeasy-ui
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React UI components with the Qeasy theme. Styles and fonts (Inter, Roboto) are included, so you don't need Tailwind, any CSS import, or font links.
 
-Currently, two official plugins are available:
+## Install
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm i @qeasysoftwares/qeasy-ui
+```
 
-## React Compiler
+Requires `react`, `react-dom` (19+) and `lucide-react` in your project.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Usage
 
-## Expanding the Oxlint configuration
+```tsx
+import { Button, Toaster } from '@qeasysoftwares/qeasy-ui'
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+export default function App() {
+    return (
+        <>
+            <Toaster /> {/* place once, at the root of your app */}
+            <Button>Save</Button>
+        </>
+    )
 }
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Theme colors in your own code
+
+The theme's Tailwind classes (for example `bg-surface`) only work in your own markup if your project sets up Tailwind. Without Tailwind, use the CSS variables instead:
+
+```tsx
+<div style={{ background: 'var(--color-surface)' }} />
+```
