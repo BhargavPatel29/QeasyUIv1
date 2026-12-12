@@ -1609,7 +1609,7 @@ function Ot({ data: e, columns: t, rowActions: n, onView: r, onRowClick: i, onCe
 			}),
 			S,
 			/* @__PURE__ */ G("div", {
-				className: Y("bg-white flex flex-col flex-1 relative min-h-0", !w && "border border-line rounded-[var(--radius-detail-modal)] overflow-hidden"),
+				className: Y("bg-white flex flex-col flex-1 relative min-h-0", !w && "border border-line rounded-lg overflow-hidden"),
 				children: [
 					T && /* @__PURE__ */ W("div", {
 						className: "absolute inset-0 z-50 bg-white/60 backdrop-blur-[1px] flex items-center justify-center",
