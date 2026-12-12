@@ -1609,7 +1609,7 @@ function Ot({ data: e, columns: t, rowActions: n, onView: r, onRowClick: i, onCe
 			}),
 			S,
 			/* @__PURE__ */ G("div", {
-				className: Y("bg-white flex flex-col flex-1 relative min-h-0", !w && "border border-line rounded overflow-hidden"),
+				className: Y("bg-white flex flex-col flex-1 relative min-h-0", !w && "border border-line rounded-[var(--radius-detail-modal)] overflow-hidden"),
 				children: [
 					T && /* @__PURE__ */ W("div", {
 						className: "absolute inset-0 z-50 bg-white/60 backdrop-blur-[1px] flex items-center justify-center",
@@ -4971,7 +4971,7 @@ var hr = {
 		solid: X[s]
 	}[c], h = hr[u], g = !!l, _ = g ? h.iconBoxTrend : h.iconBox, v = g ? h.iconSizeTrend : h.iconSize;
 	return /* @__PURE__ */ G("div", {
-		className: `relative overflow-hidden ${h.card} ${c === "accent" ? h.accentPad : ""} ${f ? "rounded-full" : "rounded"} border ${m} shadow-xs flex items-center transition-colors cursor-default group ${a}`,
+		className: `relative overflow-hidden ${h.card} ${c === "accent" ? h.accentPad : ""} ${f ? "rounded-full" : "rounded-[var(--radius-detail-modal)]"} border ${m} shadow-xs flex items-center transition-colors cursor-default group ${a}`,
 		children: [n && /* @__PURE__ */ W("div", {
 			className: `${_} ${d || f ? "rounded-full" : "rounded"} ${p ? "bg-white/25" : `${i} ${r}`} flex items-center justify-center shrink-0`,
 			children: /* @__PURE__ */ W(n, { size: v })
