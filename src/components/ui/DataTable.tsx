@@ -480,7 +480,7 @@ export function DataTable<T extends { id: string | number }>({
         className={cn(
           "bg-white flex flex-col flex-1 relative min-h-0",
           !noBorder &&
-            "border border-line rounded overflow-hidden",
+            "border border-line rounded-[var(--radius-detail-modal)] overflow-hidden",
         )}
       >
         {isLoading && (

@@ -84,7 +84,7 @@ const StatCard: React.FC<StatCardProps> = ({
     const iconSize = hasTrend ? s.iconSizeTrend : s.iconSize;
 
     return (
-        <div className={`relative overflow-hidden ${s.card} ${appearance === "accent" ? s.accentPad : ""} ${pill ? "rounded-full" : "rounded"} border ${boxClass} shadow-xs flex items-center transition-colors cursor-default group ${className}`}>
+        <div className={`relative overflow-hidden ${s.card} ${appearance === "accent" ? s.accentPad : ""} ${pill ? "rounded-full" : "rounded-[var(--radius-detail-modal)]"} border ${boxClass} shadow-xs flex items-center transition-colors cursor-default group ${className}`}>
             {Icon && (
                 <div className={`${iconBoxSize} ${roundIcon || pill ? "rounded-full" : "rounded"} ${isColored ? "bg-white/25" : `${bg} ${color}`} flex items-center justify-center shrink-0`}>
                     <Icon size={iconSize} />
