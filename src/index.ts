@@ -54,6 +54,8 @@ export * from "./components/ui/GridDecoration";
 export { default as GridDecoration } from "./components/ui/GridDecoration";
 export * from "./components/ui/IconButton";
 export { default as IconButton } from "./components/ui/IconButton";
+export * from "./components/ui/InfoSection";
+export { default as InfoSection } from "./components/ui/InfoSection";
 export * from "./components/ui/ListItem";
 export { default as ListItem } from "./components/ui/ListItem";
 export * from "./components/ui/Modal";

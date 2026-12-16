@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import Modal from "../components/ui/Modal";
+import { InfoSection, InfoSectionHeader } from "../components/ui/InfoSection";
 import { Skeleton } from "../components/ui/Skeleton";
 import { cn } from "../utils/cn";
 
@@ -57,53 +58,6 @@ export interface DetailModalProps {
 }
 
 const alignClass = (column: DetailColumn) => (column.align === "right" ? "text-right tabular-nums" : "text-left");
-
-const showValue = (value: ReactNode) => (value === null || value === undefined || value === "" ? "-" : value);
-
-function ItemsTable({ items, columns = 1, appearance }: { items: DetailItem[]; columns?: 1 | 2; appearance: DetailAppearance }) {
-    const twoColumns = columns === 2;
-
-    if (appearance === "stacked") {
-        return (
-            <dl className={cn("grid gap-x-4 gap-y-3 p-3", twoColumns && "sm:grid-cols-2")}>
-                {items.map(({ label, value, fullWidth }) => (
-                    <div key={label} className={cn("flex min-w-0 flex-col gap-0.5", fullWidth && "sm:col-span-2")}>
-                        <dt className="text-[length:var(--font-size-xs)] font-semibold tracking-wide text-ink-muted uppercase">{label}</dt>
-                        <dd className="break-words text-ink">{showValue(value)}</dd>
-                    </div>
-                ))}
-            </dl>
-        );
-    }
-
-    return (
-        // -mb-px hides the line under the last row inside the section border
-        <dl className={cn("-mb-px grid", twoColumns && "sm:grid-cols-2")}>
-            {items.map(({ label, value, fullWidth }) => (
-                <div
-                    key={label}
-                    className={cn(
-                        "detail-section-row flex min-w-0",
-                        appearance !== "plain" && "border-b",
-                        appearance === "striped" && "even:bg-surface-subtle",
-                        twoColumns && !fullWidth && "sm:odd:border-r",
-                        fullWidth && "sm:col-span-2"
-                    )}
-                >
-                    <dt
-                        className={cn(
-                            "detail-section-label shrink-0 font-medium",
-                            appearance === "bordered" && "detail-section-label-bg border-r"
-                        )}
-                    >
-                        {label}
-                    </dt>
-                    <dd className="detail-section-value min-w-0 flex-1 break-words">{showValue(value)}</dd>
-                </div>
-            ))}
-        </dl>
-    );
-}
 
 function ListTable({ columns, rows, total, appearance }: DetailListSection & { appearance: DetailAppearance }) {
     return (
@@ -192,7 +146,19 @@ export function DetailModal({
                     </section>
                 ) : (
                     sections.map((section, index) => {
-                        const Icon = section.icon;
+                        // Info section (label / value lines) is its own component
+                        if ("items" in section) {
+                            return (
+                                <InfoSection
+                                    key={section.title ?? index}
+                                    title={section.title}
+                                    icon={section.icon}
+                                    items={section.items}
+                                    columns={section.columns}
+                                    appearance={appearance}
+                                />
+                            );
+                        }
                         return (
                             <section
                                 key={section.title ?? index}
@@ -201,20 +167,8 @@ export function DetailModal({
                                     !isPlain && "detail-section-box shadow-xs"
                                 )}
                             >
-                                {section.title && (
-                                    <h3
-                                        className={cn(
-                                            "detail-section-header flex items-center gap-2 font-semibold",
-                                            isPlain ? "border-b border-line px-0" : "border-b border-line"
-                                        )}
-                                    >
-                                        {Icon && <Icon size={15} className="shrink-0 text-ink-muted" />}
-                                        {section.title}
-                                    </h3>
-                                )}
-                                {"items" in section ? (
-                                    <ItemsTable items={section.items} columns={section.columns} appearance={appearance} />
-                                ) : "rows" in section ? (
+                                {section.title && <InfoSectionHeader title={section.title} icon={section.icon} plain={isPlain} />}
+                                {"rows" in section ? (
                                     <ListTable {...section} appearance={appearance} />
                                 ) : (
                                     <p className={cn("px-2.5 py-2 whitespace-pre-line text-ink", isPlain && "px-0")}>{section.text}</p>
