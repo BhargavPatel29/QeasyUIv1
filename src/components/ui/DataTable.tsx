@@ -101,8 +101,10 @@ interface DataTableProps<T> {
   onSelectionChange?: (ids: (string | number)[], items: T[]) => void;
 }
 
+// One sorted column. The table keeps a list: the first is the main sort,
+// the next ones sort rows that are equal on the ones before (Shift + click adds one).
 type SortConfig<T> = {
-  key: keyof T | null;
+  key: keyof T;
   direction: "asc" | "desc";
 };
 
@@ -151,10 +153,9 @@ export function DataTable<T extends { id: string | number }>({
   onSelectionChange,
 }: DataTableProps<T>) {
   const [selectedFilter, setSelectedFilter] = useState(filterOptions[0]);
-  const [sortConfig, setSortConfig] = useState<SortConfig<T>>({
-    key: defaultSortKey || null,
-    direction: defaultSortDirection,
-  });
+  const [sortConfig, setSortConfig] = useState<SortConfig<T>[]>(
+    defaultSortKey ? [{ key: defaultSortKey, direction: defaultSortDirection }] : [],
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [openDropdownId, setOpenDropdownId] = useState<string | number | null>(null);
@@ -275,7 +276,9 @@ export function DataTable<T extends { id: string | number }>({
       content
     );
 
-  const handleSort = (column: Column<T>) => {
+  // addToSort (Shift + click): keep the current sort and add this column inside it.
+  // Server-side tables sort by one column only (onSortChange takes one key), so there it acts like a normal click.
+  const handleSort = (column: Column<T>, addToSort = false) => {
     if (column.sortable === false) return;
 
     let key: keyof T | null = null;
@@ -287,11 +290,27 @@ export function DataTable<T extends { id: string | number }>({
 
     if (!key) return;
 
+    if (addToSort && !serverSide) {
+      const existing = sortConfig.find((s) => s.key === key);
+      setSortConfig(
+        existing
+          ? sortConfig.map((s) =>
+              s.key === key ? { key, direction: s.direction === "asc" ? "desc" : "asc" } : s,
+            )
+          : [...sortConfig, { key, direction: "asc" }],
+      );
+      return;
+    }
+
     let direction: "asc" | "desc" = "asc";
-    if (sortConfig.key === key && sortConfig.direction === "asc") {
+    if (
+      sortConfig.length === 1 &&
+      sortConfig[0].key === key &&
+      sortConfig[0].direction === "asc"
+    ) {
       direction = "desc";
     }
-    setSortConfig({ key, direction });
+    setSortConfig([{ key, direction }]);
     if (serverSide) {
       onSortChange?.(String(key), direction);
     }
@@ -357,13 +376,17 @@ export function DataTable<T extends { id: string | number }>({
 
   const sortedData = useMemo(() => {
     if (serverSide) return filteredData;
-    if (!sortConfig.key) return filteredData;
+    if (sortConfig.length === 0) return filteredData;
     return [...filteredData].sort((a, b) => {
-      const aVal = a[sortConfig.key!];
-      const bVal = b[sortConfig.key!];
-      if (aVal === bVal) return 0;
-      const comparison = aVal < bVal ? -1 : 1;
-      return sortConfig.direction === "asc" ? comparison : -comparison;
+      // First sort column decides; when equal, the next one, and so on
+      for (const { key, direction } of sortConfig) {
+        const aVal = a[key];
+        const bVal = b[key];
+        if (aVal === bVal) continue;
+        const comparison = aVal < bVal ? -1 : 1;
+        return direction === "asc" ? comparison : -comparison;
+      }
+      return 0;
     });
   }, [filteredData, sortConfig, serverSide]);
 
@@ -522,18 +545,20 @@ export function DataTable<T extends { id: string | number }>({
                   const canSort =
                     col.sortable !== false &&
                     (typeof col.accessor !== "function" || !!col.sortKey);
-                  let isSorted = false;
                   const sortKey =
                     col.sortKey ||
                     (typeof col.accessor === "string" ? col.accessor : null);
-                  if (canSort && sortKey) {
-                    isSorted = sortConfig.key === sortKey;
-                  }
+                  const sortIndex =
+                    canSort && sortKey
+                      ? sortConfig.findIndex((s) => s.key === sortKey)
+                      : -1;
+                  const isSorted = sortIndex !== -1;
+                  const sortDirection = isSorted ? sortConfig[sortIndex].direction : null;
 
                   return (
                     <th
                       key={idx}
-                      onClick={() => canSort && handleSort(col)}
+                      onClick={(e) => canSort && handleSort(col, e.shiftKey)}
                       className={cn(
                         "bg-surface-muted px-[10px] py-[5px] text-[length:var(--font-size-base)] font-semibold text-ink-table group select-none border-b border-line transition-colors",
                         !col.wrap && "whitespace-nowrap",
@@ -571,7 +596,7 @@ export function DataTable<T extends { id: string | number }>({
                               size={10}
                               strokeWidth={3}
                               className={
-                                isSorted && sortConfig.direction === "asc"
+                                sortDirection === "asc"
                                   ? "text-primary"
                                   : ""
                               }
@@ -580,12 +605,18 @@ export function DataTable<T extends { id: string | number }>({
                               size={10}
                               strokeWidth={3}
                               className={
-                                isSorted && sortConfig.direction === "desc"
+                                sortDirection === "desc"
                                   ? "text-primary"
                                   : ""
                               }
                             />
                           </div>
+                        )}
+                        {/* Sort order number, only when more than one column is sorted */}
+                        {isSorted && sortConfig.length > 1 && (
+                          <span className="text-[10px] leading-none font-semibold text-ink-muted tabular-nums">
+                            {sortIndex + 1}
+                          </span>
                         )}
                       </div>
                     </th>
